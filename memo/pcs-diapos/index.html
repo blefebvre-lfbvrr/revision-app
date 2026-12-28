@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo PCS · Construire ses diapos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#9D2A6B}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+</style></head><body>
+<div class="bar"><div><a href="../../s5/#pcs">← Mémos</a><span class="t">Construire ses diapos</span></div></div>
+<main>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PCS · Soutenance du 14 janv. · 40 % de la note</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 1/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #B4460F">Construire ses diapos</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 1 · 1/3 · Séance du 9 janv., 14:00 · Sources : guide soutenance du groupe, barème, TP1 et TP2 FEA</p>
+</header>
+
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Tes deux passages</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">1</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">1:45</h3></div><p style="margin: 0">Partie 3, Organisation : <b>1 min</b>, après M.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">2</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">2:45</h3></div><p style="margin: 0">Tu passes la parole à S.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">3</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">8:15</h3></div><p style="margin: 0">Partie 9, Éléments finis : <b>1 min 45</b>, après R.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">4</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">10:00</h3></div><p style="margin: 0">Tu passes la parole à M.</p></div></div>
+</section>
+<p style="margin: 0">Horaires calculés à partir du guide. Le découpage de tes deux créneaux reste à confirmer par S.</p>
+<section style="background: #f6e9e2; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #B4460F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pourquoi soigner ces 2 min 45 ?</h2>
+<p style="margin: 0">Tes deux parties portent <b>12 points sur 33</b> : éléments finis du monobloc 2,5 + 1,5, palette 2,5 + 2,5, coefficient de sécurité 2, et organisation 1. Plus du tiers de la note se joue sur tes diapos.</p>
+</section>
+<section style="background: #B4460F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #B4460F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Partie 3 — Une seule diapo</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 90px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Zone</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Contenu</th><th style="width: 170px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Répond au barème</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>À gauche</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Organigramme : 7 personnes, un chantier chacun</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Répartition</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>À droite</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Gantt simplifié : TP CAO, TP FEA, encadrement, rapport, soutenance</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Diagramme de Gantt</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>En bas</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Heures du groupe : <b>……… h</b> (à prendre dans votre suivi)</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Heures réalisées</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #f6e9e2; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #B4460F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Partie 9 — Cinq diapos, une idée chacune</h2>
+<div class="tw"><table class="wide" style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 115px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Diapo</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Message en titre</th><th style="width: 190px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Visuel</th><th style="width: 55px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Temps</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>1 · Hypothèses</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« On calcule le cas le plus chargé : le bras 1 »</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">schéma des appuis et du couple</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">15 s</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>2 · Monobloc</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« Le monobloc respecte la limite de 412,5 MPa »</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">carte de Von Mises, valeur max</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">25 s</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>3 · Convergence</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« Le résultat ne dépend plus du maillage »</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">courbe contrainte / nœuds</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">15 s</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>4 · Palette</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« La zone critique est ……… »</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">carte de Von Mises en coupe</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">30 s</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>5 · Comparaison</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« La palette tient aussi, avec Cs = ……… »</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">tableau monobloc / palette</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">20 s</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0">Les titres 2 et 5 supposent un résultat favorable. Adapte-les à vos valeurs réelles.</p>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Le tableau de la diapo 5, à remplir depuis l'Excel figé</h2>
+<div class="tw"><table class="wide" style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 130px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Élément</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Contrainte max</th><th style="width: 120px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Limite</th><th style="width: 95px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Cs obtenu</th><th style="width: 80px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Statut</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Arbre monobloc</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">……… MPa</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">412,5 MPa</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">………</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">………</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Arbre + palette</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">……… MPa</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">412,5 MPa</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">………</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">………</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Goupilles</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">……… MPa</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">selon la classe</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">………</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">………</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Vis</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">couverture ………</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">L ≤ z·Dinf</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">géométrique</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">………</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0">σ_adm = 825/2 = 412,5 MPa pour le TA6V. Les vis sont dimensionnées par couverture, sans calcul de frottement (TP2).</p>
+</section>
+
+</article>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PCS · Soutenance du 14 janv. · 40 % de la note</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 2/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #B4460F">Construire ses diapos</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 1 · 2/3 · Règles de mise en page, banque de questions</p>
+</header>
+
+<section style="background: #B4460F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #B4460F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Méthode — Une diapo qui se comprend en 5 secondes</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><ol><li>Titre = une phrase avec le résultat.</li><li>Un seul visuel, large, légendé avec l'unité.</li><li>Un chiffre mis en valeur.</li><li>Numéro de page et logo EPF (0,5 point).</li></ol></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Carte de Von Mises</b> : échelle visible, valeur max entourée, zone nommée.</p>
+<p style="margin: 0"><b>Capture ou vidéo</b>, jamais CATIA en direct.</p>
+<p style="margin: 0"><b>Écart RDM / EF</b> en pourcentage, avec sa cause.</p></div></div>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Banque de questions, avec un camarade (réponses rédigées par Claude)</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 230px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Question du jury</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Réponse en une phrase</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Pourquoi Von Mises ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Le TA6V est ductile ; le critère ramène un état multiaxial à une contrainte comparable à Re.</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Comment prouver la convergence ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">On raffine le maillage et la contrainte se stabilise sur une zone représentative du fût.</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Pourquoi Cs = 2 ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Il est fixé par le cahier des charges, pas calculé.</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Pourquoi pas la contrainte max brute ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Au congé ou près des appuis, le pic peut être numérique ; on le confronte à un Kt réaliste, de l'ordre de 3.</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>D'où vient l'écart avec la RDM ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">L'arbre est court (L/D ≈ 3,4) : l'hypothèse de poutre est à sa limite.</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>À quoi servent goupilles et vis ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Les goupilles positionnent et reprennent le cisaillement ; les vis plaquent la palette.</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Pourquoi une palette rapportée ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Fabrication sans électroérosion et remplacement de la palette seule.</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Pourquoi réduire la pression ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Une palette plus longue laisse la place aux fixations ; 210 bar est un maximum.</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Qu'est-ce qui est hors périmètre ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Rotation, répétabilité, raccordement hydraulique, capteurs, prototype (EPE, EIN 03 et 04, EV 01).</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Et avec un autre matériau ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Il faut revoir Re, la masse et la tenue à 10⁴ Gy (EEN 03).</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #f6e9e2; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #B4460F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Répondre en 30 secondes</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>1.</b> Reformuler la question en une phrase.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>2.</b> Donner un chiffre ou un résultat.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>3.</b> Finir par la limite de votre étude.</p></div></div>
+</section>
+
+</article>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PCS · Soutenance du 14 janv. · 40 % de la note</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 3/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #B4460F">Construire ses diapos</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 1 · 3/3 · Déroulé du groupe et contrôle final ; pièges et envoi</p>
+</header>
+
+<section style="background: #B4460F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #B4460F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Le chronomètre du groupe</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 80px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Début</th><th style="width: 130px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Orateur</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Partie</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>0:00</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">D.</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Ouverture, équipe</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>1:00</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">M.</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Introduction, monobloc ou palette</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b><b>1:45</b></b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Benjamin</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Organisation</b></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>2:45</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">S.</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Spécifications, TA6V, Cs</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>3:45</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">un camarade</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Dimensionnement, 5 configurations</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>5:15</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">N.</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Standardisation</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>6:45</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">R.</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Assemblage, vidéo</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b><b>8:15</b></b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Benjamin</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Éléments finis</b></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>10:00</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">M.</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Exigences, bilan (fin à 11:30)</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #f6e9e2; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #B4460F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Transitions à répéter avec tes voisins</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 180px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Moment</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Phrase possible</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>M. vers toi, 1:45</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« Benjamin va vous montrer comment nous nous sommes organisés. »</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Toi vers S., 2:45</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« S. va vous présenter les exigences que nous avons retenues. »</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>R. vers toi, 8:15</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« L'assemblage est complet ; Benjamin va vérifier qu'il résiste. »</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Toi vers M., 10:00</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« M. va passer en revue toutes les exigences. »</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Contrôle avant l'envoi</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Chiffres</b> : identiques à l'Excel figé et au rapport.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Unités</b> : MPa, N·m, mm partout.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Lisible</b> : texte lu à 3 mètres de l'écran.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Vidéo</b> : intégrée au fichier, testée sur un autre PC.</p></div></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #B4460F; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; color: #B4460F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pièges</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px"><span>• Montrer une carte de couleurs sans échelle.</span><span>• Citer les 58 MPa du TP : c'est l'exemple du TP, <b>pas votre bras 1</b>.</span><span>• Comparer la palette du TP2 et le monobloc : couples différents.</span><span>• Lire ses diapos.</span></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #B4460F; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #B4460F; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span><h2 style="margin: 0; background: #B4460F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">À envoyer</h2><span style="color: #57606A">avant 18:00</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #f6e9e2; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #B4460F">Diapos</b><span>parties 3 et 9 à S.</span></span><span style="background: #f6e9e2; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #B4460F">Questions</b><span>liste partagée avec un camarade</span></span><span style="background: #f6e9e2; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #B4460F">Chrono</b><span>3 passages notés</span></span></div>
+</section>
+
+</article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><a href="../pcs-epreuve/"><small>Mémo précédent</small>Préparer l&#x27;épreuve d&#x27;une heure</a><a href="../pcs-veille/"><small>Mémo suivant</small>Relecture avant l&#x27;épreuve</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+</body></html>
