@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo PI · Cours 2026 : TD1 à TD6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#3F3A9E}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+</style></head><body>
+<div class="bar"><div><a href="../../s5/#pi">← Mémos</a><span class="t">Cours 2026 : TD1 à TD6</span><a class="go" href="../../quiz/pi-cours/">Quiz</a></div></div>
+<main>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PI · Examen du 8 janv., 09:00</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 1/10</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #B4460F">Comprendre la menace</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 1 · 1/3 · TD1, 13 octobre · Ce qu&#x27;on perd, qui nous menace de l&#x27;intérieur</p>
+</header>
+
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Ce mémo : les six TD de 2026, dans l'ordre du cours</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">1</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">La menace</h3></div><p style="margin: 0">TD1, TD2 et TD4 : conséquences, attaquants, attaque.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">2</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">Le risque</h3></div><p style="margin: 0">TD3 : actifs, formule, matrice, traitement.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">3</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">La défense</h3></div><p style="margin: 0">TD5 et TD6 : CIA, NIST, accès, quatre couches.</p></div></div>
+<p style="margin: 0">Si le temps manque : TD5, puis TD6, puis TD3. Ce sont eux qui servent dans la mise en situation.</p>
+</section>
+<section style="background: #f6e9e2; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #B4460F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pourquoi ce mémo plutôt que les anciens PDF ?</h2>
+<p style="margin: 0">Le prof attend <b>tes propres mots</b> et la preuve que tu as compris, pas des définitions récitées. Et il ne veut jamais lire « crypter » : on dit <b>chiffrer</b>.</p>
+</section>
+<section style="background: #B4460F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #B4460F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Les cinq conséquences d'une attaque, plus une</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 125px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Conséquence</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Ce que ça veut dire</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Exemple du cours</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Financière</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">ventes perdues, remise en état, rançon</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Jaguar Land Rover : 1,5 mois d'arrêt, 2,19 Md€</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Information</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">données volées, secrets copiés</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">l'espionnage industriel : Concorde et le Tupolev Tu-144</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Image</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">clients gênés, confiance perdue</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">un site pour adultes dont les historiques ont fuité</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Juridique</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">procès, redressements, amendes</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Panama Papers : 136 millions de dollars récupérés par la France</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Humaine</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">santé, vie des personnes</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">une clinique bloquée par un rançongiciel ; Ashley Madison (37 millions d'inscrits)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>+ Infrastructure</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">du matériel est détruit</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Stuxnet : les centrifugeuses de Natanz</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0"><b>L'iceberg</b> : les coûts directs se voient tout de suite ; les coûts indirects, plus gros, s'étalent jusqu'à 4 ou 5 ans après.</p>
+</section>
+<section style="background: #f6e9e2; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #B4460F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Deux attaques à savoir raconter</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>NotPetya</b></p>
+<p style="margin: 0">Le pirate passe par la mise à jour d'un logiciel de comptabilité ukrainien. Les données sont chiffrées, sans récupération possible. 10 milliards de dollars dans le monde ; Saint-Gobain arrêté un mois et demi.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Stuxnet</b></p>
+<p style="margin: 0">Une clé USB fait entrer le programme dans une usine coupée d'Internet. Il exploite des failles inconnues (« zero day ») et dérègle les automates. Une arme cyber peut ensuite être réutilisée par d'autres.</p></div></div>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La menace vient aussi de l'intérieur</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Malveillant</b> : il veut nuire ou gagner de l'argent.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Négligent</b> : il contourne la règle pour aller plus vite, sans vouloir nuire.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Accidentel</b> : il se trompe, sans le vouloir.</p></div></div>
+<p style="margin: 0">Causes des fuites de données selon le cours : malveillance 51 %, erreur informatique 25 %, erreur humaine 24 %.</p>
+</section>
+<section style="background: #B4460F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #B4460F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Trois réflexes du TD1</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Corriger tout</b> : l'IA enchaîne même les failles mineures (les <b>CVE</b>).</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Effacer vraiment</b> : un fichier supprimé se récupère.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Publier moins</b> : l'<b>OSINT</b> recoupe ce qui est public.</p></div></div>
+</section>
+
+</article>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PI · Examen du 8 janv., 09:00</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 2/10</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #B4460F">Comprendre la menace</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 1 · 2/3 · TD2, 20 octobre · Le diamant de la menace et les sept profils</p>
+</header>
+
+<section style="background: #B4460F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #B4460F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Le diamant de la menace</h2>
+<div class="tw"><table class="wide" style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 95px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Sommet</th><th style="width: 140px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Question à se poser</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Exemple du cours</th><th style="width: 165px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Comment l'affaiblir</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Opportunité</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Est-ce facile ?</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">le voleur de Roissy : une porte restée ouverte</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">corriger, fermer, cloisonner</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Capacité</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">A-t-il les moyens ?</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">l'oiseau : il veut, il ne sera pas puni, mais il n'y arrive pas</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">compliquer l'attaque, chiffrer</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Motivation</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Qu'y gagne-t-il ?</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">argent, jeu, vengeance, idéologie</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">réduire la valeur exposée</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Impunité</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Risque-t-il d'être puni ?</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">l'anneau de Gygès, qui rend invisible</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">tracer, porter plainte</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0">Une attaque a besoin des <b>quatre sommets</b>. Retirer un seul sommet la rend beaucoup moins probable.</p>
+</section>
+<section style="background: #f6e9e2; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #B4460F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Les sept profils d'attaquants</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 165px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Profil</th><th style="width: 175px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Ce qui le pousse</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Exemple ou remarque</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Script-kiddies, hackers</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">jeu, curiosité, défi</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">le script-kiddie lance un outil tout fait, le hacker est compétent</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Individu isolé</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">vengeance ou argent</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">l'ex-employé ; très difficile à détecter</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Crime organisé</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">argent</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">rançongiciels, « pig butchering », Colonial Pipeline</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Concurrents</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">parts de marché</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Ticketmaster : 10 millions de dollars d'amende</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>États</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">espionnage, sabotage, argent</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Corée du Nord : 81 millions de dollars à la banque du Bangladesh</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Hacktivistes</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">une cause</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">Anonymous contre des enseignes restées en Russie</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Terroristes</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">idéologie, terreur</td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">peu probables contre une école ou une PME</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0">Selon l'ENISA, citée en cours, <b>83 %</b> des attaques ont une motivation financière. Contre une école comme l'EPF : surtout script-kiddies, crime organisé et individus isolés.</p>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Le crime organisé fonctionne comme une entreprise</h2>
+<p style="margin: 0">Un chef, des développeurs, des administrateurs, des spécialistes de l'intrusion, des trieurs de données, des financiers qui blanchissent et des <b>mules</b> qui se montrent à leur place. Certains <b>louent</b> leur rançongiciel contre un pourcentage.</p>
+</section>
+<section style="background: #B4460F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #B4460F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Étude de cas : Sony Pictures, 2014</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Ce qui s'est passé</b></p>
+<ul><li>Entrée par <b>hameçonnage</b>.</li><li>Environ 100 To copiés, puis un <b>wiper</b> détruit 10 000 postes.</li><li>47 000 personnes concernées, 8 semaines sans système d'information, environ 50 millions de dollars.</li></ul></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Ce que le retour d'expérience montre</b></p>
+<ul><li>Accès physique trop facile, mots de passe <b>en clair</b>.</li><li>Réseau <b>non cloisonné</b>.</li><li>148 équipements non surveillés.</li><li>Sauvegardes et plan de continuité défaillants.</li></ul></div></div>
+<p style="margin: 0">L'erreur de raisonnement : le responsable de la sécurité refusait d'investir 10 millions pour éviter une perte estimée à 1 million. Elle a été d'environ 50 millions : le risque était mal évalué.</p>
+</section>
+<section style="background: #f6e9e2; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #B4460F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">S'en servir dans la mise en situation</h2>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0">Avant de lister des outils, écris <b>qui</b> attaquerait cette entreprise et <b>pourquoi</b>. « Cette PME intéresse d'abord le crime organisé (argent) et un ex-employé (vengeance). Un État est peu probable. » Tes actions deviennent alors faciles à justifier.</p></div>
+</section>
+
+</article>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PI · Examen du 8 janv., 09:00</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 3/10</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #B4460F">Comprendre la menace</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 1 · 3/3 · TD4, 24 novembre · Les étapes d&#x27;une attaque, l&#x27;humain, les malwares ; pièges</p>
+</header>
+
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La kill chain : la méthode de l'attaquant</h2>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">1</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">Repérer</h3></div><p style="margin: 0">recon­nais­sance</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">2</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">Entrer</h3></div><p style="margin: 0">attaque initiale</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">3</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">Piloter</h3></div><p style="margin: 0">contrôle à distance</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">4</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">S'étendre</h3></div><p style="margin: 0">mouvement latéral</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">5</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">Voler</h3></div><p style="margin: 0">exfiltration</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #B4460F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">6</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #B4460F">Frapper</h3></div><p style="margin: 0">impact</p></div></div>
+<p style="margin: 0"><b>Trois portes d'entrée</b> : l'ingénierie sociale, la clé USB, le système non à jour. Pour le défenseur, bloquer <b>une seule étape</b> interrompt la chaîne.</p>
+</section>
+<section style="background: #B4460F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #B4460F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Manipuler une personne : MICE et Cialdini</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>MICE, ce qui fait trahir</b></p>
+<ul><li><b>M</b>oney : l'argent.</li><li><b>I</b>deology : les convictions.</li><li><b>C</b>ompromise : le chantage.</li><li><b>E</b>go : l'orgueil, le plus efficace selon le prof.</li></ul>
+<p style="margin: 0">Le recrutement est progressif : une petite demande, puis une plus grosse.</p></div>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 100px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Levier</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Dans un courriel piégé</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Réciprocité</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« Je vous ai aidé hier, pouvez-vous… »</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Autorité</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« Le directeur demande… » (Milgram : 62 %)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Rareté</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« Il ne reste que 2 h »</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Engagement</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">une petite faveur, puis une grande (17 % puis 76 %)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Sympathie</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">un expéditeur agréable, qui vous ressemble</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Preuve sociale</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">« Vos collègues l'ont déjà fait » (Asch : 37 %)</td></tr>
+</tbody>
+</table></div></div>
+<p style="margin: 0"><b>Hameçonnage</b> : le même message envoyé à tous. <b>Hameçonnage ciblé</b> (spear phishing) : écrit pour une personne précise, après repérage.</p>
+</section>
+<section style="background: #f6e9e2; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #B4460F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Reconnaître un logiciel malveillant</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 130px; text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Type</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #e5beab; color: #1F2328">Ce qui le distingue</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Virus</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">a besoin d'un <b>support</b> (fichier, programme) pour se propager</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Ver</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">se propage <b>tout seul</b> par le réseau</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Cheval de Troie</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">a l'<b>apparence</b> d'un programme normal</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>RAT</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">donne le <b>contrôle à distance</b> de la machine</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Spyware</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>espionne</b> : frappes, écran, fichiers</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Rootkit</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>cache</b> la présence d'un autre logiciel malveillant</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Rançongiciel</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>chiffre</b> les données contre une rançon, et peut aussi les voler</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328"><b>Kit d'exploit</b></td><td style="padding: 3px 8px; border-top: 1px solid #e5beab; vertical-align: top; color: #1F2328">outil prêt à l'emploi pour exploiter des failles</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #B4460F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #B4460F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Les mots de passe, vus par l'attaquant</h2>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0">Les 10 000 mots de passe les plus courants ouvriraient 98 % des comptes, selon le cours. L'attaquant commence donc par une <b>liste</b>, pas par toutes les combinaisons. Un site ne garde qu'une empreinte, le <b>hash</b> ; si elle est volée, le pirate peut faire ses essais chez lui, sans limite.</p></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #B4460F; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; color: #B4460F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pièges</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px"><span>• Oublier l'<b>impunité</b> dans le diamant.</span><span>• Dire virus pour tout : le ver n'a pas besoin de support.</span><span>• Confondre cheval de Troie (apparence) et RAT (contrôle).</span><span>• Croire que l'attaquant est toujours externe.</span><span>• Ne citer que des coûts directs.</span><span>• Oublier la conséquence <b>humaine</b>.</span></div>
+</section>
+
+</article>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PI · Examen du 8 janv., 09:00</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 4/10</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #9D2A6B">Gérer le risque</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 2 · 1/3 · TD3, 3 novembre · Pourquoi on se trompe, la méthode en cinq questions, les actifs</p>
+</header>
+
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pourquoi parler de risque ?</h2>
+<p style="margin: 0">La sécurité à 100 % est impossible : on cherche donc une sécurité <b>proportionnée</b> à ce que l'organisation accepte.</p>
+</section>
+<section style="background: #f3e5ed; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #9D2A6B; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pourquoi nous évaluons mal les risques</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Système 1</b> : rapide, automatique, se trompe souvent. Les pirates cherchent à nous y garder.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Système 2</b> : lent, coûteux, fiable. Il faut se forcer à l'activer.</p></div></div>
+<p style="margin: 0">Biais à citer : <b>disponibilité</b> (un exemple frappant), <b>familiarité</b> (on s'habitue), <b>optimisme</b> (« ça n'arrive qu'aux autres »), <b>contrôle</b>, <b>omission</b>.</p>
+</section>
+<section style="background: #9D2A6B; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #9D2A6B; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La méthode en cinq questions (Schneier)</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 260px; text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Question</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Exemple du cours : l'alarme à la maison</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>1 · Quels <b>actifs</b> protéger ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">le domicile, son contenu, ses habitants</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>2 · Quels <b>risques</b> pour eux ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">le cambriolage</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>3 · Comment <b>atténuer</b> ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">une alarme : elle détecte et elle dissuade</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>4 · Quels <b>risques induits</b> ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">l'installateur connaît votre système et vos biens</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>5 · Quels <b>compromis</b> ?</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">le prix, et le chat qui déclenche l'alarme</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0">Les risques induits, version cyber : en juillet 2024, un bug de l'outil de sécurité <b>CrowdStrike</b> bloque aéroports et magasins (5,4 milliards de dollars). Un outil qui protège peut apporter ses propres failles.</p>
+</section>
+<section style="background: #f3e5ed; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #9D2A6B; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Trois familles d'actifs, toujours dans cet ordre</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>1. Intérêts supérieurs</b></p>
+<p style="margin: 0">Vie et santé, libertés, vie privée. On <b>ne transige jamais</b> : les issues de secours passent avant l'antivol.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>2. Actifs tangibles</b></p>
+<p style="margin: 0">Argent, installations, production, matériel, logiciels.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>3. Actifs intangibles</b></p>
+<p style="margin: 0">Information, propriété intellectuelle, réputation, confiance, conformité.</p></div></div>
+<p style="margin: 0">Une même information a <b>trois valeurs</b> : pour vous, pour un criminel, pour un concurrent.</p>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Exemple complet : les cinq questions sur une petite entreprise</h2>
+<p style="margin: 0">Exemple <b>rédigé par Claude</b> : un cabinet comptable de 15 personnes garde les dossiers de ses clients sur un serveur.</p>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 125px; text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Question</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Réponse</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Actifs</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">les données des clients (intangible), le serveur (tangible), la vie privée des clients (intérêt supérieur)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Risques</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">le crime organisé chiffre et copie les dossiers après un courriel piégé</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Atténuer</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">former l'équipe, corriger les postes, authentification forte, sauvegarde hors ligne testée</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Risques induits</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">la sauvegarde contient les mêmes données : elle doit être chiffrée et gardée à part</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Compromis</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">deux heures de formation par an, un code de plus à chaque connexion, un budget annuel</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #f3e5ed; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #9D2A6B; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La balance d'Adams : ce qui pèse dans une décision</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>La perception</b> : on surestime le spectaculaire, on minimise le banal.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>L'expérience passée</b> : un mauvais souvenir fait surestimer toute la vie.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>La récompense</b> : un iPhone promis, et on clique sur le lien.</p></div></div>
+</section>
+
+</article>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PI · Examen du 8 janv., 09:00</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 5/10</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #9D2A6B">Gérer le risque</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 2 · 2/3 · TD3, suite · La formule du risque et la matrice de Farmer</p>
+</header>
+
+<section style="background: #9D2A6B; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #9D2A6B; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La formule du risque</h2>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 6px 10px; display: flex; justify-content: center; color: #1F2328"><svg role="img" aria-label="Risque égale actif fois impact fois menace fois vulnérabilité ; actif fois impact donne la conséquence, menace fois vulnérabilité donne la vraisemblance" width="660" height="84" viewBox="0 0 660 84" style="display: block; max-width: 100%"><g font-family="Poppins, sans-serif" font-weight="600" font-size="17" fill="#1F2328" text-anchor="middle"><text x="62" y="30">Risque</text><text x="118" y="30">=</text><text x="180" y="30">Actif</text><text x="240" y="30">×</text><text x="305" y="30">Impact</text><text x="375" y="30">×</text><text x="450" y="30">Menace</text><text x="515" y="30">×</text><text x="590" y="30">Vulnérabilité</text></g><g fill="none" stroke="#9D2A6B" stroke-width="2"><path d="M150 40v8h190v-8"></path><path d="M412 40v8h236v-8"></path></g><g font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#9D2A6B" text-anchor="middle"><text x="245" y="68">Conséquence</text><text x="530" y="68">Vraisemblance</text></g></svg></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Actif</b> : ce qui a de la valeur pour l'organisation.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Impact</b> : perte de confidentialité, d'intégrité ou de disponibilité.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Menace</b> : volontaire (crime, État, interne…) ou involontaire (erreur, force majeure).</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Vulnérabilité</b> : humaine, technique, ou de <b>processus</b>.</p></div></div>
+<p style="margin: 0">Ce n'est <b>pas une vraie formule mathématique</b> : elle sert à ne rien oublier. En 2022, la copie de référence écrivait « potentialité » à la place d'« actif ». En 2026, écris <b>actif</b>.</p>
+</section>
+<section style="background: #f3e5ed; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #9D2A6B; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La phrase modèle</h2>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0">« Les <b>données clients</b> (actif) peuvent perdre leur <b>confidentialité</b> (impact) si le <b>crime organisé</b> (menace) profite d'une <b>personne qui clique</b> sur un mauvais lien (vulnérabilité). »</p></div>
+</section>
+<section style="background: #9D2A6B; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #9D2A6B; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La matrice de Farmer</h2>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 6px 10px; display: flex; justify-content: center; color: #1F2328"><svg role="img" aria-label="Matrice de Farmer, cinq niveaux de conséquence et cinq de vraisemblance" width="640" height="196" viewBox="0 0 640 196" style="display: block; max-width: 100%"><g font-family="Inter, sans-serif" font-size="12" fill="#1F2328"><text x="14" y="88" font-weight="700" transform="rotate(-90 14 88)" text-anchor="middle">Vraisemblance</text><text x="112" y="24" text-anchor="end">Très élevée</text><rect x="120" y="5" width="100" height="28" rx="4" fill="#CFE8D5"></rect><text x="170" y="24" text-anchor="middle" font-weight="600">Faible</text><rect x="222" y="5" width="100" height="28" rx="4" fill="#FBE7A8"></rect><text x="272" y="24" text-anchor="middle" font-weight="600">Moyen</text><rect x="324" y="5" width="100" height="28" rx="4" fill="#F6BE8C"></rect><text x="374" y="24" text-anchor="middle" font-weight="600">Haut</text><rect x="426" y="5" width="100" height="28" rx="4" fill="#F6BE8C"></rect><text x="476" y="24" text-anchor="middle" font-weight="600">Haut</text><rect x="528" y="5" width="100" height="28" rx="4" fill="#E58A86"></rect><text x="578" y="24" text-anchor="middle" font-weight="600">Critique</text><text x="112" y="54" text-anchor="end">Élevée</text><rect x="120" y="35" width="100" height="28" rx="4" fill="#CFE8D5"></rect><text x="170" y="54" text-anchor="middle" font-weight="600">Faible</text><rect x="222" y="35" width="100" height="28" rx="4" fill="#FBE7A8"></rect><text x="272" y="54" text-anchor="middle" font-weight="600">Moyen</text><rect x="324" y="35" width="100" height="28" rx="4" fill="#FBE7A8"></rect><text x="374" y="54" text-anchor="middle" font-weight="600">Moyen</text><rect x="426" y="35" width="100" height="28" rx="4" fill="#F6BE8C"></rect><text x="476" y="54" text-anchor="middle" font-weight="600">Haut</text><rect x="528" y="35" width="100" height="28" rx="4" fill="#F6BE8C"></rect><text x="578" y="54" text-anchor="middle" font-weight="600">Haut</text><text x="112" y="84" text-anchor="end">Moyenne</text><rect x="120" y="65" width="100" height="28" rx="4" fill="#CFE8D5"></rect><text x="170" y="84" text-anchor="middle" font-weight="600">Faible</text><rect x="222" y="65" width="100" height="28" rx="4" fill="#CFE8D5"></rect><text x="272" y="84" text-anchor="middle" font-weight="600">Faible</text><rect x="324" y="65" width="100" height="28" rx="4" fill="#FBE7A8"></rect><text x="374" y="84" text-anchor="middle" font-weight="600">Moyen</text><rect x="426" y="65" width="100" height="28" rx="4" fill="#F6BE8C"></rect><text x="476" y="84" text-anchor="middle" font-weight="600">Haut</text><rect x="528" y="65" width="100" height="28" rx="4" fill="#F6BE8C"></rect><text x="578" y="84" text-anchor="middle" font-weight="600">Haut</text><text x="112" y="114" text-anchor="end">Faible</text><rect x="120" y="95" width="100" height="28" rx="4" fill="#CFE8D5"></rect><text x="170" y="114" text-anchor="middle" font-weight="600">Faible</text><rect x="222" y="95" width="100" height="28" rx="4" fill="#CFE8D5"></rect><text x="272" y="114" text-anchor="middle" font-weight="600">Faible</text><rect x="324" y="95" width="100" height="28" rx="4" fill="#FBE7A8"></rect><text x="374" y="114" text-anchor="middle" font-weight="600">Moyen</text><rect x="426" y="95" width="100" height="28" rx="4" fill="#FBE7A8"></rect><text x="476" y="114" text-anchor="middle" font-weight="600">Moyen</text><rect x="528" y="95" width="100" height="28" rx="4" fill="#F6BE8C"></rect><text x="578" y="114" text-anchor="middle" font-weight="600">Haut</text><text x="112" y="144" text-anchor="end">Très faible</text><rect x="120" y="125" width="100" height="28" rx="4" fill="#CFE8D5"></rect><text x="170" y="144" text-anchor="middle" font-weight="600">Faible</text><rect x="222" y="125" width="100" height="28" rx="4" fill="#CFE8D5"></rect><text x="272" y="144" text-anchor="middle" font-weight="600">Faible</text><rect x="324" y="125" width="100" height="28" rx="4" fill="#CFE8D5"></rect><text x="374" y="144" text-anchor="middle" font-weight="600">Faible</text><rect x="426" y="125" width="100" height="28" rx="4" fill="#FBE7A8"></rect><text x="476" y="144" text-anchor="middle" font-weight="600">Moyen</text><rect x="528" y="125" width="100" height="28" rx="4" fill="#FBE7A8"></rect><text x="578" y="144" text-anchor="middle" font-weight="600">Moyen</text><text x="170" y="171" text-anchor="middle">Très faible</text><text x="272" y="171" text-anchor="middle">Faible</text><text x="374" y="171" text-anchor="middle">Moyenne</text><text x="476" y="171" text-anchor="middle">Élevée</text><text x="578" y="171" text-anchor="middle">Très élevée</text><text x="374" y="190" text-anchor="middle" font-weight="700">Conséquence</text></g></svg></div>
+<p style="margin: 0">Son avantage : grâce aux couleurs, <b>un dirigeant non spécialiste</b> la lit tout de suite. Une forte conséquence peu vraisemblable donne un risque moyen, pas critique.</p>
+<p style="margin: 0"><b>Qualitative</b> (faible, moyen, élevé) : la plus utilisée. <b>Quantitative</b> (de vrais chiffres) : idéale, mais les statistiques manquent. <b>Semi-quantitative</b> : des intervalles.</p>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Placer un risque dans la matrice</h2>
+<div class="tw"><table class="wide" style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Scénario (PME avec un site marchand)</th><th style="width: 120px; text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Conséquence</th><th style="width: 120px; text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Vraisemblance</th><th style="width: 80px; text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Niveau</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Rançongiciel après un courriel piégé</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">très élevée</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">élevée</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Haut</b></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Site marchand saturé un jour de soldes</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">élevée</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">moyenne</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Haut</b></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Portable volé, disque chiffré</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">faible</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">élevée</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Moyen</b></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Espionnage par un État</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">élevée</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">très faible</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Moyen</b></td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0">Estimations <b>rédigées par Claude</b> : ce qui compte, c'est de justifier chaque note en une phrase.</p>
+</section>
+
+</article>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PI · Examen du 8 janv., 09:00</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 6/10</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #9D2A6B">Gérer le risque</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 2 · 3/3 · TD3, fin · Décider : appétit au risque, quatre traitements, boucle ; pièges</p>
+</header>
+
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Étape 3 : l'appétit au risque</h2>
+<p style="margin: 0">Le niveau de risque que la <b>direction</b> accepte. Ce n'est pas l'équipe cyber qui décide. Il dépend de quatre choses :</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Valeurs</b> : une vieille banque est prudente.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Stratégie</b> : offensive ou non.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Parties prenantes</b> : les actionnaires.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Capacité</b> à absorber une perte.</p></div></div>
+<p style="margin: 0">La direction ne traite pas forcément tout ce qui est en rouge : elle choisit. Reporté sur la matrice, l'appétit sépare les risques acceptés de ceux à traiter.</p>
+</section>
+<section style="background: #9D2A6B; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #9D2A6B; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Les quatre traitements d'un risque, à connaître</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 150px; text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Traitement</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Image du prof</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Dans une entreprise</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Accepter</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">je prends l'avion quand même</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">décision écrite de la direction</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Réduire</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">je révise pour éviter une mauvaise note</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">sensibiliser, corriger, sauvegarder</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Partager, transférer</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">je prends une assurance</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">assurance cyber, partenaire, sous-traitant</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><b>Éviter</b></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">je prends le bateau</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">renoncer à l'activité ou au service</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0"><b>On transfère la perte, jamais la responsabilité.</b> Assurance cyber, quatre piliers : prévention, assistance, opérations, responsabilité.</p>
+</section>
+<section style="background: #f3e5ed; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #9D2A6B; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Une boucle entre trois niveaux</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Direction</b> : fixe l'appétit, les priorités, le budget.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Métiers</b> : gèrent les risques de leur activité.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Opérationnel</b> : met en œuvre les solutions.</p></div></div>
+<p style="margin: 0">Chaque mesure crée de nouveaux risques et l'environnement change : l'analyse est revue et <b>revalidée par la direction au moins une fois par an</b>. Méthodes à citer : EBIOS RM, ISO 27005, NIST 800-53, FAIR, MEHARI.</p>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Deux erreurs opposées, racontées en cours</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Refuser un risque</b> : Excite refuse d'acheter Google en 1999, puis fait faillite en 2001.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Mal l'estimer</b> : début 2020, à Davos, les épidémies ne sont pas citées parmi les risques probables.</p></div></div>
+</section>
+<section style="background: #f3e5ed; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #9D2A6B; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Exemple rédigé : question a) et b)</h2>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>a) Que veut dire transférer un risque ?</b> C'est faire porter une partie des pertes par quelqu'un d'autre, par exemple un assureur ou un sous-traitant.</p>
+<p style="margin: 0"><b>b) Quelle est sa limite ?</b> L'entreprise reste responsable devant ses clients et la loi. Elle doit donc choisir un partenaire fiable, le contrôler, et garder ses propres protections.</p></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #9D2A6B; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; color: #9D2A6B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pièges</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px"><span>• Écrire « potentialité » au lieu d'<b>actif</b>.</span><span>• Oublier que la vulnérabilité peut être un <b>processus</b>.</span><span>• Dire que l'assurance enlève la responsabilité.</span><span>• Oublier les <b>risques induits</b> par la solution.</span></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #9D2A6B; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #9D2A6B; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span><h2 style="margin: 0; background: #9D2A6B; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">TD à refaire</h2><span style="color: #57606A">à refaire à l'écrit, avec tes mots</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">TD3</b><span>les 5 questions sur ta maison</span></span><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">TD3</b><span>redessiner Farmer</span></span><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">TD3</b><span>4 traitements, 4 exemples</span></span></div>
+</section>
+
+</article>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PI · Examen du 8 janv., 09:00</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 7/10</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #1F5F99">Organiser la défense</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 3 · 1/4 · TD5, 1er décembre · L&#x27;équilibre, la triade CIA, le NIST</p>
+</header>
+
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Le glaive et le bouclier</h2>
+<p style="margin: 0">Chaque défense provoque une nouvelle attaque, sans fin. Le défenseur doit <b>tout</b> protéger ; l'attaquant n'a besoin que d'<b>une seule</b> faille.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Productivité</b> : un ordinateur coulé dans le béton est sûr, mais inutilisable.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Coût</b> : les budgets sont limités.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Changement</b> : personne n'aime changer ses habitudes.</p></div></div>
+<p style="margin: 0"><b>Trop de sécurité nuit à la sécurité</b> : si les règles sont trop lourdes, les utilisateurs les contournent toutes.</p>
+</section>
+<section style="background: #1F5F99; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1F5F99; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La triade CIA : définir, menacer, protéger</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 195px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Objectif</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Menaces du cours</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Solutions du cours</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Confidentialité</b> : accès aux seules personnes autorisées</td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">ingénierie sociale ; supports réutilisés ; espionnage</td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">formation, séparation des tâches, règles écrites, tests ; effacement sécurisé ; chiffrement</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Intégrité</b> : information exacte et complète</td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">note modifiée, <b>attaque au salami</b>, faux tweet d'Associated Press (136 milliards de dollars)</td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>hash</b> (dit qu'il y a eu modification, pas laquelle) ; journaux (disent qui, quand, où)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Disponibilité</b> : accès quand on en a besoin</td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">panne, point unique de défaillance ; <b>DoS</b> (une machine), <b>DDoS</b> (des milliers)</td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">redondance, suppression des SPOF, sauvegardes, anti-DDoS</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0"><b>+ Traçabilité</b>, au centre : qui a fait quoi, quand et où. Elle aide à comprendre l'incident et à prouver qui en est l'auteur.</p>
+</section>
+<section style="background: #e4ecf3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #1F5F99; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">L'ordre dépend du secteur (le prof insiste)</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Tertiaire (l'EPF)</b> : C, puis I, puis D.</p>
+<p style="margin: 0">Un sujet qui fuite est plus grave qu'un diplôme remis demain.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Industrie (une usine)</b> : D, puis I, puis C.</p>
+<p style="margin: 0">L'arrêt de production d'abord, puis une mauvaise dose.</p></div></div>
+<p style="margin: 0">Dans la mise en situation, <b>justifie ton ordre</b> dès le début. Il peut changer d'un site à l'autre.</p>
+</section>
+<section style="background: #1F5F99; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1F5F99; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Les cinq étapes du NIST : la méthode du défenseur</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #1F5F99; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">1</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #1F5F99">Analyser</h3></div><p style="margin: 0">préparer : risques, PSSI, normes</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #1F5F99; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">2</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #1F5F99">Protéger</h3></div><p style="margin: 0">personnes, processus, technologie</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #1F5F99; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">3</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #1F5F99">Détecter</h3></div><p style="margin: 0">ils finiront par entrer</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #1F5F99; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">4</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #1F5F99">Réagir</h3></div><p style="margin: 0">contenir vite, communiquer</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #1F5F99; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">5</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #1F5F99">Restaurer</h3></div><p style="margin: 0">réparer, reprendre</p></div></div>
+<p style="margin: 0">C'est le pendant de la kill chain. Le prof conseille ces cinq titres pour <b>structurer la deuxième partie</b> de l'examen.</p>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Étape 1 en pratique : la PSSI et les normes</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>La PSSI doit…</b></p>
+<ul><li>suivre la <b>stratégie</b> de l'entreprise,</li><li>s'appuyer sur la gestion des <b>risques</b>,</li><li>s'intégrer aux autres fonctions (badges, RH),</li><li>donner des <b>indicateurs</b> à la direction.</li></ul>
+<p style="margin: 0">La <b>charte informatique</b> en est la version pour tous.</p></div>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 85px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Norme</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">À retenir par cœur</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>ISO 27001</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">mettre en place un <b>SMSI</b></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>ISO 27002</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>checklist</b> de bonnes pratiques</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>ISO 27005</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">gestion des <b>risques</b></td></tr>
+</tbody>
+</table></div></div>
+<p style="margin: 0">Par secteur : PCI DSS (cartes bancaires), HIPAA (santé, États-Unis). Être conforme ne garantit pas de ne pas être piraté.</p>
+</section>
+
+</article>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PI · Examen du 8 janv., 09:00</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 8/10</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #1F5F99">Organiser la défense</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 3 · 2/4 · TD5, suite · People, Process, Technology ; les accès ; l&#x27;authentification</p>
+</header>
+
+<section style="background: #1F5F99; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1F5F99; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Les trois piliers de la protection</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>People</b></p>
+<p style="margin: 0">Sensibilisation, formation, rôles et responsabilités, RH.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Process</b></p>
+<p style="margin: 0">Classer les données ; gérer risques, correctifs, accès, incidents.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Technology</b></p>
+<p style="margin: 0">Sécurité physique, réseau, systèmes, applications.</p></div></div>
+<p style="margin: 0">Au-dessus, la <b>gouvernance</b> veille à ce qu'ils se renforcent. <b>La porte bloquée</b> : fermeture automatique et panneau sont là, mais quelqu'un la cale ouverte. Un seul pilier peut annuler les deux autres.</p>
+</section>
+<section style="background: #e4ecf3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #1F5F99; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Le PDCA, pour s'améliorer en continu</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Plan</b> : je planifie.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Do</b> : je réalise.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Check</b> : je mesure l'écart.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Act</b> : je corrige et je mets à jour le plan.</p></div></div>
+<p style="margin: 0">C'est la base de l'ISO 27001.</p>
+</section>
+<section style="background: #1F5F99; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1F5F99; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Les trois principes d'accès, à savoir par cœur</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 165px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Principe</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Ce qu'il dit</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Exemple du cours</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Moindre privilège</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">seulement les <b>droits</b> nécessaires</td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">Kerviel, qui avait gardé des droits de son ancien poste</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Besoin d'en connaître</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">seulement les <b>informations</b> utiles à la mission</td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">la Résistance : en savoir peu, c'est peu révéler</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Séparation des rôles</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">une tâche critique demande <b>plusieurs personnes</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">la Banque de France : corrompre deux agents est plus dur</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Les quatre familles d'authentification</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Ce que je sais</b></p>
+<p style="margin: 0">mot de passe</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Ce que je possède</b></p>
+<p style="margin: 0">téléphone, carte à puce</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Ce que je suis</b></p>
+<p style="margin: 0">empreinte, visage</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Ce que je fais</b></p>
+<p style="margin: 0">façon de signer, de taper</p></div></div>
+<p style="margin: 0"><b>Forte</b> = deux familles <b>différentes</b>. Mot de passe + téléphone : oui. Deux mots de passe : non.</p>
+</section>
+<section style="background: #1F5F99; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1F5F99; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Limites à connaître</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Le mot de passe</b></p>
+<ul><li><b>12 caractères</b> au moins, un par compte.</li><li>8 caractères tombent en moins d'une heure.</li></ul></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>La biométrie</b></p>
+<ul><li>Des <b>faux positifs</b>.</li><li><b>Irréversible</b> : on ne change pas d'empreinte.</li></ul></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>L'authentification forte</b></p>
+<ul><li>L'opération <b>Emmental</b> l'a contournée : faux site de banque, codes SMS interceptés.</li><li>Elle reste une très bonne protection.</li></ul></div></div>
+</section>
+<section style="background: #e4ecf3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #1F5F99; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Exemple rédigé : question a) et b)</h2>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>a) Définir le moindre privilège.</b> Chaque personne reçoit seulement les droits dont elle a besoin pour son travail, et on les retire quand elle change de poste.</p>
+<p style="margin: 0"><b>b) Son avantage.</b> Si son compte est volé, les dégâts restent limités.</p></div>
+</section>
+
+</article>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PI · Examen du 8 janv., 09:00</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 9/10</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #1F5F99">Organiser la défense</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 3 · 3/4 · TD6, 15 décembre · Du périmètre à la défense en profondeur</p>
+</header>
+
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La défense périmétrique : le château fort</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 90px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Outil</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Rôle</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Pare-feu</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">filtre selon des règles : adresse, port, protocole, heure</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>WAF</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">devant le serveur web, <b>comprend le contenu</b> : bloque l'injection SQL « 1 = 1 »</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>DMZ</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">zone tampon pour les serveurs visibles d'Internet, entre deux pare-feu</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Proxy</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">intermédiaire vers Internet : règle unique, filtrage, journaux, cache, discrétion</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>CASB</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">proxy pour le <b>cloud</b> : visibilité (shadow IT), données, menaces, conformité</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0"><b>Sa limite</b> : une fois la barrière franchie, on fait ce qu'on veut.</p>
+</section>
+<section style="background: #1F5F99; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1F5F99; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La défense en profondeur : quatre couches</h2>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 6px 10px; display: flex; justify-content: center; color: #1F2328"><svg role="img" aria-label="Quatre couches emboîtées : réseau, hôtes, applications, données" width="640" height="120" viewBox="0 0 640 120" style="display: block; max-width: 100%"><g fill="#e4ecf3" stroke="#1F5F99" stroke-width="2"><rect x="4" y="4" width="632" height="112" rx="12"></rect><rect x="140" y="18" width="482" height="84" rx="10" fill="#FFFFFF"></rect><rect x="272" y="30" width="336" height="60" rx="8"></rect><rect x="432" y="41" width="162" height="38" rx="6" fill="#1F5F99"></rect></g><g font-family="Poppins, sans-serif" font-weight="600" font-size="14" text-anchor="middle" fill="#1F2328"><text x="72" y="65">1. Réseau</text><text x="206" y="65">2. Hôtes</text><text x="352" y="65">3. Applications</text><text x="513" y="65" fill="#FFFFFF">4. Données</text></g></svg></div>
+<p style="margin: 0">Des protections <b>différentes et indépendantes</b>, en série : il faut toutes les franchir. Images du cours : Vauban, les poupées russes, les épreuves de <b>Harry Potter</b>. On <b>ralentit et on contient</b> l'attaquant.</p>
+</section>
+<section style="background: #e4ecf3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #1F5F99; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Couche 1 : le réseau</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 120px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Mesure</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">À dire dans la copie</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Segmentation</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">séparer par des pare-feu ; le <b>Titanic</b> avait des cloisons trop basses</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Wi-Fi</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">WPA3 de préférence ; WEP et WPA sont dépassés</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>IDS et IPS</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">l'IDS <b>alerte</b>, l'IPS <b>bloque</b> en coupure, au risque de faux positifs</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>NAC</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">vérifie l'<b>identité</b> et la <b>santé du poste</b> avant de le brancher</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #1F5F99; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1F5F99; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Couche 2 : les hôtes</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Quatre gestes</b></p>
+<ol><li><b>Correctifs</b> : 90 % des attaques réussies utilisent une faille déjà corrigée (Gartner).</li><li>Supprimer les services inutilisés.</li><li>Revoir les paramètres par défaut.</li><li>Installer un antivirus ou un EDR.</li></ol></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Trois générations</b></p>
+<ul><li><b>Antivirus</b> : reconnaît des <b>signatures</b>.</li><li><b>EDR</b> : analyse les <b>comportements</b> du poste.</li><li><b>XDR</b> : un EDR qui <b>communique</b> avec les autres postes, pare-feu et IDS.</li></ul></div></div>
+</section>
+<section style="background: #e4ecf3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #1F5F99; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Couche 3 : les applications</h2>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0">Environ 10 000 bugs par million de lignes de code : il faut un <b>développement sécurisé</b>. L'<b>OWASP</b> publie gratuitement le Top 10 des failles les plus critiques. D'une édition à l'autre, les mêmes erreurs reviennent.</p></div>
+</section>
+
+</article>
+<article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+<footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">PI · Examen du 8 janv., 09:00</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 10/10</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #1F5F99">Organiser la défense</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 3 · 4/4 · TD6, suite · Protéger la donnée, détecter, réagir ; pièges</p>
+</header>
+
+<section style="background: #1F5F99; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1F5F99; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Couche 4 : chiffrer la donnée à chaque étape de sa vie</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Chiffrer</b> : rendre illisible avec une clé.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Déchiffrer</b> : rendre lisible <b>avec</b> la clé.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Décrypter</b> : rendre lisible <b>sans</b> la clé.</p></div></div>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<thead><tr><th style="width: 70px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328"></th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Symétrique</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b1c7db; color: #1F2328">Asymétrique</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Clé</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">une seule, <b>secrète</b>, partagée</td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>publique</b> pour chiffrer, <b>privée</b> pour déchiffrer</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Pour</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">rapide (AES 256 bits)</td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">aucun secret à transmettre</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328"><b>Contre</b></td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">il faut transmettre la clé ; une par correspondant</td><td style="padding: 3px 8px; border-top: 1px solid #b1c7db; vertical-align: top; color: #1F2328">lent, gourmand en ressources</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0"><b>HTTPS combine les deux</b> : l'asymétrique échange la clé, le symétrique échange les données.</p>
+</section>
+<section style="background: #e4ecf3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #1F5F99; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Trois autres outils pour la donnée</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>VPN</b> : un tunnel chiffré entre deux ordinateurs ou deux réseaux.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Stéganographie</b> : cacher l'<b>existence</b> du message, par exemple dans une image.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>DLP</b> : alerter ou bloquer une fuite, <b>volontaire ou non</b>.</p></div></div>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Détecter : SIEM et honeypot</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>SIEM</b></p>
+<p style="margin: 0">Il collecte les journaux de tous les équipements, les recoupe et retrace le chemin de l'attaque. « Le Power BI des logs. »</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Honeypot (pot de miel)</b></p>
+<p style="margin: 0">Un faux serveur attirant, que personne n'a de raison de visiter. Il sert à <b>détecter</b> l'intrus, l'<b>étudier</b>, l'<b>éloigner</b> des vraies ressources, le <b>décourager</b> et garder des <b>preuves</b>. Le piège est légal ; <b>contre-attaquer est interdit</b>.</p></div></div>
+<p style="margin: 0">Exemple : Macron en 2017, de faux messages mêlés aux vrais.</p>
+</section>
+<section style="background: #1F5F99; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1F5F99; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Réagir : une course contre la montre</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>L'attaquant</b> : de quelques minutes à quelques heures.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Le défenseur</b> (moyenne 2019) : <b>206 jours</b> pour détecter, puis <b>73</b> pour contenir.</p></div></div>
+<p style="margin: 0">Même l'ANSSI a été piratée : ce qui compte, c'est de réagir vite.</p>
+</section>
+<section style="background: #e4ecf3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #1F5F99; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La diapo de synthèse, qui relie tout</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>À gauche</b> : politique, processus, sensibilisation.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>Au centre</b> : périmètre, puis les quatre couches.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><p style="margin: 0"><b>À droite</b> : détecter, réagir, enquêter.</p></div></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #1F5F99; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; color: #1F5F99"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pièges</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px"><span>• Écrire <b>crypter</b> : on chiffre.</span><span>• Dire que l'IDS bloque : c'est l'<b>IPS</b>.</span><span>• Empiler des outils en oubliant les personnes.</span><span>• Oublier de <b>restaurer</b> : la cinquième étape.</span></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #1F5F99; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #1F5F99; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span><h2 style="margin: 0; background: #1F5F99; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">TD à refaire</h2><span style="color: #57606A">à refaire à l'écrit, avec tes mots</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #e4ecf3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #1F5F99">TD5</b><span>CIA + menaces + solutions</span></span><span style="background: #e4ecf3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #1F5F99">TD5</b><span>5 étapes NIST</span></span><span style="background: #e4ecf3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #1F5F99">TD6</b><span>les 4 couches</span></span><span style="background: #e4ecf3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #1F5F99">TD6</b><span>a) honeypot b) avantage</span></span></div>
+</section>
+
+</article>
+</main>
+<div class="end"><a class="quiz" href="../../quiz/pi-cours/"><span><b>Faire le quiz de ce mémo</b><span>85 questions, examen blanc et flashcards</span></span><i aria-hidden="true">→</i></a><nav class="nav" aria-label="Autres mémos"><a href="../pi-referentiels/"><small>Mémo précédent</small>Complément : référentiels, exploitation</a><a href="../pi-fiche/"><small>Mémo suivant</small>Fiche d&#x27;examen 2026 et annale</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+</body></html>
