@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM · FGE2-S4</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b10;--surface:#111620;--surface2:#182030;--border:#1e2840;
+  --blue:#00c8ff;--blue-dim:rgba(0,200,255,.1);--blue-glow:rgba(0,200,255,.2);
+  --green:#00e5a0;--green-dim:rgba(0,229,160,.1);
+  --red:#ff4f6b;--red-dim:rgba(255,79,107,.1);
+  --yellow:#ffd166;--yellow-dim:rgba(255,209,102,.1);
+  --purple:#b57bee;--purple-dim:rgba(181,123,238,.1);
+  --orange:#FF7B54;--orange-dim:rgba(255,123,84,.12);
+  --text:#b8c5e0;--text-dim:#3d4d68;--text-bright:#e8f0ff;
+  --mono:'JetBrains Mono',monospace;--sans:'Sora',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:100px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.18;pointer-events:none;z-index:0}
+.wrap{max-width:680px;margin:0 auto;padding:1.75rem 1.25rem 2rem;position:relative;z-index:1}
+
+/* ─── ONBOARDING ─── */
+#onboarding{position:fixed;inset:0;background:rgba(4,6,12,.95);backdrop-filter:blur(16px);z-index:500;display:flex;align-items:center;justify-content:center;padding:1.5rem;animation:fadeIn .3s ease}
+#onboarding.hidden{display:none}
+.ob-card{background:var(--surface);border:1px solid rgba(0,200,255,.2);border-radius:20px;padding:2.4rem 2rem;max-width:420px;width:100%;box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 0 1px rgba(0,200,255,.05);position:relative}
+.ob-card::before{content:'';position:absolute;inset:-1px;border-radius:21px;background:linear-gradient(135deg,rgba(0,200,255,.1),transparent 55%);z-index:-1;pointer-events:none}
+.ob-badge{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);background:var(--blue-dim);border:1px solid rgba(0,200,255,.2);padding:.25rem .8rem;border-radius:20px;display:inline-block;margin-bottom:1.5rem}
+.ob-card h2{font-size:1.55rem;font-weight:700;color:var(--text-bright);letter-spacing:-.03em;line-height:1.2;margin-bottom:.5rem}
+.ob-card h2 em{color:var(--orange);font-style:normal}
+.ob-card > p{font-size:.8rem;color:var(--text-dim);line-height:1.65;margin-bottom:1.6rem}
+.ob-field{position:relative;margin-bottom:.5rem}
+.ob-field-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:.9rem;pointer-events:none;z-index:1}
+.ob-input{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:.8rem 1rem .8rem 2.8rem;font-family:var(--sans);font-size:.92rem;color:var(--text-bright);outline:none;transition:border-color .2s,box-shadow .2s}
+.ob-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-dim)}
+.ob-input::placeholder{color:var(--text-dim)}
+.ob-err{font-family:var(--mono);font-size:.62rem;color:var(--red);min-height:1.1em;display:block;margin-bottom:.5rem;padding-left:.2rem}
+.ob-submit{width:100%;padding:.88rem;background:var(--orange);color:#fff;font-family:var(--sans);font-size:.92rem;font-weight:700;border:none;border-radius:10px;cursor:pointer;transition:all .2s;letter-spacing:.01em}
+.ob-submit:hover{background:#ff9070;box-shadow:0 6px 24px rgba(255,123,84,.3);transform:translateY(-1px)}
+.ob-divider{display:flex;align-items:center;gap:.7rem;margin:1.3rem 0 .9rem;color:var(--text-dim);font-size:.7rem}
+.ob-divider::before,.ob-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.ob-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.ob-chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:.38rem .8rem;font-size:.76rem;color:var(--text);cursor:pointer;transition:all .15s;user-select:none}
+.ob-chip:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-dim)}
+.ob-chip-av{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;color:#000;flex-shrink:0}
+
+/* ─── HEADER ─── */
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;gap:1rem}
+.hdr-left h1{font-size:1.25rem;font-weight:700;color:var(--text-bright);letter-spacing:-.02em}
+.hdr-left p{font-family:var(--mono);font-size:.6rem;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem}
+.upw{position:relative}
+.upill{display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:.3rem .8rem .3rem .35rem;cursor:pointer;transition:all .2s;user-select:none}
+.upill:hover,.upill.open{border-color:rgba(255,123,84,.35);background:var(--orange-dim)}
+.uav{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.64rem;font-weight:700;color:#000;flex-shrink:0}
+.uname{font-size:.8rem;font-weight:600;color:var(--text-bright)}
+.ucaret{font-size:.55rem;color:var(--text-dim);transition:transform .2s}
+.upill.open .ucaret{transform:rotate(180deg)}
+.uddrop{position:absolute;top:calc(100%+.45rem);right:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.4rem;min-width:190px;box-shadow:0 16px 48px rgba(0,0,0,.55);z-index:200;animation:dropIn .18s ease;display:none}
+.uddrop.open{display:block}
+.ud-lbl{font-family:var(--mono);font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);padding:.3rem .6rem .2rem;display:block}
+.ud-row{display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;border-radius:7px;cursor:pointer;transition:background .12s}
+.ud-row:hover{background:var(--surface2)}
+.ud-row.cur{background:var(--orange-dim)}
+.ud-rav{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:700;color:#000;flex-shrink:0}
+.ud-rname{font-size:.78rem;color:var(--text-bright);flex:1}
+.ud-check{color:var(--orange);font-size:.7rem}
+.ud-sep{height:1px;background:var(--border);margin:.3rem 0}
+.ud-act{display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;border-radius:7px;cursor:pointer;transition:background .12s;font-size:.78rem;color:var(--text-dim)}
+.ud-act:hover{background:var(--surface2);color:var(--text)}
+.ud-act.danger:hover{color:var(--red)}
+
+/* ─── PILLS STATS ─── */
+.stat-pills{display:flex;gap:.5rem;margin-bottom:1.8rem;flex-wrap:wrap}
+.spill{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.55rem .9rem;display:flex;align-items:center;gap:.5rem;flex:1;min-width:90px}
+.spill-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.spill-val{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--text-bright);line-height:1}
+.spill-lbl{font-size:.62rem;color:var(--text-dim);margin-top:1px}
+
+/* ─── SECTION LABEL ─── */
+.sec-lbl{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:.85rem;display:flex;align-items:center;gap:.6rem}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ─── SUBJECT CARD ─── */
+.sub-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;margin-bottom:1rem;overflow:hidden;animation:fadeUp .4s ease both}
+.sub-card:nth-child(2){animation-delay:.07s}
+.sub-hdr{display:flex;align-items:center;gap:1rem;padding:1.3rem 1.5rem;border-bottom:1px solid var(--border);position:relative}
+.sub-accent{position:absolute;top:0;left:0;width:3px;height:100%}
+.sub-icon{font-size:1.5rem;flex-shrink:0}
+.sub-info{flex:1;min-width:0}
+.sub-info h2{font-size:1rem;font-weight:700;color:var(--text-bright);letter-spacing:-.02em;margin-bottom:.15rem}
+.sub-info p{font-size:.7rem;color:var(--text-dim)}
+.sub-right{display:flex;align-items:center;gap:.9rem;flex-shrink:0}
+.ring{position:relative;width:52px;height:52px;flex-shrink:0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rg-bg{stroke:var(--surface2);stroke-width:5;fill:none}
+.rg-fill{stroke-width:5;fill:none;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+.ring-lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--text-bright)}
+.rev-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.55rem 1.1rem;border-radius:9px;font-family:var(--sans);font-size:.78rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s;border:none;white-space:nowrap}
+
+/* ─── CHAPTER ROWS ─── */
+.ch-list{padding:.4rem 0}
+.ch-row{display:flex;align-items:center;gap:.9rem;padding:.8rem 1.5rem;transition:background .15s;cursor:default}
+.ch-row:not(:last-child){border-bottom:1px solid var(--border)}
+.ch-row:hover{background:var(--surface2)}
+.ch-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ch-info{flex:1;min-width:0}
+.ch-name{font-size:.82rem;font-weight:600;color:var(--text-bright);margin-bottom:.3rem}
+.ch-meta{font-family:var(--mono);font-size:.6rem;color:var(--text-dim)}
+.ch-bar-wrap{width:120px;flex-shrink:0}
+.ch-bar-bg{height:4px;background:var(--surface2);border-radius:2px;overflow:hidden;margin-bottom:.25rem}
+.ch-bar-fill{height:100%;border-radius:2px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.ch-pct{font-family:var(--mono);font-size:.65rem;font-weight:700;text-align:right}
+.ch-badge{font-family:var(--mono);font-size:.58rem;font-weight:600;padding:.18rem .5rem;border-radius:8px;flex-shrink:0;text-align:center;width:58px}
+.b-none{background:var(--surface2);color:var(--text-dim);border:1px solid var(--border)}
+.b-low{background:var(--red-dim);color:var(--red);border:1px solid rgba(255,79,107,.25)}
+.b-mid{background:var(--yellow-dim);color:var(--yellow);border:1px solid rgba(255,209,102,.25)}
+.b-good{background:var(--green-dim);color:var(--green);border:1px solid rgba(0,229,160,.25)}
+.b-top{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(0,200,255,.3)}
+.ch-launch{display:inline-flex;align-items:center;padding:.35rem .7rem;border-radius:7px;font-family:var(--sans);font-size:.68rem;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--text-dim);background:none;transition:all .15s;white-space:nowrap;flex-shrink:0}
+.ch-launch:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-dim)}
+
+/* ─── TOAST ─── */
+#toasts{position:fixed;bottom:90px;right:1rem;display:flex;flex-direction:column;gap:.4rem;z-index:600;pointer-events:none}
+.toast{display:flex;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.65rem .9rem;font-size:.78rem;color:var(--text-bright);box-shadow:0 8px 32px rgba(0,0,0,.5);pointer-events:all;animation:toastIn .25s ease;max-width:260px}
+.tok{border-color:rgba(0,229,160,.35)}.terr{border-color:rgba(255,79,107,.35)}.tinf{border-color:rgba(0,200,255,.35)}
+.tx{margin-left:auto;background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:.8rem;padding:0 0 0 .3rem}
+.tx:hover{color:var(--text)}
+
+/* ─── ANIMS ─── */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes toastIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+
+@media(max-width:520px){
+  .ch-bar-wrap{width:80px}
+  .ch-badge{display:none}
+  .sub-right .ring{width:44px;height:44px}
+}
+
+.bnav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:440px;background:var(--surface);border:1px solid var(--border);border-radius:28px;box-shadow:0 8px 40px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.4);display:flex;align-items:stretch;height:68px;padding:8px 6px;z-index:400;}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;text-decoration:none;font-family:var(--sans);font-size:.58rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim);transition:color .2s;border-radius:20px;padding:0 4px;cursor:pointer;position:relative;}
+.bnav-icon-bg{width:40px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .15s;}
+.bnav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .15s;}
+.bnav-item:hover .bnav-icon-bg{background:rgba(255,255,255,.04);}
+.bnav-item.active{color:var(--orange);}
+.bnav-item.active .bnav-icon-bg{background:var(--orange-dim);}
+.bnav-item.active svg{stroke-width:2.3;}
+.bnav-item.active::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--orange);}
+
+</style>
+</head>
+<body>
+<a href="../" style="display:block;position:relative;z-index:9999;background:#0e131c;color:#fff;text-align:center;padding:13px 16px;font:600 15px system-ui,sans-serif;text-decoration:none;border-bottom:1px solid #38445a">Page archivée. Aller aux mémos et quiz du S5 →</a>
+
+<!-- ══ ONBOARDING ══ -->
+<div id="onboarding" class="hidden">
+  <div class="ob-card">
+    <div class="ob-badge">FGE2-S4 · EPF Engineering</div>
+    <h2>Tes <em>révisions</em><br>t'attendent 👋</h2>
+    <p>Entre ton prénom pour suivre ta progression et retrouver tes scores sur tous tes appareils.</p>
+    <div class="ob-field">
+      <span class="ob-field-icon">👤</span>
+      <input class="ob-input" id="ob-input" type="text" placeholder="Ton prénom ou pseudo…" maxlength="20" autocomplete="off" spellcheck="false">
+    </div>
+    <span class="ob-err" id="ob-err"></span>
+    <button class="ob-submit" onclick="createProfile()">C'est parti →</button>
+    <div id="ob-existing-wrap" style="display:none">
+      <div class="ob-divider">ou reprendre en tant que</div>
+      <div class="ob-chips" id="ob-chips"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div class="wrap" id="app" style="display:none">
+
+  <!-- Header -->
+  <div class="hdr">
+    <div class="hdr-left">
+      <h1>QCM · Physique</h1>
+      <p id="hdate"></p>
+    </div>
+    <div class="upw">
+      <div class="upill" id="upill" onclick="toggleDrop()">
+        <div class="uav" id="uav"></div>
+        <span class="uname" id="uname"></span>
+        <span class="ucaret">▾</span>
+      </div>
+      <div class="uddrop" id="uddrop">
+        <span class="ud-lbl">Profils</span>
+        <div id="ud-list"></div>
+        <div class="ud-sep"></div>
+        <div class="ud-act" onclick="openOB()">＋ Nouveau profil</div>
+        <div class="ud-act" onclick="window.location.href='profil.html'">⚙ Gérer les profils</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats pills -->
+  <div class="stat-pills">
+    <div class="spill"><span class="spill-dot" style="background:var(--blue)"></span><div><div class="spill-val" id="gs1">—</div><div class="spill-lbl">Sessions</div></div></div>
+    <div class="spill"><span class="spill-dot" style="background:var(--green)"></span><div><div class="spill-val" id="gs2">—</div><div class="spill-lbl">Score moy.</div></div></div>
+    <div class="spill"><span class="spill-dot" style="background:var(--yellow)"></span><div><div class="spill-val" id="gs3">—</div><div class="spill-lbl">Meilleur ch.</div></div></div>
+  </div>
+
+  <div class="sec-lbl">Choisir un sujet</div>
+
+  <!-- EM Subject card -->
+  <div class="sub-card">
+    <div class="sub-hdr">
+      <div class="sub-accent" style="background:var(--blue)"></div>
+      <div class="sub-icon">⚡</div>
+      <div class="sub-info">
+        <h2>Électromagnétisme</h2>
+        <p>Ondes EM · Induction · Couplage électromécanique</p>
+      </div>
+      <div class="sub-right">
+        <div class="ring">
+          <svg viewBox="0 0 52 52"><circle class="rg-bg" cx="26" cy="26" r="21"/><circle class="rg-fill" id="rem" cx="26" cy="26" r="21" stroke="var(--blue)"/></svg>
+          <div class="ring-lbl" id="reml">—</div>
+        </div>
+        <a class="rev-btn" id="bem" href="quiz_physique.html?subject=em" style="background:var(--blue-dim);color:var(--blue);border:1px solid rgba(0,200,255,.25)">Réviser →</a>
+      </div>
+    </div>
+    <div class="ch-list" id="ch-em"></div>
+  </div>
+
+  <!-- PM Subject card -->
+  <div class="sub-card">
+    <div class="sub-hdr">
+      <div class="sub-accent" style="background:var(--purple)"></div>
+      <div class="sub-icon">🌀</div>
+      <div class="sub-info">
+        <h2>Physique Moderne</h2>
+        <p>Relativité restreinte · Mécanique quantique</p>
+      </div>
+      <div class="sub-right">
+        <div class="ring">
+          <svg viewBox="0 0 52 52"><circle class="rg-bg" cx="26" cy="26" r="21"/><circle class="rg-fill" id="rpm" cx="26" cy="26" r="21" stroke="var(--purple)"/></svg>
+          <div class="ring-lbl" id="rpml">—</div>
+        </div>
+        <a class="rev-btn" id="bpm" href="quiz_physique.html?subject=pm" style="background:var(--purple-dim);color:var(--purple);border:1px solid rgba(181,123,238,.25)">Réviser →</a>
+      </div>
+    </div>
+    <div class="ch-list" id="ch-pm"></div>
+  </div>
+
+</div>
+
+<div id="toasts"></div>
+<nav class="bnav">
+  <a href="accueil.html" class="bnav-item" aria-label="Accueil"><div class="bnav-icon-bg"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg></div><span>Accueil</span></a>
+  <a href="index.html" class="bnav-item active" aria-label="QCM"><div class="bnav-icon-bg"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><span>QCM</span></a>
+  <a href="index_fiches.html" class="bnav-item" aria-label="Fiches"><div class="bnav-icon-bg"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><span>Fiches</span></a>
+  <a href="profil.html" class="bnav-item" aria-label="Profil"><div class="bnav-icon-bg"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><span>Profil</span></a>
+</nav>
+
+<script>
+// ── CONFIG ──
+const CHAPTERS = {
+  em_ondes:       {label:'Ondes EM',             sub:'em', color:'var(--blue)',   n:25},
+  em_induction:   {label:'Induction',            sub:'em', color:'var(--blue)',   n:25},
+  rel_restreinte: {label:'Relativité restreinte',sub:'pm', color:'var(--purple)',n:25},
+  meca_quant:     {label:'Mécanique quantique',  sub:'pm', color:'var(--green)', n:25},
+};
+const SUBS = {
+  em:{chs:['em_ondes','em_induction']},
+  pm:{chs:['rel_restreinte','meca_quant']},
+};
+const COLORS = ['#00c8ff','#00e5a0','#b57bee','#ff9f43','#ff4f6b','#ffd166','#54a0ff','#ff6b81'];
+const avc = n => { let h=0; for(let c of n) h=(h*31+c.charCodeAt(0))&0xffffffff; return COLORS[Math.abs(h)%COLORS.length]; };
+const ini = n => n.slice(0,2).toUpperCase();
+
+// ── STORAGE ──
+const KU='pq_users', KC='pq_current';
+const sk=u=>`pq_sc_${u}`;
+const getCur=()=>localStorage.getItem(KC)||null;
+const setCur=u=>localStorage.setItem(KC,u);
+const getUsers=()=>{try{return JSON.parse(localStorage.getItem(KU)||'[]')}catch{return[]}};
+const addUser=u=>{const l=getUsers();if(!l.includes(u)){l.push(u);localStorage.setItem(KU,JSON.stringify(l))}};
+const rmUser=u=>{const l=getUsers().filter(x=>x!==u);localStorage.setItem(KU,JSON.stringify(l))};
+const loadSc=u=>{try{return JSON.parse(localStorage.getItem(sk(u))||'{}')}catch{return{}}};
+const saveSc=(u,d)=>localStorage.setItem(sk(u),JSON.stringify(d));
+
+// ── ONBOARDING ──
+function showOB() {
+  document.getElementById('app').style.display='none';
+  const ob=document.getElementById('onboarding');
+  ob.classList.remove('hidden');
+  const users=getUsers(), wrap=document.getElementById('ob-existing-wrap'), chips=document.getElementById('ob-chips');
+  chips.innerHTML='';
+  if(users.length){
+    wrap.style.display='block';
+    users.forEach(u=>{
+      const c=document.createElement('div'); c.className='ob-chip';
+      c.innerHTML=`<div class="ob-chip-av" style="background:${avc(u)}">${ini(u)}</div>${u}`;
+      c.onclick=()=>switchUser(u); chips.appendChild(c);
+    });
+  } else wrap.style.display='none';
+  setTimeout(()=>document.getElementById('ob-input').focus(),80);
+}
+function openOB(){closeDrop();showOB();}
+function createProfile(){
+  const v=document.getElementById('ob-input').value.trim();
+  const err=document.getElementById('ob-err');
+  if(!v){err.textContent='Saisis un prénom ou un pseudo.';return;}
+  if(v.length<2){err.textContent='Au moins 2 caractères.';return;}
+  if(!/^[a-zA-ZÀ-ÿ0-9_\-. ]+$/.test(v)){err.textContent='Caractères invalides.';return;}
+  err.textContent=''; addUser(v); setCur(v);
+  document.getElementById('onboarding').classList.add('hidden');
+  document.getElementById('ob-input').value='';
+  loadApp(); toast(`Bienvenue ${v} ! 👋`,'tok');
+}
+function switchUser(u){setCur(u);document.getElementById('onboarding').classList.add('hidden');closeDrop();loadApp();}
+document.getElementById('ob-input').addEventListener('keydown',e=>{
+  if(e.key==='Enter')createProfile();
+  document.getElementById('ob-err').textContent='';
+});
+
+// ── APP ──
+function loadApp() {
+  const u=getCur(); if(!u||!getUsers().includes(u)){showOB();return;}
+  document.getElementById('app').style.display='block';
+  const now=new Date();
+  document.getElementById('hdate').textContent=now.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long'}).toUpperCase();
+  const col=avc(u);
+  const av=document.getElementById('uav'); av.textContent=ini(u); av.style.background=col;
+  document.getElementById('uname').textContent=u;
+  const enc=encodeURIComponent(u);
+  document.getElementById('bem').href=`quiz_physique.html?subject=em&user=${enc}`;
+  document.getElementById('bpm').href=`quiz_physique.html?subject=pm&user=${enc}`;
+  renderDash(u); renderDrop(u);
+}
+
+function renderDash(u) {
+  const sc=loadSc(u); let sess=0, bests=[], bname='—', bpct=-1;
+  Object.entries(CHAPTERS).forEach(([k,ch])=>{
+    const d=sc[k]; if(!d?.sessions?.length) return;
+    sess+=d.sessions.length;
+    if(d.best>0) bests.push(d.best);
+    if(d.best>bpct){bpct=d.best; bname=ch.label.split(' ').slice(0,2).join(' ');}
+  });
+  const avg=bests.length?Math.round(bests.reduce((a,b)=>a+b,0)/bests.length):null;
+  setEl('gs1',sess||'0'); setEl('gs2',avg!==null?avg+'%':'—'); setEl('gs3',bpct>0?bname:'—');
+  renderSub('em',sc); renderSub('pm',sc);
+}
+
+function renderSub(sub,sc) {
+  const chIds=SUBS[sub].chs;
+  const rel=document.getElementById(`r${sub}`), lel=document.getElementById(`r${sub}l`);
+  const bests=chIds.map(k=>sc[k]?.best||0).filter(v=>v>0);
+  const avg=bests.length?Math.round(bests.reduce((a,b)=>a+b,0)/bests.length):null;
+  const C=2*Math.PI*21; rel.style.strokeDasharray=C;
+  rel.style.strokeDashoffset=avg!==null?C*(1-avg/100):C;
+  lel.textContent=avg!==null?avg+'%':'—';
+  const tel=document.getElementById(`ch-${sub}`); tel.innerHTML='';
+  chIds.forEach(k=>{
+    const ch=CHAPTERS[k], d=sc[k];
+    const best=d?.best||0, sess=d?.sessions?.length||0, last=d?.last?fmtDate(d.last):'';
+    let bc='b-none',bt='—';
+    if(sess>0){
+      bc=best>=90?'b-top':best>=70?'b-good':best>=50?'b-mid':'b-low';
+      bt=best>=90?'★ '+best+'%':best+'%';
+    }
+    const bclr=best>=80?'var(--green)':best>=55?'var(--yellow)':best>0?'var(--red)':'var(--surface2)';
+    const pclr=best>=80?'var(--green)':best>=55?'var(--yellow)':best>0?'var(--red)':'var(--text-dim)';
+    const row=document.createElement('div'); row.className='ch-row';
+    row.innerHTML=`
+      <div class="ch-dot" style="background:${ch.color}"></div>
+      <div class="ch-info">
+        <div class="ch-name">${ch.label}</div>
+        <div class="ch-meta">${ch.n} questions${sess?' · '+sess+' session'+(sess>1?'s':''):''}${last?' · '+last:''}</div>
+      </div>
+      <div class="ch-bar-wrap">
+        <div class="ch-bar-bg"><div class="ch-bar-fill" style="width:0%;background:${bclr}" data-w="${best}"></div></div>
+        <div class="ch-pct" style="color:${pclr}">${best>0?best+'%':'–'}</div>
+      </div>
+      <span class="ch-badge ${bc}">${bt}</span>
+      <a class="ch-launch" href="quiz_physique.html?subject=${sub}&user=${encodeURIComponent(getCur()||'')}">Lancer →</a>`;
+    tel.appendChild(row);
+  });
+  setTimeout(()=>tel.querySelectorAll('.ch-bar-fill').forEach(b=>{b.style.width=b.dataset.w+'%';}),80);
+}
+
+// ── DROPDOWN ──
+function renderDrop(cur){
+  const users=getUsers(), list=document.getElementById('ud-list'); list.innerHTML='';
+  users.forEach(u=>{
+    const col=avc(u); const r=document.createElement('div'); r.className='ud-row'+(u===cur?' cur':'');
+    r.innerHTML=`<div class="ud-rav" style="background:${col}">${ini(u)}</div><span class="ud-rname">${u}</span>${u===cur?'<span class="ud-check">●</span>':''}`;
+    r.onclick=()=>{if(u!==cur)switchUser(u);else closeDrop();};
+    list.appendChild(r);
+  });
+}
+function toggleDrop(){const d=document.getElementById('uddrop'),p=document.getElementById('upill');if(d.classList.contains('open')){closeDrop();}else{p.classList.add('open');d.classList.add('open');}}
+function closeDrop(){document.getElementById('upill').classList.remove('open');document.getElementById('uddrop').classList.remove('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('.upw'))closeDrop();});
+
+// ── UTILS ──
+const setEl=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+const fmtDate=s=>{if(!s)return'';const d=new Date(s+'T12:00:00'),t=new Date(),y=new Date(t);y.setDate(t.getDate()-1);if(d.toDateString()===t.toDateString())return"Aujourd'hui";if(d.toDateString()===y.toDateString())return'Hier';return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});};
+function toast(msg,cls='tinf',dur=4000){
+  const icons={tok:'✅',terr:'❌',tinf:'💡'};
+  const w=document.getElementById('toasts'); const t=document.createElement('div'); t.className=`toast ${cls}`;
+  t.innerHTML=`<span>${icons[cls]||'💡'}</span><span style="flex:1">${msg}</span><button class="tx" onclick="this.parentElement.remove()">✕</button>`;
+  w.appendChild(t);
+  if(dur>0)setTimeout(()=>{t.style.opacity='0';t.style.transition='.25s';setTimeout(()=>t.remove(),250);},dur);
+  return t;
+}
+
+// ── BOOT ──
+(()=>{
+  const params=new URLSearchParams(window.location.search);
+  const setup=params.get('setup');
+  if(setup){try{const token=atob(setup);if(token.startsWith('gh')){localStorage.setItem('pq_gh_token',token);window.history.replaceState({},'',window.location.pathname);setTimeout(()=>toast('Token GitHub configuré ✓','tok',6000),600);}}catch(e){}}
+  const u=getCur();
+  if(u&&getUsers().includes(u))loadApp();
+  else showOB();
+})();
+</script>
+</body>
+</html>

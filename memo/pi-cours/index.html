@@ -32,8 +32,11 @@ main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
 .a4 [style*="display: flex"]:has(>pre){flex-direction:column}
 }
 @media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
-</style></head><body>
-<div class="bar"><div><a href="../../s5/#pi">← Mémos</a><span class="t">Cours 2026 : TD1 à TD6</span><a class="go" href="../../quiz/pi-cours/">Quiz</a></div></div>
+</style><style id="rev">body{background:#dfe8f1}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/pi">← Mémos</a><span class="t">Cours 2026 : TD1 à TD6</span><a class="go" href="../../quiz/pi-cours/">Quiz</a></div></div>
 <main>
 <article class="a4" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
 <footer style="position: absolute; left: 30px; bottom: 7px; font-size: 10.5px; line-height: 1.2; color: #57606A">LEFEBVRE Benjamin</footer>
@@ -650,5 +653,9 @@ main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
 
 </article>
 </main>
-<div class="end"><a class="quiz" href="../../quiz/pi-cours/"><span><b>Faire le quiz de ce mémo</b><span>85 questions, examen blanc et flashcards</span></span><i aria-hidden="true">→</i></a><nav class="nav" aria-label="Autres mémos"><a href="../pi-referentiels/"><small>Mémo précédent</small>Complément : référentiels, exploitation</a><a href="../pi-fiche/"><small>Mémo suivant</small>Fiche d&#x27;examen 2026 et annale</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<div class="end"><a class="quiz" href="../../quiz/pi-cours/"><span><b>Faire le quiz de ce mémo</b><span>85 questions, examen blanc et flashcards</span></span><i aria-hidden="true">→</i></a><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../pi-fiche/"><small>Mémo suivant</small>Fiche d&#x27;examen 2026 et annale</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="pi-cours",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
 </body></html>

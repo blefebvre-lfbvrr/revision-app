@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mes Fiches de Révision</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#F5F2EC; --surface:#FFFFFF; --text:#1A1814; --muted:#7A7670; --border:#E2DDD5; }
+    body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:3rem 1.5rem 100px; }
+    header { max-width:800px; margin:0 auto 3.5rem; }
+    .eyebrow { font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:8px; margin-bottom:1rem; }
+    .eyebrow::before { content:''; display:inline-block; width:20px; height:1px; background:var(--muted); }
+    h1 { font-family:'DM Serif Display',Georgia,serif; font-size:clamp(2.2rem,5vw,3.2rem); font-weight:400; line-height:1.1; color:var(--text); margin-bottom:.6rem; }
+    .subtitle { font-size:.95rem; color:var(--muted); margin-bottom:1.5rem; }
+    .stats-bar { max-width:800px; margin:0 auto 2.5rem; display:flex; gap:2rem; padding:1.25rem 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .stat-num { font-family:'DM Serif Display',serif; font-size:1.5rem; line-height:1; display:block; }
+    .stat-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; display:block; margin-top:3px; }
+    .section-label { max-width:800px; margin:0 auto 1rem; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+    .grid { max-width:800px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:1rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.5rem 1.75rem; text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:1rem; transition:transform .18s ease,box-shadow .18s ease; position:relative; overflow:hidden; }
+    .card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--card-accent); border-radius:16px 16px 0 0; }
+    .card:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(0,0,0,.09); }
+    .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; }
+    .badge { display:inline-flex; align-items:center; font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:100px; flex-shrink:0; }
+    .icon-wrap { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .card-title { font-family:'DM Serif Display',serif; font-size:1.15rem; font-weight:400; line-height:1.3; margin-bottom:.4rem; }
+    .card-desc { font-size:.82rem; color:var(--muted); line-height:1.55; }
+    .card-topics { display:flex; flex-wrap:wrap; gap:6px; margin-top:.25rem; }
+    .topic-pill { font-size:11px; background:var(--card-bg); color:var(--card-accent); padding:3px 9px; border-radius:100px; font-weight:500; }
+    .card-footer { display:flex; align-items:center; justify-content:space-between; padding-top:.75rem; border-top:1px solid var(--border); font-size:12px; color:var(--muted); }
+    .open-link { display:flex; align-items:center; gap:4px; color:var(--card-accent); font-weight:600; font-size:12px; }
+    .open-link svg { width:13px; height:13px; transition:transform .15s ease; }
+    .card:hover .open-link svg { transform:translate(2px,-2px); }
+    footer { max-width:800px; margin:3rem auto 0; text-align:center; font-size:12px; color:var(--muted); }
+  
+.bnav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:440px;background:rgba(255,255,255,.97);border:1px solid #E2DDD5;border-radius:28px;box-shadow:0 4px 28px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.06);display:flex;align-items:stretch;height:68px;padding:8px 6px;z-index:400;}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;text-decoration:none;font-family:'DM Sans','Sora',sans-serif;font-size:.58rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#b0b8c4;transition:color .2s;border-radius:20px;padding:0 4px;cursor:pointer;position:relative;}
+.bnav-icon-bg{width:40px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.bnav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .15s;}
+.bnav-item:hover .bnav-icon-bg{background:rgba(0,0,0,.04);}
+.bnav-item.active{color:#FF7B54;}
+.bnav-item.active .bnav-icon-bg{background:rgba(255,123,84,.12);}
+.bnav-item.active svg{stroke-width:2.3;}
+.bnav-item.active::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#FF7B54;}
+
+</style>
+</head>
+<body>
+<a href="../" style="display:block;position:relative;z-index:9999;background:#0e131c;color:#fff;text-align:center;padding:13px 16px;font:600 15px system-ui,sans-serif;text-decoration:none;border-bottom:1px solid #38445a">Page archivée. Aller aux mémos et quiz du S5 →</a>
+
+  <header>
+    <span class="eyebrow">EPF S4 · Espace de révision</span>
+    <h1>Fiches de révision</h1>
+    <p class="subtitle">3 matières, toutes tes ressources au même endroit.</p>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Fiches</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Matières</span></div>
+    <div class="stat"><span class="stat-num">2026</span><span class="stat-label">S4</span></div>
+  </div>
+
+  <p class="section-label">Semestre 5 · Examens de janvier</p>
+
+  <div class="grid" style="margin-bottom:2.5rem">
+
+    <a class="card" href="../"
+       style="--card-accent:#0E6B63;--card-bg:#E2EDEC;">
+      <div class="card-top">
+        <div class="icon-wrap" style="background:#E2EDEC;">🎓</div>
+        <span class="badge" style="background:#CFE1E0;color:#0E6B63;">S5</span>
+      </div>
+      <div>
+        <p class="card-title">Mémos et quiz du S5</p>
+        <p class="card-desc">Un mémo par séance de révision, chacun avec sa page et son quiz.</p>
+        <div class="card-topics">
+          <span class="topic-pill">Stats</span>
+          <span class="topic-pill">CdS</span>
+          <span class="topic-pill">Conversion</span>
+          <span class="topic-pill">Protection info</span>
+          <span class="topic-pill">PCS</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Examens du 4 au 14 janvier 2027</span>
+        <span class="open-link">Ouvrir<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3V9"/></svg></span>
+      </div>
+    </a>
+
+  </div>
+
+  <p class="section-label">Fiches du S4</p>
+
+  <div class="grid">
+
+    <a class="card" href="../fiche_revision_CC_electronique.html"
+       style="--card-accent:#1A5FA8;--card-bg:#E4EFF9;">
+      <div class="card-top">
+        <div class="icon-wrap" style="background:#E4EFF9;">⚡</div>
+        <span class="badge" style="background:#D0E4F5;color:#1A5FA8;">Électronique</span>
+      </div>
+      <div>
+        <p class="card-title">Fiche CC — Électronique Appliquée</p>
+        <p class="card-desc">Systèmes de numération, conversions binaire/hexadécimal, fonctions logiques &amp; Karnaugh, CNA R-2R.</p>
+        <div class="card-topics">
+          <span class="topic-pill">Binaire</span>
+          <span class="topic-pill">Hexadécimal</span>
+          <span class="topic-pill">Karnaugh</span>
+          <span class="topic-pill">CNA</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Contrôle continu</span>
+        <span class="open-link">Ouvrir<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3V9"/></svg></span>
+      </div>
+    </a>
+
+    <a class="card" href="../fiche_droit_brevets.html"
+       style="--card-accent:#6D2F9A;--card-bg:#F2EBF7;">
+      <div class="card-top">
+        <div class="icon-wrap" style="background:#F2EBF7;">⚖️</div>
+        <span class="badge" style="background:#E4D3F0;color:#6D2F9A;">Droit</span>
+      </div>
+      <div>
+        <p class="card-title">Fiche de Révision — Droit des Brevets</p>
+        <p class="card-desc">Conditions de brevetabilité, obtention d'un brevet, contrats de licence, contentieux et délais clés.</p>
+        <div class="card-topics">
+          <span class="topic-pill">Brevetabilité</span>
+          <span class="topic-pill">Contrats</span>
+          <span class="topic-pill">Contentieux</span>
+          <span class="topic-pill">Délais</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Cours Humblot Benoît</span>
+        <span class="open-link">Ouvrir<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3V9"/></svg></span>
+      </div>
+    </a>
+
+    <a class="card" href="../fiche_BET_math.html"
+       style="--card-accent:#2D6E3A;--card-bg:#EAF5ED;">
+      <div class="card-top">
+        <div class="icon-wrap" style="background:#EAF5ED;">∑</div>
+        <span class="badge" style="background:#C8EAD0;color:#2D6E3A;">Mathématiques</span>
+      </div>
+      <div>
+        <p class="card-title">BET — Mathématiques pour l'ingénieur S4</p>
+        <p class="card-desc">Variables aléatoires continues, théorèmes limites, séries de Fourier &amp; MATLAB. Recto-verso.</p>
+        <div class="card-topics">
+          <span class="topic-pill">Probabilités</span>
+          <span class="topic-pill">Fourier</span>
+          <span class="topic-pill">MATLAB</span>
+          <span class="topic-pill">TCL</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Bureau d'études — 11 mai 2026</span>
+        <span class="open-link">Ouvrir<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3V9"/></svg></span>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>Placez tous les fichiers dans le même dossier pour que la navigation fonctionne.</footer>
+
+<nav class="bnav">
+  <a href="accueil.html" class="bnav-item" aria-label="Accueil"><div class="bnav-icon-bg"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg></div><span>Accueil</span></a>
+  <a href="index.html" class="bnav-item" aria-label="QCM"><div class="bnav-icon-bg"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><span>QCM</span></a>
+  <a href="index_fiches.html" class="bnav-item active" aria-label="Fiches"><div class="bnav-icon-bg"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><span>Fiches</span></a>
+  <a href="profil.html" class="bnav-item" aria-label="Profil"><div class="bnav-icon-bg"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><span>Profil</span></a>
+</nav>
+</body>
+</html>
