@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo Capteurs · Cinq sujets blancs corrigés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#00607A;--tint:#e6eff2}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+
+.doc{width:min(100% - 24px,860px);background:#fff;border-radius:26px;padding:34px 44px 40px;font-size:16px;line-height:1.6;box-shadow:0 2px 14px rgba(28,43,74,.1);overflow-wrap:break-word}
+.doc h1{font:700 30px/1.15 Poppins,sans-serif;color:var(--acc);margin:0 0 6px;text-wrap:balance}.doc .kk{font-weight:600;color:#57606a;margin:0 0 8px;font-size:14px}
+.doc h2{font:600 21px/1.25 Poppins,sans-serif;color:var(--acc);margin:38px 0 10px;padding-top:16px;border-top:2px solid #e6eaf0;scroll-margin-top:76px}.doc h3{font:600 17px/1.3 Poppins,sans-serif;margin:26px 0 8px}.doc h4{margin:20px 0 6px}
+.doc p,.doc ul,.doc ol{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px}.doc li{margin:0 0 6px}.doc li>p{margin:0 0 6px}.doc img{max-width:100%;height:auto;display:block;margin:12px auto}
+.doc .tw{overflow-x:auto;margin:0 0 16px;border:1px solid #dfe4ec;border-radius:14px}.doc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}.doc th,.doc td{padding:9px 12px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;min-width:84px}.doc tr:last-child td{border-bottom:0}.doc thead th{background:var(--tint);color:var(--acc);font-weight:600}
+.doc pre{background:#f3f5f9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}.doc code{font-family:"JetBrains Mono",monospace;font-size:.9em}.doc .eq,.doc .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}.doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.doc input[type=checkbox]{margin:0 8px 0 0;width:16px;height:16px;accent-color:var(--acc)}.doc li:has(>input),.doc li:has(>p>input),.doc li:has(>label){list-style:none;margin-left:-20px}
+.som{background:var(--tint);border-radius:16px;margin:18px 0}.som summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--acc)}.som ol{list-style:none;margin:0;padding:0 18px 12px}.som li{margin:0}.som a{display:block;padding:7px 0;color:#1f2328}
+@media(max-width:840px){.doc{width:100%;border-radius:0;padding:22px 16px 28px}.doc h1{font-size:25px}.doc h2{font-size:19px}}
+@media print{.doc{width:auto;box-shadow:none;padding:0;border-radius:0}.som{display:none}@page{margin:14mm}}
+</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/cap">← Mémos</a><span class="t">Cinq sujets blancs corrigés</span></div></div>
+<main>
+<article class="doc"><p class="kk">Capteurs · Révision d&#x27;examen</p><h1>Cinq sujets blancs corrigés</h1><details class="som"><summary>Sommaire</summary><ol><li><a href="#p1">Sujet 1 — Transmetteur de pression 4–20 mA</a></li><li><a href="#p2">Sujet 2 — Thermistance CTN sur microcontrôleur</a></li><li><a href="#p3">Sujet 3 — Peson à jauges de déformation</a></li><li><a href="#p4">Sujet 4 — Erreurs, incertitudes et filtrage</a></li><li><a href="#p5">Sujet 5 — Synthèse : thermomètre à sonde Pt100</a></li><li><a href="#p6">Corrigés</a></li></ol></details>
+<div><p>Cinq sujets d&#39;entraînement d&#39;une heure chacun, construits à partir des TD1 à TD6 avec des données nouvelles. Compose sans regarder les corrigés, regroupés en fin de document. Calculatrice autorisée, documents interdits, barème indicatif sur 20.</p>
+<h2 id="p1">Sujet 1 — Transmetteur de pression 4–20 mA</h2>
+<p><strong>Durée : 1 h.</strong> Thèmes : vocabulaire, chaîne de mesure, boucle de courant, numérisation, incertitude.</p>
+<h3>Exercice 1 — Questions de cours (5 points)</h3>
+<ol>
+<li>Classer en capteur actif ou passif, en justifiant : un thermocouple, une jauge de déformation, une sonde Pt100.</li>
+<li>Le degré Celsius est-il une unité de base du SI ? Donner l&#39;unité de base de la température et la relation entre les deux.</li>
+<li>Définir l&#39;étendue de mesure, la sensibilité et la résolution d&#39;une chaîne de mesure.</li>
+<li>Pourquoi les transmetteurs industriels utilisent-ils une boucle 4–20 mA plutôt que 0–20 mA ?</li>
+</ol>
+<h3>Exercice 2 — Mesure de pression (11 points)</h3>
+<p>On mesure la pression p dans un réservoir, de 0 à 6 bar. Le transmetteur délivre un courant I linéaire, de 4 mA pour 0 bar à 20 mA pour 6 bar. Ce courant traverse une résistance de mesure Rs = 250 Ω. La tension U aux bornes de Rs est numérisée par un CAN 12 bits de pleine échelle 0–5 V, puis un programme affiche p en bar.</p>
+<ol>
+<li>Quel est le mesurande ? Donner ses caractéristiques (nature, unité, étendue).</li>
+<li>Faire le schéma de la chaîne de mesure en nommant chaque signal et sa plage de variation.</li>
+<li>Donner l&#39;équation I = f(p) et tracer la caractéristique statique du transmetteur.</li>
+<li>En déduire U = f(p) et la sensibilité de la chaîne avant le CAN.</li>
+<li>Calculer le quantum du CAN, puis la résolution de la chaîne en mbar.</li>
+<li>Quels codes N lit-on pour p = 0 bar et pour p = 6 bar ? Quelle part de la pleine échelle est utilisée ?</li>
+<li>Le programme lit N = 2048. Quelle pression affiche-t-il ?</li>
+<li>Le câble est coupé. Que lit le CAN, et comment le programme peut-il détecter la panne ?</li>
+</ol>
+<h3>Exercice 3 — Incertitude (4 points)</h3>
+<p>La résistance d&#39;un élément chauffant vaut R = 47 Ω à ±5 %. On mesure la tension à ses bornes : U = (12,0 ± 0,1) V.</p>
+<ol>
+<li>Calculer la puissance dissipée P = U²/R.</li>
+<li>Établir l&#39;expression de l&#39;incertitude relative ΔP/P.</li>
+<li>Donner le résultat sous la forme P = (… ± …) W, correctement arrondi.</li>
+<li>Quelle grandeur faut-il mesurer plus précisément pour réduire l&#39;incertitude ? Justifier.</li>
+</ol>
+<h2 id="p2">Sujet 2 — Thermistance CTN sur microcontrôleur</h2>
+<p><strong>Durée : 1 h.</strong> Thèmes : loi de la CTN, étalonnage, régression, sensibilité, diviseur de tension, résolution.</p>
+<p>Une CTN suit la loi R(T) = R₀·exp[B·(1/T − 1/T₀)], avec T en kelvins et T₀ = 25 °C.</p>
+<h3>Exercice 1 — Étalonnage à deux points (5 points)</h3>
+<p>On mesure R(25 °C) = 10 000 Ω et R(85 °C) = 1 087 Ω.</p>
+<ol>
+<li>La CTN est-elle un capteur actif ou passif, analogique ou numérique ? Justifier.</li>
+<li>Donner R₀ et T₀ en kelvins.</li>
+<li>À partir des deux mesures, établir l&#39;expression de B puis le calculer (valeur et unité).</li>
+</ol>
+<h3>Exercice 2 — Régression (6 points)</h3>
+<p>Un étalonnage plus complet donne :</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>T (°C)</th>
+<th>0</th>
+<th>25</th>
+<th>50</th>
+<th>75</th>
+<th>100</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R (Ω)</td>
+<td>32 650</td>
+<td>10 020</td>
+<td>3 590</td>
+<td>1 470</td>
+<td>678</td>
+</tr>
+</tbody></table></div>
+<ol>
+<li>La réponse de la CTN est-elle linéaire ? Justifier sans calcul de régression.</li>
+<li>Montrer que ln R est une fonction affine de 1/T. Préciser ce que représentent la pente et l&#39;ordonnée à l&#39;origine.</li>
+<li>Calculer les valeurs de 1/T et ln R, puis la droite de régression et son coefficient de corrélation.</li>
+<li>En déduire B et R₀. Comparer à l&#39;exercice 1.</li>
+</ol>
+<h3>Exercice 3 — Acquisition sur microcontrôleur (9 points)</h3>
+<p>On retient B = 3 950 K et R₀ = 10 kΩ. La CTN est placée en bas d&#39;un diviseur de tension avec R = 10 kΩ en haut, alimenté sous Vin = 3,3 V. La tension U aux bornes de la CTN entre sur un CAN 12 bits de pleine échelle 0–3,3 V.</p>
+<ol>
+<li>Faire le schéma du montage et de la chaîne de mesure.</li>
+<li>Exprimer U en fonction de la résistance de la CTN. À quelle condition cette formule est-elle valable ?</li>
+<li>Calculer U et le code N à 0 °C, 25 °C et 50 °C.</li>
+<li>Exprimer la sensibilité S = dR/dT de la CTN, puis la calculer à 25 °C (valeur et unité).</li>
+<li>La sensibilité du montage à 25 °C vaut dU/dT ≈ −36,7 mV/°C. Calculer le quantum du CAN et la résolution en température à 25 °C.</li>
+<li>Écrire les trois étapes de calcul qui permettent au programme de passer du code N à la température en °C.</li>
+</ol>
+<h2 id="p3">Sujet 3 — Peson à jauges de déformation</h2>
+<p><strong>Durée : 1 h.</strong> Thèmes : jauges, pont de Wheatstone (quart, demi, complet), amplificateur, numérisation.</p>
+<p>Un peson mesure une force F de 0 à 500 N. Le corps d&#39;épreuve est une poutre encastrée à une extrémité, chargée à l&#39;autre. À 500 N, la déformation à l&#39;endroit des jauges vaut ε = 1 000 µm/m. Les jauges ont R₀ = 350 Ω et un facteur de jauge K = 2,1, avec ΔR/R₀ = K·ε. Le pont est alimenté sous E = 10 V.</p>
+<h3>Exercice 1 — La jauge (3 points)</h3>
+<ol>
+<li>Une jauge est-elle un capteur actif ou passif ? Quel est le mesurande primaire, et quel est le mesurande secondaire ?</li>
+<li>Calculer ΔR à 500 N.</li>
+<li>Pourquoi ne mesure-t-on pas directement cette variation avec un ohmmètre ?</li>
+</ol>
+<h3>Exercice 2 — Pont de Wheatstone (9 points)</h3>
+<ol>
+<li>Dessiner un pont de Wheatstone : R₁ en haut et R₂ en bas à gauche, R₃ en haut et R₄ en bas à droite. On note e = vR2 − vR4.</li>
+<li>Donner la condition d&#39;équilibre du pont. Que vaut e quand les quatre résistances valent R₀ ?</li>
+<li><strong>Quart de pont</strong> : seule R₂ est une jauge active (R₀ + ΔR). Montrer que e = E·ΔR/(4R₀ + 2ΔR). Calculer e à 500 N, puis l&#39;erreur relative commise avec l&#39;approximation e ≈ E·ΔR/(4R₀).</li>
+<li><strong>Pont complet</strong> : R₂ = R₃ = R₀ + ΔR et R₁ = R₄ = R₀ − ΔR. Établir l&#39;expression de e. Est-elle linéaire ? Calculer e à 500 N.</li>
+<li>Sur un schéma de la poutre vue de côté, placer les quatre jauges du pont complet. Justifier.</li>
+<li>Citer un autre avantage du pont complet en dehors de la sensibilité.</li>
+</ol>
+<h3>Exercice 3 — Amplification et numérisation (8 points)</h3>
+<p>La sortie du pont complet est amplifiée par un montage soustracteur à AOP, précédé de deux suiveurs, puis numérisée par un CAN 12 bits de pleine échelle 0–5 V.</p>
+<ol>
+<li>Quel est le rôle des deux suiveurs ?</li>
+<li>Donner la relation entre la sortie Vs du soustracteur et ses entrées V₁ et V₂.</li>
+<li>Calculer le gain G pour que 500 N donne 5 V. Avec R₁ = 1 kΩ, quelle valeur de R₂ choisir ?</li>
+<li>Calculer la sensibilité de la chaîne complète avant le CAN, en mV/N.</li>
+<li>Calculer le quantum du CAN puis la résolution du peson en newtons.</li>
+<li>Faire le schéma-bloc complet de la chaîne, de F jusqu&#39;au code N, en nommant chaque signal.</li>
+</ol>
+<h2 id="p4">Sujet 4 — Erreurs, incertitudes et filtrage</h2>
+<p><strong>Durée : 1 h.</strong> Thèmes : erreurs systématiques et aléatoires, statistiques, propagation des incertitudes, filtrage numérique, échantillonnage.</p>
+<h3>Exercice 1 — Classer les erreurs (3 points)</h3>
+<p>Pour chaque cas, dire si l&#39;erreur est systématique ou aléatoire, et comment la réduire.</p>
+<ol>
+<li>Une balance affiche 0,8 g à vide.</li>
+<li>Un câble non blindé passe près d&#39;un moteur.</li>
+<li>Le gain d&#39;un amplificateur a dérivé de 2 % depuis son dernier étalonnage.</li>
+<li>Un opérateur lit une aiguille entre deux graduations.</li>
+</ol>
+<h3>Exercice 2 — Justesse et fidélité (6 points)</h3>
+<p>On pèse dix fois une masse étalon de 200,0 g. Résultats en grammes :</p>
+<p>201,2 · 200,8 · 201,5 · 200,9 · 201,1 · 201,4 · 200,7 · 201,0 · 201,3 · 201,1</p>
+<ol>
+<li>Calculer la moyenne et l&#39;écart-type de ces mesures. Pourquoi divise-t-on par n − 1 ?</li>
+<li>La balance est-elle juste ? Est-elle fidèle ? Justifier avec des valeurs.</li>
+<li>Quelle correction faut-il appliquer aux mesures ? De quel type d&#39;erreur s&#39;agit-il ?</li>
+<li>Après correction, donner l&#39;intervalle qui contient environ 95 % des mesures.</li>
+</ol>
+<h3>Exercice 3 — Propagation (5 points)</h3>
+<p>On détermine la masse volumique d&#39;un cylindre d&#39;acier :</p>
+<ul>
+<li>masse m = 250,0 g ;</li>
+<li>diamètre d = 30,0 mm ;</li>
+<li>hauteur h = 45,0 mm.</li>
+</ul>
+<p>Les incertitudes valent une unité du dernier chiffre affiché.</p>
+<ol>
+<li>Donner l&#39;expression de ρ en fonction de m, d et h, puis calculer ρ en g/cm³.</li>
+<li>Établir l&#39;expression de Δρ/ρ.</li>
+<li>Donner le résultat sous la forme ρ = (… ± …) g/cm³. Quelle mesure pèse le plus ?</li>
+</ol>
+<h3>Exercice 4 — Filtrage numérique (6 points)</h3>
+<p>Un capteur échantillonné renvoie la suite x(n) : 2 · 3 · 2 · 15 · 3 · 2 · 3 · 4. La valeur 15 est due à un parasite.</p>
+<ol>
+<li>Écrire l&#39;équation de récurrence d&#39;une moyenne glissante sur 3 valeurs. Est-ce un filtre RIF ou RII ? Justifier.</li>
+<li>Calculer la sortie de la moyenne glissante sur 3 valeurs à partir de n = 3.</li>
+<li>Calculer la sortie d&#39;un filtre médian sur 3 valeurs sur la même plage.</li>
+<li>Lequel des deux filtres traite le mieux la valeur aberrante ? Quel défaut a la moyenne glissante quand on augmente le nombre de valeurs ?</li>
+<li>Le signal utile contient des fréquences jusqu&#39;à 400 Hz. Quelle fréquence d&#39;échantillonnage minimale faut-il ? Nommer le théorème et le phénomène qu&#39;on évite.</li>
+</ol>
+<h2 id="p5">Sujet 5 — Synthèse : thermomètre à sonde Pt100</h2>
+<p><strong>Durée : 1 h.</strong> Sujet de synthèse qui mélange tout le programme, comme au partiel.</p>
+<h3>Exercice 1 — Questions rapides (5 points)</h3>
+<p>Répondre en une ou deux lignes.</p>
+<ol>
+<li>Donner les quatre blocs d&#39;une chaîne de mesure, dans l&#39;ordre.</li>
+<li>Quel est le quantum d&#39;un CAN 10 bits de pleine échelle 5 V ?</li>
+<li>Une sensibilité vaut −0,04 · R par kelvin. Le capteur est-il linéaire ? Est-ce une CTN ou une CTP ?</li>
+<li>Dans z = x³·y, que vaut Δz/z ?</li>
+<li>Juste et fidèle : définir les deux termes.</li>
+</ol>
+<h3>Exercice 2 — La sonde et son conditionnement (9 points)</h3>
+<p>On mesure une température T de 0 à 100 °C avec une sonde Pt100 : R(T) = R₀(1 + αT), avec R₀ = 100 Ω, α = 3,85·10⁻³ °C⁻¹ et T en °C. La sonde est traversée par un courant constant I = 1 mA.</p>
+<ol>
+<li>Rappeler ce qu&#39;est une sonde Pt100. Est-elle linéaire ? Comparer avec une CTN.</li>
+<li>Calculer la sensibilité de la sonde en Ω/°C.</li>
+<li>Exprimer la tension UT aux bornes de la sonde. Calculer UT à 0 °C et à 100 °C.</li>
+<li>Calculer la puissance dissipée dans la sonde à 100 °C. Pourquoi faut-il un courant faible ?</li>
+<li>Un soustracteur à AOP donne Vs = G·(UT − Uref). Quelle valeur de Uref faut-il choisir pour que Vs = 0 à 0 °C ?</li>
+<li>Calculer G pour que Vs = 5 V à 100 °C.</li>
+</ol>
+<h3>Exercice 3 — Numérisation (6 points)</h3>
+<p>Vs est numérisée par un CAN 10 bits de pleine échelle 0–5 V.</p>
+<ol>
+<li>Faire le schéma-bloc complet de T jusqu&#39;au code N, en nommant chaque signal et sa plage.</li>
+<li>Calculer la sensibilité de la chaîne avant le CAN, en mV/°C.</li>
+<li>Calculer la résolution en température.</li>
+<li>Le programme lit N = 512. Quelle température affiche-t-il ?</li>
+<li>La température varie lentement (constante de temps de quelques minutes). Une mesure par seconde suffit-elle ? Justifier avec le théorème de Shannon.</li>
+</ol>
+<h2 id="p6">Corrigés</h2>
+<p>À lire seulement après avoir composé. Tous les résultats numériques ont été recalculés.</p>
+<h3>Corrigé du sujet 1</h3>
+<p><strong>Exercice 1</strong></p>
+<ol>
+<li>Thermocouple : <strong>actif</strong>, il produit lui-même une tension (effet Seebeck). Jauge et Pt100 : <strong>passifs</strong>, leur résistance varie, il faut les alimenter.</li>
+<li>Non. L&#39;unité de base est le <strong>kelvin</strong> : T(K) = T(°C) + 273,15, avec le même écart de 1.</li>
+<li>Étendue de mesure : plage du mesurande mesurable. Sensibilité : variation de la sortie sur variation du mesurande, avec son unité. Résolution : plus petite variation du mesurande que la chaîne distingue.</li>
+<li>Le zéro de l&#39;échelle vaut 4 mA : un courant nul signale donc une <strong>panne</strong> (câble coupé, capteur hors tension). Le courant ne dépend pas de la longueur du câble, et le transmetteur peut être alimenté par la boucle.</li>
+</ol>
+<p><strong>Exercice 2</strong></p>
+<ol>
+<li>Mesurande : pression p, grandeur mécanique et analogique, en bar (unité SI : le pascal, 1 bar = 10⁵ Pa), étendue 0–6 bar.</li>
+<li>p (0–6 bar) → transmetteur → I (4–20 mA) → résistance 250 Ω → U (1–5 V) → CAN 12 bits → N (819–4095) → programme → p affichée.</li>
+<li>Pente : (20 − 4)/6 = 2,667 mA/bar, donc <strong>I = 4 + 2,667·p</strong> (I en mA, p en bar). Droite de (0 ; 4 mA) à (6 bar ; 20 mA), qui ne passe pas par l&#39;origine.</li>
+<li>U = 250 Ω × I = 1 + 0,667·p (U en V). Sensibilité avant le CAN : <strong>0,667 V/bar</strong>.</li>
+<li>q = 5/2¹² = <strong>1,22 mV</strong>. Résolution : 1,22 mV / 0,667 V/bar = <strong>1,83 mbar</strong>.</li>
+<li>À 0 bar, U = 1 V : N = 1/0,00122 ≈ <strong>819</strong>. À 6 bar, U = 5 V : c&#39;est la pleine échelle, le CAN sature au code max <strong>4095</strong>. Plage utilisée : 1 à 5 V sur 0 à 5 V, soit <strong>80 %</strong> ; les 20 % sous 1 V servent à détecter les pannes.</li>
+<li>U = 2048 × 1,22 mV = 2,50 V, donc I = 10 mA, donc p = (10 − 4)/2,667 = <strong>2,25 bar</strong>.</li>
+<li>I = 0, donc U = 0 V et N = 0. Tout code nettement inférieur à 819 signale un défaut : le programme affiche une alarme au lieu d&#39;une pression.</li>
+</ol>
+<p><strong>Exercice 3</strong></p>
+<ol>
+<li>P = 12,0²/47 = <strong>3,06 W</strong>.</li>
+<li>Quotient avec un carré : ΔP/P = 2·ΔU/U + ΔR/R.</li>
+<li>ΔP/P = 2 × 0,1/12,0 + 0,05 = 0,017 + 0,05 ≈ 6,7 %, donc ΔP ≈ 0,20 W. <strong>P = (3,1 ± 0,2) W</strong> (ou ± 0,3 W si on arrondit l&#39;incertitude par excès).</li>
+<li>La résistance : elle pèse 5 % sur 6,7 %. Il faut mesurer R avec un ohmmètre précis plutôt que d&#39;utiliser sa tolérance.</li>
+</ol>
+<h3>Corrigé du sujet 2</h3>
+<p><strong>Exercice 1</strong></p>
+<ol>
+<li><strong>Passif</strong> : sa résistance varie avec T, il faut l&#39;alimenter. <strong>Analogique</strong> : R varie de façon continue.</li>
+<li>R₀ = 10 000 Ω et T₀ = 25 + 273,15 = <strong>298,15 K</strong>.</li>
+<li>Rapport des deux mesures : R₂₅/R₈₅ = exp[B·(1/T₂₅ − 1/T₈₅)], donc B = ln(R₂₅/R₈₅) / (1/298,15 − 1/358,15) = 2,219 / 5,619·10⁻⁴ ≈ <strong>3 949 K</strong>.</li>
+</ol>
+<p><strong>Exercice 2</strong></p>
+<ol>
+<li>Non : R passe de 32 650 à 10 020 Ω sur les 25 premiers degrés (−22 630 Ω), mais seulement de 1 470 à 678 Ω sur les 25 derniers. La sensibilité n&#39;est pas constante.</li>
+<li>ln R = ln R₀ − B/T₀ + B·(1/T). Avec X = 1/T et Y = ln R : Y = A + B·X. La pente est <strong>B</strong>, l&#39;ordonnée à l&#39;origine <strong>A = ln R₀ − B/T₀</strong>.</li>
+<li>Valeurs :</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>T (°C)</th>
+<th>0</th>
+<th>25</th>
+<th>50</th>
+<th>75</th>
+<th>100</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1/T (10⁻³ K⁻¹)</td>
+<td>3,661</td>
+<td>3,354</td>
+<td>3,095</td>
+<td>2,872</td>
+<td>2,680</td>
+</tr>
+<tr>
+<td>ln R</td>
+<td>10,394</td>
+<td>9,212</td>
+<td>8,186</td>
+<td>7,293</td>
+<td>6,519</td>
+</tr>
+</tbody></table></div>
+<p>Régression : pente <strong>B ≈ 3 953 K</strong>, A ≈ −4,060, r = 0,99995.</p>
+<ol start="4">
+<li>R₀ = exp(A + B/298,15) ≈ <strong>9 870 Ω</strong>. B ne s&#39;écarte que de 0,1 % de l&#39;exercice 1 ; R₀ de 1,3 % (la régression lisse les erreurs des cinq points).</li>
+</ol>
+<p><strong>Exercice 3</strong></p>
+<ol>
+<li>Diviseur : 3,3 V → R = 10 kΩ → point milieu → CTN → masse ; le point milieu va sur l&#39;entrée du CAN. Chaîne : T → CTN (R) → diviseur (U, 0–3,3 V) → CAN 12 bits (N, 0–4095) → programme (T affichée).</li>
+<li>U = Vᵢₙ · RCTN/(R + RCTN). Valable seulement <strong>à vide</strong> : l&#39;entrée du CAN ne doit tirer aucun courant.</li>
+<li>Résultats :</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>T</th>
+<th>R de la CTN</th>
+<th>U</th>
+<th>Code N</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 °C</td>
+<td>33 620 Ω</td>
+<td>2,54 V</td>
+<td>3 157</td>
+</tr>
+<tr>
+<td>25 °C</td>
+<td>10 000 Ω</td>
+<td>1,65 V</td>
+<td>2 048</td>
+</tr>
+<tr>
+<td>50 °C</td>
+<td>3 588 Ω</td>
+<td>0,871 V</td>
+<td>1 082</td>
+</tr>
+</tbody></table></div>
+<ol start="4">
+<li>S = dR/dT = −B·R/T². À 25 °C : −3 950 × 10 000/298,15² ≈ <strong>−444 Ω/°C</strong>.</li>
+<li>q = 3,3/4096 = <strong>0,806 mV</strong>. Résolution : 0,806/36,7 ≈ <strong>0,022 °C</strong> à 25 °C (elle se dégrade à 0,033 °C vers 50 °C).</li>
+<li>Les trois étapes : U = N × 3,3/4095 ; puis RCTN = R × U/(3,3 − U) ; puis T = 1/[1/298,15 + ln(RCTN/R₀)/B] − 273,15.</li>
+</ol>
+<h3>Corrigé du sujet 3</h3>
+<p><strong>Exercice 1</strong></p>
+<ol>
+<li><strong>Passif</strong> : sa résistance varie, il faut l&#39;alimenter. Mesurande primaire : la force F. Le corps d&#39;épreuve la transforme en déformation ε, mesurande secondaire que la jauge convertit en ΔR.</li>
+<li>ΔR = K·ε·R₀ = 2,1 × 10⁻³ × 350 = <strong>0,735 Ω</strong>.</li>
+<li>0,735 Ω sur 350 Ω, c&#39;est 0,21 % : trop petit pour un ohmmètre, et noyé dans les variations dues à la température. Le pont ne mesure que la variation, autour de zéro.</li>
+</ol>
+<p><strong>Exercice 2</strong></p>
+<ol>
+<li>Deux diviseurs en parallèle sous E : R₁ sur R₂ à gauche, R₃ sur R₄ à droite ; e entre les deux points milieux.</li>
+<li>Équilibre : vR2 = vR4, soit R₂/(R₁ + R₂) = R₄/(R₃ + R₄), c&#39;est-à-dire <strong>R₁·R₄ = R₂·R₃</strong>. Avec quatre fois R₀ : e = 0.</li>
+<li>vR2 = E·(R₀ + ΔR)/(2R₀ + ΔR) et vR4 = E/2, donc e = E·[(R₀ + ΔR)/(2R₀ + ΔR) − 1/2] = <strong>E·ΔR/(4R₀ + 2ΔR)</strong>. À 500 N : e = 10 × 0,735/1401,47 = <strong>5,244 mV</strong>. Approximation : 10 × 0,735/1400 = 5,250 mV, soit une erreur de <strong>0,1 %</strong>.</li>
+<li>vR2 = E·(R₀ + ΔR)/(2R₀) et vR4 = E·(R₀ − ΔR)/(2R₀), donc <strong>e = E·ΔR/R₀</strong>. C&#39;est <strong>linéaire</strong>, sans approximation. À 500 N : e = 10 × 0,735/350 = <strong>21 mV</strong>, quatre fois le quart de pont.</li>
+<li>La charge fait fléchir la poutre vers le bas : la face du dessus est <strong>tendue</strong>, celle du dessous <strong>comprimée</strong>. Donc R₂ et R₃ (R₀ + ΔR) sur la face du dessus, R₁ et R₄ (R₀ − ΔR) sur celle du dessous, au même endroit de la poutre. Les deux jauges qui varient dans le même sens sont sur des bras opposés.</li>
+<li><strong>Compensation en température</strong> : les quatre jauges dérivent ensemble avec la température, et ces dérives s&#39;annulent dans e. Le pont complet est aussi linéaire.</li>
+</ol>
+<p><strong>Exercice 3</strong></p>
+<ol>
+<li>Les suiveurs recopient les tensions du pont sans tirer de courant : ils <strong>ne chargent pas</strong> le pont, dont l&#39;équilibre n&#39;est pas faussé.</li>
+<li>Vs = (R₂/R₁)·(V₂ − V₁).</li>
+<li>G = 5 V / 21 mV ≈ <strong>238</strong>. Avec R₁ = 1 kΩ : <strong>R₂ ≈ 238 kΩ</strong> (valeur normalisée proche : 240 kΩ, à vérifier contre la saturation).</li>
+<li>5 V pour 500 N : <strong>10 mV/N</strong> (ou 21 mV × 238/500 N).</li>
+<li>q = 5/4096 = <strong>1,22 mV</strong>. Résolution : 1,22/10 = <strong>0,12 N</strong>.</li>
+<li>F (0–500 N) → corps d&#39;épreuve → ε (0–1 000 µm/m) → jauges → ΔR (0–0,735 Ω) → pont → e (0–21 mV) → suiveurs + soustracteur → Vs (0–5 V) → CAN → N (0–4095).</li>
+</ol>
+<h3>Corrigé du sujet 4</h3>
+<p><strong>Exercice 1</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Cas</th>
+<th>Type</th>
+<th>Remède</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0,8 g affiché à vide</td>
+<td>Systématique (offset)</td>
+<td>Tarer, corriger le zéro</td>
+</tr>
+<tr>
+<td>Câble près d&#39;un moteur</td>
+<td>Aléatoire (parasites)</td>
+<td>Blindage, filtrage, moyenne</td>
+</tr>
+<tr>
+<td>Gain dérivé de 2 %</td>
+<td>Systématique (gain)</td>
+<td>Réétalonner</td>
+</tr>
+<tr>
+<td>Lecture entre deux graduations</td>
+<td>Aléatoire</td>
+<td>Répéter et moyenner, affichage numérique</td>
+</tr>
+</tbody></table></div>
+<p><strong>Exercice 2</strong></p>
+<ol>
+<li>Moyenne <strong>201,10 g</strong> ; écart-type <strong>0,26 g</strong>. On divise par n − 1 car on estime l&#39;écart-type à partir d&#39;un échantillon de mesures (on a déjà utilisé les données pour calculer la moyenne).</li>
+<li><strong>Pas juste</strong> : la moyenne s&#39;écarte de +1,10 g de la valeur vraie, bien plus que la dispersion. <strong>Fidèle</strong> : σ = 0,26 g, soit 0,13 % de la mesure.</li>
+<li>Retrancher <strong>1,10 g</strong> à chaque mesure : c&#39;est une erreur <strong>systématique</strong> de décalage, corrigée par étalonnage.</li>
+<li>Moyenne corrigée ± 2σ : 200,00 ± 0,52 g, soit l&#39;intervalle <strong>[199,5 ; 200,5] g</strong>.</li>
+</ol>
+<p><strong>Exercice 3</strong></p>
+<ol>
+<li>ρ = m/V avec V = π·d²·h/4, donc ρ = 4m/(π·d²·h). Avec d = 3,00 cm et h = 4,50 cm : ρ = 4 × 250,0/(π × 3,00² × 4,50) = <strong>7,86 g/cm³</strong>.</li>
+<li>Produit et quotient avec d au carré : Δρ/ρ = Δm/m + 2·Δd/d + Δh/h.</li>
+<li>Δρ/ρ = 0,1/250 + 2 × 0,1/30 + 0,1/45 = 0,04 % + 0,67 % + 0,22 % ≈ 0,93 %, donc Δρ ≈ 0,073 g/cm³. <strong>ρ = (7,86 ± 0,08) g/cm³</strong>. C&#39;est le <strong>diamètre</strong> qui pèse le plus (0,67 %), à cause du carré.</li>
+</ol>
+<p><strong>Exercice 4</strong></p>
+<ol>
+<li>y(n) = [x(n) + x(n − 1) + x(n − 2)]/3. Filtre <strong>RIF</strong> : y(n) ne dépend que des entrées présente et passées, jamais des sorties passées.</li>
+<li>Moyenne glissante (n = 3 à 8) : <strong>2,33 · 6,67 · 6,67 · 6,67 · 2,67 · 3,00</strong>.</li>
+<li>Médiane sur 3 valeurs : <strong>2 · 3 · 3 · 3 · 3 · 3</strong>.</li>
+<li>La <strong>médiane</strong> supprime complètement la valeur aberrante ; la moyenne l&#39;étale sur trois échantillons. Plus N est grand, plus la moyenne glissante lisse, mais plus elle introduit de <strong>retard</strong> et de temps de calcul.</li>
+<li><strong>Fₑ ≥ 2 × 400 = 800 Hz</strong> (théorème de Shannon). On évite le <strong>repliement de spectre</strong>.</li>
+</ol>
+<h3>Corrigé du sujet 5</h3>
+<p><strong>Exercice 1</strong></p>
+<ol>
+<li>Capteur → conditionnement → CAN → traitement.</li>
+<li>q = 5/2¹⁰ = <strong>4,88 mV</strong>.</li>
+<li>S dépend de R, donc de T : elle n&#39;est pas constante, le capteur <strong>n&#39;est pas linéaire</strong>. S &lt; 0 : c&#39;est une <strong>CTN</strong>.</li>
+<li>Δz/z = 3·Δx/x + Δy/y.</li>
+<li><strong>Juste</strong> : moyenne proche de la valeur vraie (peu d&#39;erreur systématique). <strong>Fidèle</strong> : mesures répétées peu dispersées (faible écart-type).</li>
+</ol>
+<p><strong>Exercice 2</strong></p>
+<ol>
+<li>Résistance de <strong>platine</strong> de 100 Ω à 0 °C, dont la résistance augmente avec T. Elle est <strong>quasi linéaire</strong>, contrairement à la CTN, très non linéaire mais beaucoup plus sensible.</li>
+<li>S = R₀·α = 100 × 3,85·10⁻³ = <strong>0,385 Ω/°C</strong>, constante.</li>
+<li>U = R(T)·I = 0,1·(1 + αT) V. À 0 °C : <strong>100 mV</strong> ; à 100 °C : 138,5 Ω × 1 mA = <strong>138,5 mV</strong>.</li>
+<li>P = R·I² = 138,5 × (10⁻³)² ≈ <strong>0,14 mW</strong>. Un courant plus fort chaufferait la sonde par effet Joule (<strong>autoéchauffement</strong>) : elle mesurerait sa propre chaleur, d&#39;où une erreur systématique.</li>
+<li>Uref = U(0 °C) = <strong>100 mV</strong> : le soustracteur retire l&#39;offset de la sonde.</li>
+<li>À 100 °C, U − Uref = 38,5 mV. G = 5/0,0385 ≈ <strong>130</strong>.</li>
+</ol>
+<p><strong>Exercice 3</strong></p>
+<ol>
+<li>T (0–100 °C) → Pt100 → R (100–138,5 Ω) → source de courant 1 mA → U (100–138,5 mV) → soustracteur → Vs (0–5 V) → CAN 10 bits → N (0–1023) → programme → T affichée.</li>
+<li>0,385 mV/°C × 130 ≈ <strong>50 mV/°C</strong> (5 V pour 100 °C).</li>
+<li>Résolution : 4,88/50 ≈ <strong>0,1 °C</strong>.</li>
+<li>Vs = 512 × 4,88 mV = 2,50 V, donc T = 2,50/0,050 = <strong>50 °C</strong>.</li>
+<li>Oui, largement. Une température qui évolue en quelques minutes ne contient que des fréquences très inférieures à 0,5 Hz. Shannon impose Fₑ ≥ 2·Fₘₐₓ : 1 Hz suffit, avec une bonne marge.</li>
+</ol>
+</div></article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../cap-essentiel/"><small>Mémo précédent</small>L&#x27;essentiel : capteurs, numérisation, incertitudes</a><a href="../cap-podcast/"><small>Mémo suivant</small>Podcast de révision : le script</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="cap-blancs",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

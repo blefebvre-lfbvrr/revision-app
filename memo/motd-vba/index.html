@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo MOTD · 4. VBA : syntaxe et boucles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#2F6B2F;--tint:#eaf0ea}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+@media screen{.a4{height:auto!important;min-height:1123px}}@media screen and (max-width:840px){.a4{min-height:0}}</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/motd">← Mémos</a><span class="t">4. VBA : syntaxe et boucles</span></div></div>
+<main>
+<article class="a4" id="p1" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Méthodes et outils de traitement des données · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 1/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #3F3A9E">VBA : syntaxe et boucles</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 4 · 1/3 · TP2 Excel/VBA, classeur TP2_DATA.xlsm</p>
+</header>
+
+<section style="background: #3F3A9E; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #3F3A9E; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">L'environnement</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 18px">
+<p style="margin: 0"><b>Onglet Développeur</b> : Fichier > Options > Personnaliser le ruban</p>
+<p style="margin: 0"><b>Garder les macros</b> : enregistrer en .xlsm (un .xlsx les supprime)</p>
+<p style="margin: 0"><b>Éditeur</b> : Alt + F11, puis Insertion > Module</p>
+<p style="margin: 0"><b>Lancer</b> : F5, un bouton (Développeur > Insérer > Bouton) ou une forme (clic droit > Affecter une macro)</p>
+<p style="margin: 0"><b>Pas à pas</b> : F8, avec Affichage > Fenêtre Variables locales</p>
+<p style="margin: 0"><b>Point d'arrêt</b> : F9 sur la ligne</p>
+<p style="margin: 0"><b>Afficher une valeur</b> : MsgBox "Total : " &amp; total</p>
+<p style="margin: 0"><b>Fenêtre Exécution</b> : Debug.Print total, puis Ctrl + G</p>
+</div>
+</section>
+<section style="background: #e8e7f3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #3F3A9E; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Structure d'une macro</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 18px">
+<p style="margin: 0"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Sub Nom_Macro()</code> … <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">End Sub</code> : une macro est une procédure qui lit et écrit des cellules.</p>
+<p style="margin: 0"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Option Explicit</code>, en haut du module, oblige à déclarer chaque variable.</p>
+<p style="margin: 0">Un commentaire commence par une apostrophe : <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">' commentaire</code>.</p>
+<p style="margin: 0"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">&amp;</code> colle du texte et des valeurs : <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">MsgBox "n vaut " &amp; n</code>.</p>
+<p style="margin: 0">Une ligne trop longue se coupe par « espace + _ » en fin de ligne.</p>
+<p style="margin: 0">Affecter une valeur : <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">n = 10</code> ; un objet : <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Set r = Range("A1")</code>.</p>
+</div>
+</section>
+<section style="background: #e8e7f3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #3F3A9E; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Variables et tableaux</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<colgroup><col style="width: 110px"><col><col style="width: 230px"></colgroup>
+<thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Type</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Contenu</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Exemple</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Integer</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Entier jusqu'à 32 767</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Dim i As Integer</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Long</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Grand entier, à préférer pour les lignes et les compteurs</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Dim n As Long</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Double</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Nombre à virgule</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Dim cout As Double</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">String</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Texte</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Dim nom As String</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Boolean</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">True ou False</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Dim trouve As Boolean</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Variant</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">N'importe quelle valeur, y compris une erreur</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Dim res As Variant</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Range</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Une plage, affectée avec Set</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Set r = Range("A1:A10")</code></td></tr>
+</tbody>
+</table></div><ul>
+<li><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Dim T(10) As Double</code> crée 11 cases, de T(0) à T(10) ; le TP n'utilise que T(1) à T(10).</li>
+<li><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Dim T(1 To 10) As Double</code> crée exactement 10 cases.</li>
+<li>On lit et écrit une case par son indice : <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">T(i) = 5</code>, puis <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">x = T(i)</code>.</li>
+<li><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Dim a, b As Long</code> ne type que b ; a reste Variant. Écrire <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Dim a As Long, b As Long</code>.</li>
+</ul>
+</section>
+<section style="background: #e8e7f3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #3F3A9E; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Conditions</h2>
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<pre style="flex: 1 1 0; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #bcbadd; border-radius: 10px; padding: 7px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.28; color: #1F2328; white-space: pre">If cout &gt; 1000000 Then
+    nbGros = nbGros + 1
+ElseIf cout &gt; 500000 Then
+    nbMoyens = nbMoyens + 1
+Else
+    nbPetits = nbPetits + 1
+End If</pre>
+<ul style="flex: 1 1 0; min-width: 0">
+<li>Opérateurs : =, &lt;&gt;, &lt;, &lt;=, &gt;, &gt;=, And, Or, Not.</li>
+<li>Version sur une ligne, sans End If : <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">If n = 0 Then MsgBox "vide"</code></li>
+<li>Un If se place souvent dans une boucle For pour filtrer les lignes : voir le modèle page 12.</li>
+</ul>
+</div>
+</section>
+
+
+
+</article>
+<article class="a4" id="p2" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Méthodes et outils de traitement des données · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 2/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #3F3A9E">VBA : syntaxe et boucles</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 4 · 2/3 · Cellules, boucles et fonctions Excel</p>
+</header>
+
+<section style="background: #e8e7f3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #3F3A9E; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Lire et écrire des cellules</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<colgroup><col style="width: 170px"><col></colgroup>
+<thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Besoin</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Syntaxe</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Une cellule</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Range("V6").Value = 1133</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Une ligne variable</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Range("F" &amp; i)</code> ou <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Cells(i, 6)</code>, soit ligne i, colonne 6 = F</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Sur une autre feuille</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Sheets("Projet").Range("V6")</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Une plage nommée</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Range("plg_projet")</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Son nombre de lignes</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Range("plg_projet").Rows.Count</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Écrire une formule</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Range("O1").Formula = "=MAX(F1:F1133)"</code> : toujours en syntaxe anglaise, avec des virgules</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Dernière ligne remplie</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Cells(Rows.Count, 1).End(xlUp).Row</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Activer une feuille</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Sheets("Projet").Activate</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Plusieurs actions sur une feuille</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">With Sheets("Projet")</code> … <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">.Range("V5") = "Nb des projets"</code> … <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">End With</code> : le point devant Range renvoie à la feuille du With</td></tr>
+</tbody>
+</table></div><p style="margin: 0"><b>Piège de la feuille active</b> : un Range sans feuille vise la feuille active. C'est l'origine du #DIV/0! de Macro_Test lancée depuis la feuille Macros.</p>
+</section>
+<section style="background: #e8e7f3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #3F3A9E; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Boucles</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<colgroup><col style="width: 150px"><col style="width: 180px"><col></colgroup>
+<thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Boucle</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Quand l'utiliser</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Syntaxe</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">For … Next</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Nombre de tours connu</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">For i = 1 To n</code> … <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Next i</code> (Step 2 pour sauter, Step -1 pour reculer)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">For Each … Next</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Chaque cellule d'une plage</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">For Each c In Range("F1:F10")</code> … <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Next c</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Do While … Loop</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Tant qu'une condition est vraie</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Do While Cells(i, 1) &lt;&gt; ""</code> … <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">i = i + 1</code> … <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Loop</code></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Sortie anticipée</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Arrêter avant la fin</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Exit For</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Exit Do</code></td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #e8e7f3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #3F3A9E; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Fonctions Excel dans VBA</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<colgroup><col style="width: 130px"><col><col style="width: 190px"></colgroup>
+<thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Fonction Excel</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Syntaxe VBA</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">À savoir</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">NB.SI.ENS</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Application.WorksheetFunction.CountIfs(Range("I1:I1133"), "C" &amp; i)</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Compte les lignes qui vérifient le critère</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">RECHERCHEV</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Application.WorksheetFunction.VLookup(valeur, Range("plg_commune"), 2, False)</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Plante (erreur 1004) si la valeur est introuvable</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">RECHERCHEV sans plantage</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">res = Application.VLookup(valeur, Range("plg_commune"), 2, False)</code>, puis <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">If IsError(res) Then …</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">res doit être un Variant</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">SOMME, MOYENNE, MAX</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Application.WorksheetFunction.Sum(…)</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">.Average(…)</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">.Max(…)</code></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"></td></tr>
+</tbody>
+</table></div>
+</section>
+
+
+
+</article>
+<article class="a4" id="p3" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Méthodes et outils de traitement des données · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 3/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #3F3A9E">VBA : syntaxe et boucles</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 4 · 3/3 · Modèle, pièges et TP à refaire</p>
+</header>
+
+<section style="background: #3F3A9E; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; background: #FFFFFF; color: #3F3A9E; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Le modèle compteur et accumulateur</h2><span>With, For, If, compteur et cumul en une macro</span></div>
+<pre style="margin: 0; background: #FFFFFF; border-radius: 10px; padding: 7px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.28; color: #1F2328; white-space: pre">Sub Total_gros_projets()
+    Dim i As Long, n As Long, nb As Long
+    Dim total As Double
+    With Sheets("Projet")
+        n = .Range("plg_projet").Rows.Count
+        For i = 1 To n
+            If .Cells(i, 6).Value &gt; 1000000 Then     ' colonne F = coût total
+                total = total + .Cells(i, 6).Value
+                nb = nb + 1
+            End If
+        Next i
+    End With
+    MsgBox nb &amp; " projets à plus de 1 M€, pour " &amp; Format(total, "#,##0") &amp; " €"
+End Sub</pre><p style="margin: 0">Ce n'est pas une question du TP. Sur TP2_DATA, elle doit afficher 580 projets pour 7 460 757 167 €.</p>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #3F3A9E; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; color: #3F3A9E"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pièges</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px">
+<span>• Un fichier enregistré en .xlsx perd ses macros.</span>
+<span>• Integer déborde au-delà de 32 767 : Long pour les lignes et les compteurs.</span>
+<span>• Dim T(10) donne 11 cases, indice 0 compris.</span>
+<span>• Un Range sans feuille vise la feuille active.</span>
+<span>• WorksheetFunction.VLookup plante sur une valeur absente (79 projets sans code INSEE) : Application.VLookup et IsError.</span>
+<span>• Set est obligatoire pour affecter un objet : Set r = Range("A1").</span>
+<span>• Un Next ou un End If oublié bloque la compilation.</span>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #3F3A9E; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #3F3A9E; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span><h2 style="margin: 0; background: #3F3A9E; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">TP à refaire : TP2 Excel/VBA</h2><span style="color: #57606A">Sans le sujet, au pas à pas (F8)</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px"><span style="font-weight: 600">Partie I</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #e8e7f3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #3F3A9E">Macro_Test</b></span></div></div><div style="display: flex; flex-direction: column; gap: 5px"><span style="font-weight: 600">Partie III</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #e8e7f3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #3F3A9E">Nb_projets</b><span>1 133</span></span><span style="background: #e8e7f3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #3F3A9E">Couts_10projets</b></span><span style="background: #e8e7f3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #3F3A9E">Commune_Projet</b><span>79 sans code INSEE</span></span><span style="background: #e8e7f3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #3F3A9E">projts_par_pgm</b></span><span style="background: #e8e7f3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #3F3A9E">Bonus</b><span>Projets_par_pgm_Ligne</span></span></div></div><div class="tw"><table class="wide" style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<colgroup><col style="width: 120px"><col><col><col><col><col><col><col><col><col><col><col></colgroup>
+<thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Programme</th><th style="text-align: right; text-align: right; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">C1</th><th style="text-align: right; text-align: right; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">C2</th><th style="text-align: right; text-align: right; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">C3</th><th style="text-align: right; text-align: right; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">C4</th><th style="text-align: right; text-align: right; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">C5</th><th style="text-align: right; text-align: right; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">C6</th><th style="text-align: right; text-align: right; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">C7</th><th style="text-align: right; text-align: right; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">C8</th><th style="text-align: right; text-align: right; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">C9</th><th style="text-align: right; text-align: right; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">C10</th><th style="text-align: right; text-align: right; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Total</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Projets attendus</td><td style="text-align: right; padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">253</td><td style="text-align: right; padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">133</td><td style="text-align: right; padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">308</td><td style="text-align: right; padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">43</td><td style="text-align: right; padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">4</td><td style="text-align: right; padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">83</td><td style="text-align: right; padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">210</td><td style="text-align: right; padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">27</td><td style="text-align: right; padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">12</td><td style="text-align: right; padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">60</td><td style="text-align: right; padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><b>1 133</b></td></tr>
+</tbody>
+</table></div>
+</section>
+
+
+
+</article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../motd-agregats/"><small>Mémo précédent</small>3. SQL : agrégats et procédures</a><a href="../motd-fiche/"><small>Mémo suivant</small>Conception, SQL et VBA : la fiche détaillée</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="motd-vba",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo Capteurs · TP : pince ampèremétrique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#00607A;--tint:#e6eff2}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+@media screen{.a4{height:auto!important;min-height:1123px}}@media screen and (max-width:840px){.a4{min-height:0}}</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/cap">← Mémos</a><span class="t">TP : pince ampèremétrique</span></div></div>
+<main>
+<article class="a4" id="p1" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Capteurs · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 1/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #2F6B2F">TP : capteur de courant YHDC</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 10 · 1/3 · Sources : TP Fabrication d'un capteur de courant, séances 1 et 2</p>
+</header>
+
+<section style="background: #2F6B2F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; background: #FFFFFF; color: #2F6B2F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">La chaîne du TP</h2><span>Une pince ampèremétrique très bas coût pour mesurer 5 à 100 A sur le réseau domestique.</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #2F6B2F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">1</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #2F6B2F">Capteur YHDC SCT-013</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">Transformateur de courant à noyau ouvrable (split-core) : mesure <b>non intrusive</b> de courant <b>AC</b>.</p></div></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #2F6B2F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">2</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #2F6B2F">Conditionneur</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">3 étages : couplage AC (offset), amplification, détecteur de crête.</p></div></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #2F6B2F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">3</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #2F6B2F">CAN du µC</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">NodeMCU ESP8266 ou Arduino : valeur de 0 à 1023.</p></div></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #2F6B2F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">4</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #2F6B2F">Traitement</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">I<sub>rms</sub> = f(A1), moyenne, puissance, coût, affichage Node-RED.</p></div></div></div>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Principe : transformateur de courant</h2>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 10px; padding: 6px 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 30px; font-size: 13.5px; line-height: 1.3"><span>N₁·i₁ + N₂·i₂ = 0 ⇒ i₂ = −<span style="display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; margin: 0 2px"><span style="padding: 0 3px; border-bottom: 1px solid currentColor">N₁</span><span style="padding: 0 3px">N₂</span></span>·i₁</span><span>N₁ = 1 spire (le fil), N₂ ≈ 2000</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><ul>
+<li>Le fil traversant le tore de fer doux est l'enroulement primaire (loi de Faraday, théorème d'Ampère avec résistances nulles).</li>
+<li>I₂ = I₁/2000 : 100 A au primaire donnent <b>50 mA</b> au secondaire.</li>
+<li>Résistance de charge (<b>burden</b>) au secondaire : V<sub>out</sub> = R<sub>burden</sub>·I<sub>out</sub>.</li>
+</ul></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0"><b>Calcul du burden</b> pour 30 A efficaces → 1 V efficace :</p><div style="background: #FFFFFF; color: #1F2328; border-radius: 10px; padding: 6px 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 30px; font-size: 12.5px; line-height: 1.3"><span>R<sub>burden</sub> = <span style="display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; margin: 0 2px"><span style="padding: 0 3px; border-bottom: 1px solid currentColor">V<sub>out</sub>(RMS)</span><span style="padding: 0 3px">I<sub>p</sub>(RMS)/2000</span></span> = 66 Ω</span></div><p style="margin: 0">SCT-013-030 réel : 10 Ω + 52 Ω = 62 Ω, soit 0,93 V à 30 A. Incertitudes sur les résistances et le rapport 1/2000.</p></div></div>
+<div class="tw"><table class="wide" style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden; font-size: 10.5px;">
+<thead><tr><th style="width: 112px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">Modèle SCT-013</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">-000</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">-005</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">-010</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">-015</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">-020</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">-025</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">-030</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">-050</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">-060</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">-000V</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328"><b>Courant d'entrée</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–100 A</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–5 A</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–10 A</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–15 A</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–20 A</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–25 A</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–30 A</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–50 A</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–60 A</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–100 A</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328"><b>Sortie</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–50 mA</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–1 V</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–1 V</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–1 V</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–1 V</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–1 V</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–1 V</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–1 V</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–1 V</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">0–1 V</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #e6ede6; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #2F6B2F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Séance 1 · Mesures à l'oscilloscope (2.1)</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">Chaîne de déductions</p><ol>
+<li>Mesurer V(cc) crête à crête de E1.</li>
+<li>V(max) = V(cc)/2.</li>
+<li>I(max) = V(max) × (I<sub>nominal</sub>/V<sub>nominal</sub>), ex. × 30 A/1 V ; ou V(max)/R<sub>burden</sub> × 2000.</li>
+<li>I(RMS) = I(max)/√2 (signal sinusoïdal).</li>
+<li>Comparer à la pince étalon : tracer I<sub>YHDC</sub> = f(I<sub>étalon</sub>) et conclure sur la linéarité.</li>
+</ol></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">Questions clés</p><ul>
+<li><b>Q1</b> : 50 Hz car c'est la fréquence du réseau électrique.</li>
+<li><b>Q2</b> : points alignés sur une droite = YHDC linéaire.</li>
+<li><b>Q3</b> : impossible d'envoyer E1 directement au µC : signal <b>alternatif</b> (alternance négative) et faible, alors que le CAN n'accepte que 0 à V<sub>ref</sub>. Il faut décaler, amplifier, puis rendre continu.</li>
+</ul></div></div>
+</section>
+
+</article>
+<article class="a4" id="p2" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Capteurs · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 2/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #2F6B2F">TP : capteur de courant YHDC</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 10 · 2/3 · Sources : TP Fabrication d'un capteur de courant, séances 1 et 2</p>
+</header>
+
+<section style="background: #e6ede6; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #2F6B2F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Séance 1 · Le conditionneur en 3 étages</h2>
+<div class="tw"><table class="wide" style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden;">
+<thead><tr><th style="width: 105px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">Étage</th><th style="width: 150px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">Composants</th><th style="width: 130px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">Rôle</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">À retenir</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328"><b>Couplage AC, offset (S1)</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">C1 = 1 µF ; pont R1 = 47 kΩ, R2 = 2 × 47 kΩ sur 5 V</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">Ajoute une tension continue (offset) au signal E1</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">C1 se comporte en circuit ouvert pour le DC et laisse passer l'AC : S1 = E1 + 5·R2/(R1 + R2)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328"><b>Amplificateur (S2)</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">Ca = 1 µF ; R4 = 47 kΩ ; R3 = 47 kΩ ; UA741</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">Amplifie la partie variable, adapte l'impédance</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">AC (Ca ≈ court-circuit) : inverseur, S2~ = −(R3/R4)·S1~. DC (Ca ouvert) : aucun courant dans R3, donc V⁻ = S2 = V⁺ : <b>suiveur</b>, l'offset est recopié</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328"><b>Détecteur de crête (S3)</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">Diode ; RT = 1 MΩ ; CT = 22 µF</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">Transforme l'AC en tension continue ≈ valeur crête</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; color: #1F2328">CT se charge au pic par la diode et se décharge lentement dans RT (τ = RT·CT ≈ 22 s ≫ 20 ms). S3 ≈ crête − seuil de diode (≈ 0,6 V)</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0"><b>Q14</b> : mesurer S2/S1 à l'oscilloscope et comparer au gain R3/R4. <b>Q16</b> : étalonner S3 (ou la valeur lue A1) contre la pince étalon pour obtenir I = a·S3 + b.</p>
+</section>
+<section style="background: #e6ede6; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #2F6B2F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Séance 2 · Du CAN au courant, à la puissance et au coût</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: start"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">Étalonnage et filtrage</p><ol>
+<li>Relever A1 (0–1023) et la tension V pour plusieurs I<sub>rms</sub> étalon.</li>
+<li>Tracer I<sub>rms</sub> = f(A1) et la droite de tendance I<sub>rms</sub> = a·A1 + b (Excel, Google Sheets).</li>
+<li>Intégrer la formule dans le programme ; comparer à l'étalon (erreur).</li>
+<li>Moyenne de 10 valeurs : somme = v1 + … + v10, moyenne = somme/10.</li>
+<li>Rejeter les valeurs aberrantes (hors d'un intervalle [min ; max]) avec un message d'erreur sur le moniteur série.</li>
+</ol></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">Puissance, énergie, coût</p><ul>
+<li>Charge résistive, cos θ = 1 : <b>P = U·I<sub>rms</sub></b> avec U = 230 V.</li>
+<li>Énergie : E = P·t ; en W·s (J) puis 1 kWh = 3,6 × 10⁶ J.</li>
+<li>Coût = E (kWh) × prix du kWh de l'offre choisie (à justifier dans le compte rendu).</li>
+<li>Temps de fonctionnement : millis() au passage OFF → ON puis ON → OFF (en ms : diviser par 1000).</li>
+</ul><pre style="margin: 0; background: #F6F8FA; color: #1F2328; border-radius: 8px; padding: 7px 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; font-variant-ligatures: none">float somme = 0;
+for (int i = 0; i &lt; 10; i++) {
+  somme += analogRead(A0);
+  delay(10);
+}
+float moyenne = somme / 10.0;</pre></div></div>
+</section>
+
+</article>
+<article class="a4" id="p3" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Capteurs · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 3/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #2F6B2F">TP : capteur de courant YHDC</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 10 · 3/3 · Sources : TP Fabrication d'un capteur de courant, séances 1 et 2</p>
+</header>
+
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Affichage web avec Node-RED</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><ol>
+<li>Installer Node.js (version <b>LTS</b>), puis Node-RED.</li>
+<li>Lancer Node-RED dans PowerShell ou l'invite de commandes, ouvrir <b>http://127.0.0.1:1880/</b>.</li>
+<li>Manage palette › Install : nœuds série et dashboard (node-red-node-serialport, node-red-dashboard).</li>
+<li>Téléverser le programme Arduino qui envoie <b>Serial.println(val)</b> toutes les 200 ms, puis <b>fermer le moniteur série</b>.</li>
+</ol></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><ol>
+<li>Importer le flux : nœud <b>serial in</b> (port COM de la carte, 9600 bauds) relié à une <b>gauge</b> de 0 à 1023.</li>
+<li>Tableau de bord : <b>http://127.0.0.1:1880/ui</b> (jauge en temps réel et évolution dans le temps).</li>
+<li><b>Q7</b> : afficher le coût en centimes d'euros sur le dashboard.</li>
+<li>Bonus : coût en euros et puissance instantanée sur une même page.</li>
+</ol></div></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #2F6B2F; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; color: #2F6B2F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pièges</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px"><span>• Unités obligatoires : un oubli d'unité est compté faux.</span><span>• V(cc) = 2 × V(max) ; I(RMS) = I(max)/√2 seulement en sinusoïdal.</span><span>• Le YHDC mesure de l'AC uniquement.</span><span>• Fermer le moniteur série avant Node-RED (port COM occupé).</span><span>• Le code fourni calcule l'énergie avec 220 V : la ligne est en 230 V.</span><span>• millis() est en ms ; énergie en W·s à convertir en kWh.</span></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #2F6B2F; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #2F6B2F; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span><h2 style="margin: 0; background: #2F6B2F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">À refaire et à savoir</h2><span style="color: #57606A">Compte rendu : unités et tracés</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #e6ede6; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #2F6B2F">TP1 Q1–Q3</b><span>50 Hz, linéarité, µC</span></span><span style="background: #e6ede6; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #2F6B2F">TP1 Q4–Q16</b><span>3 étages</span></span><span style="background: #e6ede6; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #2F6B2F">TP2 Q1–Q4</b><span>étalonnage, moyenne</span></span><span style="background: #e6ede6; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #2F6B2F">TP2 Q5–Q7</b><span>puissance, coût, Node-RED</span></span></div>
+</section>
+
+</article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../cap-td/"><small>Mémo précédent</small>Corrigé des TD1 à TD6</a><a href="../cap-be/"><small>Mémo suivant</small>Dimensionner une chaîne de mesure</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="cap-pince",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

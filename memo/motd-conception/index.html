@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo MOTD · 1. Conception : MCD et MLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#2F6B2F;--tint:#eaf0ea}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+@media screen{.a4{height:auto!important;min-height:1123px}}@media screen and (max-width:840px){.a4{min-height:0}}</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/motd">← Mémos</a><span class="t">1. Conception : MCD et MLD</span></div></div>
+<main>
+<article class="a4" id="p1" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Méthodes et outils de traitement des données · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 1/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #0E6B63">Conception : MCD et MLD</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 1 · 1/3 · Sources : cours BDD « Introduction aux bases de données », TP MySQL p. 3–4</p>
+</header>
+
+<section style="background: #0E6B63; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; background: #FFFFFF; color: #0E6B63; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Du besoin à la base</h2><span>Le MCD décrit les données et leurs liens ; le MLD les traduit en tables.</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #0E6B63; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">1</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #0E6B63">Règles de gestion</h3></div><p style="margin: 0">Ce que dit le client : « un projet appartient à un seul programme ».</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #0E6B63; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">2</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #0E6B63">MCD</h3></div><p style="margin: 0">Entités, associations et cardinalités (modèle entité-association, Merise).</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #0E6B63; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">3</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #0E6B63">MLD</h3></div><p style="margin: 0">Modèle relationnel : tables, clés primaires et clés étrangères.</p></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #0E6B63; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">4</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #0E6B63">MPD</h3></div><p style="margin: 0">Script SQL propre au SGBD (MySQL) : les CREATE TABLE.</p></div>
+</div>
+</section>
+<section style="background: #e2edec; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #0E6B63; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Vocabulaire du MCD</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<colgroup><col style="width: 130px"><col><col style="width: 190px"></colgroup>
+<thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #abcbc8; color: #1F2328">Terme</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #abcbc8; color: #1F2328">Définition</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #abcbc8; color: #1F2328">Exemple du cours</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><b>Entité</b></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Groupe d'objets qui partagent les mêmes caractéristiques</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Client</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><b>Propriété</b></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Information nécessaire et suffisante pour décrire l'entité</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Nom, Adresse, Tel</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><b>Identifiant</b></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Propriété soulignée qui identifie chaque occurrence ; une clé artificielle est permise</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><u>ID_Client</u></td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><b>Occurrence</b></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Un enregistrement de l'entité</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Client n° 1, Maurice Dupont</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><b>Association</b></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Lien entre entités : réflexive (1 entité), binaire (2), ternaire (3)</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Acheter (Client–Produit)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><b>Propriété d'association</b></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Propriété qui dépend de toutes les entités liées</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Quantité dans Acheter</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Cardinalités</h2>
+<p style="margin: 0">Une cardinalité s'écrit à côté d'une entité : c'est le nombre minimum et maximum de fois où une de ses occurrences participe à l'association.</p><div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="background: #FFFFFF; color: #1F2328; border-radius: 999px; padding: 3px 10px"><b>0,1</b> au plus une</span><span style="background: #FFFFFF; color: #1F2328; border-radius: 999px; padding: 3px 10px"><b>1,1</b> une et une seule</span><span style="background: #FFFFFF; color: #1F2328; border-radius: 999px; padding: 3px 10px"><b>0,n</b> zéro ou plusieurs</span><span style="background: #FFFFFF; color: #1F2328; border-radius: 999px; padding: 3px 10px"><b>1,n</b> une ou plusieurs</span></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px"><p style="margin: 0"><b>Exemple</b> : Employé <b>1,1</b> — Être affecté — <b>1,n</b> Service se lit « un employé est affecté à un et un seul service ; un service contient un ou plusieurs employés ».</p></div><ul>
+<li><b>Association hiérarchique</b> : maximum 1 d'un côté, n de l'autre (Employé–Service).</li>
+<li><b>Association maillée</b> (non hiérarchique) : n des deux côtés (Client 1,n — Acheter — 0,n Produit).</li>
+<li>Le minimum dit si la participation est obligatoire ; seul le maximum décide de la traduction en MLD.</li>
+</ul>
+</section>
+
+
+
+</article>
+<article class="a4" id="p2" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Méthodes et outils de traitement des données · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 2/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #0E6B63">Conception : MCD et MLD</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 1 · 2/3 · Bien modéliser, le MLD et le passage du MCD au MLD</p>
+</header>
+
+<div style="display: flex; gap: 10px; align-items: stretch">
+<section style="flex: 1.15 1 0; min-width: 0; background: #e2edec; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #0E6B63; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Règles de bonne modélisation</h2>
+<ul>
+<li>Chaque propriété, entité et association a un nom unique (Nom_C et Nom_F plutôt que deux fois Nom).</li>
+<li>Une seule valeur par propriété et par occurrence. Sinon, nouvelle entité et association de maximum n : un livre a plusieurs auteurs, donc entité Auteur et association Écrire. Même chose pour une adresse principale et une adresse secondaire : entité Adresse.</li>
+<li>Pas de propriété calculable à partir d'autres (Montant_total d'une commande).</li>
+<li>Une propriété non clé ne dépend pas d'une autre propriété non clé.</li>
+<li>La clé d'une association n'est pas dessinée : c'est la concaténation implicite des identifiants des entités liées, par exemple (Client_ID, Référence). Ses propriétés dépendent de toutes ces entités.</li>
+<li>Pas d'entité qui ne serait qu'une association déguisée, pas d'association redondante.</li>
+</ul>
+</section>
+<section style="flex: 1 1 0; min-width: 0; background: #e2edec; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #0E6B63; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Vocabulaire du MLD</h2>
+<ul>
+<li>Table (relation) ; colonne = attribut ; ligne = enregistrement = occurrence = tuple.</li>
+<li>Schéma écrit en texte : CLIENT(<u>ID_client</u>, Nom_client, Prenom_client), clé primaire soulignée.</li>
+<li><b>Clé primaire</b> : identifie chaque ligne de façon unique, sur un ou plusieurs champs.</li>
+<li><b>Clé étrangère</b>, notée # : colonne qui référence la clé primaire d'une autre table et garantit l'intégrité entre les deux. Elle définit les liens entre les tables.</li>
+<li><b>Domaine</b> : le type des valeurs d'un attribut (INT, VARCHAR(50), DATE, DECIMAL(10,2)), par exemple Films(titre : varchar, année : integer, durée : integer).</li>
+</ul>
+</section>
+</div>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Passage MCD → MLD : les 3 règles</h2><span>La clé étrangère va chez celui qui a le « 1 ».</span></div>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<colgroup><col style="width: 120px"><col><col style="width: 270px"></colgroup>
+<thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #abcbc8; color: #1F2328">Cas</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #abcbc8; color: #1F2328">Traduction</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #abcbc8; color: #1F2328">Exemple du cours</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><b>Une entité</b></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Une table : propriétés → colonnes, identifiant → clé primaire</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Client → CLIENT(<u>ID_client</u>, Nom, Prénom, Tel)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><b>x,1 — x,n</b><br>hiérarchique</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Clé étrangère ajoutée dans la table du côté 1, avec les éventuelles propriétés de l'association</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">CLIENT 1,n — Passer — 1,1 COMMANDE → COMMANDE(<u>Cde_Nb</u>, Date_cde, #ID_client)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><b>x,n — x,n</b><br>maillée</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Nouvelle table : clé primaire = concaténation des clés liées (chacune aussi clé étrangère), plus les propriétés de l'association</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">COMMANDE 1,n — Contenir — 0,n PRODUIT → CONTENIR(<u>#Cde_Nb, #ID_P</u>, Quantité)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><b>x,1 — x,1</b></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Selon les règles de gestion : fusion en une seule table, ou clé étrangère d'un seul côté</td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">SERVICE(<u>Service_ID</u>, Nom_service, #ID) et EMPLOYE(<u>ID</u>, Nom, Bureau)</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #0E6B63; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; color: #0E6B63"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pièges</h2></div>
+<ul>
+<li>Mettre la clé étrangère du côté n : elle va du côté 1.</li>
+<li>Traduire une association n–n par une clé étrangère : elle devient toujours une table.</li>
+<li>Oublier les propriétés de l'association (Quantité) dans la nouvelle table.</li>
+<li>Oublier la clé primaire composée de la table d'association, ce qui autorise les doublons.</li>
+<li>Lire une cardinalité du mauvais côté : elle décrit l'entité à côté de laquelle elle est écrite.</li>
+</ul><p style="margin: 0; background: #e2edec; border-radius: 10px; padding: 6px 10px"><b>Question à se poser</b> : le MCD du TP met 1,1 côté Projet pour concerner et localiser, mais P1 n'a pas de thématique et 79 projets n'ont pas de code INSEE. Faudrait-il 0,1 ?</p>
+</section>
+
+
+
+</article>
+<article class="a4" id="p3" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Méthodes et outils de traitement des données · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 3/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #0E6B63">Conception : MCD et MLD</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 1 · 3/3 · Script SQL, méthode et TP à refaire</p>
+</header>
+
+<section style="background: #e2edec; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; background: #0E6B63; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Du MLD au script SQL</h2><span>Ce que fait le TP (questions 4 et 5)</span></div>
+<p style="margin: 0">On crée d'abord les tables avec leur clé primaire, puis on ajoute les clés étrangères. Sous MySQL, une colonne doit être indexée pour devenir clé étrangère ; Workbench crée l'index tout seul.</p><pre style="margin: 0; background: #FFFFFF; border: 1px solid #abcbc8; border-radius: 10px; padding: 7px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.28; color: #1F2328; white-space: pre">CREATE TABLE IF NOT EXISTS contenir (
+  Cde_Nb   INT NOT NULL,
+  ID_P     INT NOT NULL,
+  Quantite INT,
+  PRIMARY KEY (Cde_Nb, ID_P)
+);
+
+ALTER TABLE contenir
+  ADD CONSTRAINT fk_contenir_commande FOREIGN KEY (Cde_Nb) REFERENCES commande (Cde_Nb),
+  ADD CONSTRAINT fk_contenir_produit  FOREIGN KEY (ID_P)  REFERENCES produit (ID_P)
+      ON DELETE RESTRICT;</pre><div style="display: flex; gap: 10px; align-items: flex-start">
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<colgroup><col style="width: 190px"><col></colgroup>
+<thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #abcbc8; color: #1F2328">Option ON DELETE / ON UPDATE</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #abcbc8; color: #1F2328">Effet quand la ligne référencée est supprimée ou modifiée</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">RESTRICT</code></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Refusé tant qu'une ligne l'utilise</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">SET NULL</code></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">La clé étrangère passe à NULL</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">CASCADE</code></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Les lignes qui l'utilisent sont supprimées ou mises à jour aussi</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">NO ACTION</code></td><td style="padding: 3px 8px; border-top: 1px solid #abcbc8; vertical-align: top; color: #1F2328">Sous MySQL, même effet que RESTRICT</td></tr>
+</tbody>
+</table></div>
+</div><p style="margin: 0"><b>Ordre de remplissage</b> : d'abord les tables référencées, ensuite celles qui portent les clés étrangères (partenaire avant associer).</p>
+</section>
+<section style="background: #0E6B63; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #0E6B63; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Méthode pour passer du MCD au MLD</h2>
+<ol>
+<li>Lister les entités : chacune devient une table, son identifiant devient la clé primaire.</li>
+<li>Pour chaque association, relever les deux cardinalités maximales.</li>
+<li>x,1 — x,n : ajouter une clé étrangère (#) dans la table du côté 1.</li>
+<li>x,n — x,n : créer une table dont la clé primaire concatène les deux clés, avec les propriétés de l'association.</li>
+<li>Écrire chaque table en texte (clé primaire soulignée, clés étrangères en #), puis vérifier qu'aucune association n'est oubliée.</li>
+</ol>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #0E6B63; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #0E6B63; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span><h2 style="margin: 0; background: #0E6B63; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">TP à refaire : TP MySQL</h2><span style="color: #57606A">Sur papier, sans corrigé</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #e2edec; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #0E6B63">MCD → MLD</b><span>p. 3, corrigé p. 4</span></span><span style="background: #e2edec; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #0E6B63">Q4</b></span><span style="background: #e2edec; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #0E6B63">Q5</b></span><span style="background: #e2edec; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #0E6B63">Q9</b></span><span style="background: #e2edec; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #0E6B63">Bonus</b><span>Q6</span></span></div>
+</section>
+
+
+
+</article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../motd-sql/"><small>Mémo suivant</small>2. SQL : SELECT, WHERE et jointures</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="motd-conception",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

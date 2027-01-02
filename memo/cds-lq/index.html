@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo CdS · Pré-compensateur et commande LQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#1F5F99;--tint:#e9eff5}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+
+.doc{width:min(100% - 24px,860px);background:#fff;border-radius:26px;padding:34px 44px 40px;font-size:16px;line-height:1.6;box-shadow:0 2px 14px rgba(28,43,74,.1);overflow-wrap:break-word}
+.doc h1{font:700 30px/1.15 Poppins,sans-serif;color:var(--acc);margin:0 0 6px;text-wrap:balance}.doc .kk{font-weight:600;color:#57606a;margin:0 0 8px;font-size:14px}
+.doc h2{font:600 21px/1.25 Poppins,sans-serif;color:var(--acc);margin:38px 0 10px;padding-top:16px;border-top:2px solid #e6eaf0;scroll-margin-top:76px}.doc h3{font:600 17px/1.3 Poppins,sans-serif;margin:26px 0 8px}.doc h4{margin:20px 0 6px}
+.doc p,.doc ul,.doc ol{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px}.doc li{margin:0 0 6px}.doc li>p{margin:0 0 6px}.doc img{max-width:100%;height:auto;display:block;margin:12px auto}
+.doc .tw{overflow-x:auto;margin:0 0 16px;border:1px solid #dfe4ec;border-radius:14px}.doc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}.doc th,.doc td{padding:9px 12px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;min-width:84px}.doc tr:last-child td{border-bottom:0}.doc thead th{background:var(--tint);color:var(--acc);font-weight:600}
+.doc pre{background:#f3f5f9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}.doc code{font-family:"JetBrains Mono",monospace;font-size:.9em}.doc .eq,.doc .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}.doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.doc input[type=checkbox]{margin:0 8px 0 0;width:16px;height:16px;accent-color:var(--acc)}.doc li:has(>input),.doc li:has(>p>input),.doc li:has(>label){list-style:none;margin-left:-20px}
+.som{background:var(--tint);border-radius:16px;margin:18px 0}.som summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--acc)}.som ol{list-style:none;margin:0;padding:0 18px 12px}.som li{margin:0}.som a{display:block;padding:7px 0;color:#1f2328}
+@media(max-width:840px){.doc{width:100%;border-radius:0;padding:22px 16px 28px}.doc h1{font-size:25px}.doc h2{font-size:19px}}
+@media print{.doc{width:auto;box-shadow:none;padding:0;border-radius:0}.som{display:none}@page{margin:14mm}}
+</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/cds">← Mémos</a><span class="t">Pré-compensateur et commande LQ</span></div></div>
+<main>
+<article class="doc"><p class="kk">Commande des systèmes · Chapitre 1 · Représentation d&#x27;état</p><h1>Pré-compensateur et commande LQ</h1><details class="som"><summary>Sommaire</summary><ol><li><a href="#p1">1. Le problème : un retour d'état seul ne suit pas la consigne</a></li><li><a href="#p2">2. Calcul du gain pré-compensateur G</a></li><li><a href="#p3">3. Pré-compensateur ou action intégrale ?</a></li><li><a href="#p4">4. Commande LQ : critère, hypothèses, équation de Riccati</a></li><li><a href="#p5">5. Deux exemples LQ à savoir refaire à la main</a></li><li><a href="#p6">6. Régler Q et R ; application au robot flexible (TD2 ex. 10)</a></li><li><a href="#p7">7. Méthodes pas à pas</a></li><li><a href="#p8">8. Pièges, check-list et commandes Matlab</a></li></ol></details>
+<div><p>Deux réponses aux limites du placement de pôles. Le gain pré-compensateur G multiplie la consigne pour annuler l'erreur statique. La commande LQ calcule K en minimisant un compromis entre rapidité et énergie de commande, ce qui limite les gains et garantit de bonnes marges de stabilité. Fiche construite à partir du Chapitre 1 (§5.5, §5.6, §6) et du TD2 (ex.8 et ex.10).</p>
+<h2 id="p1">1. Le problème : un retour d'état seul ne suit pas la consigne</h2>
+<p>Avec u = v − Kx, le retour d'état règle la <strong>dynamique</strong> (les pôles de A − BK), mais rien ne garantit que la sortie rejoigne la consigne : en général y(∞) ≠ v. Exemple du chapitre 1 (ex. 3) : avec K = (10 2), on obtient y(∞) = v/5, soit une erreur statique de 80 %.</p>
+<p>Le cours propose deux remèdes, puis une autre façon de choisir K :</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Outil</th>
+<th>Idée</th>
+<th>Où dans le cours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pré-compensateur G</td>
+<td>Multiplier la consigne par un gain calculé pour que le gain statique de la boucle fermée vaille 1</td>
+<td>Ch. 1 §5.5</td>
+</tr>
+<tr class="even">
+<td>Action intégrale</td>
+<td>Ajouter un état ∫(r − y) et le boucler : l'erreur statique est annulée même si le modèle est faux</td>
+<td>Ch. 1 §6 (voir aussi la fiche « Retour d'état et placement de pôles »)</td>
+</tr>
+<tr class="odd">
+<td>Commande LQ</td>
+<td>Choisir K en minimisant un coût quadratique au lieu d'imposer les pôles</td>
+<td>Ch. 1 §5.6, TD2 ex. 10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Vocabulaire</strong></p>
+<ul>
+<li><p><strong>Consigne r</strong> (ou v) : la valeur que la sortie y doit atteindre.</p></li>
+<li><p><strong>Gain statique</strong> : rapport y(∞)/r pour une consigne en échelon, quand le système est stable. Il vaut H(0).</p></li>
+<li><p><strong>Pré-compensateur</strong> (ou gain de précommande, pré-filtre) : gain G placé entre la consigne et l'entrée, hors de la boucle.</p></li>
+<li><p><strong>Erreur statique</strong> : ε(∞) = r − y(∞).</p></li>
+<li><p><strong>Commande optimale LQ</strong> (Linéaire Quadratique) : retour d'état u = −Kx qui minimise un critère J fait de termes quadratiques en x et en u.</p></li>
+</ul>
+<h2 id="p2">2. Calcul du gain pré-compensateur G</h2>
+<p>On prend la loi <strong>u = G r − K x</strong> : K est déjà choisi (placement de pôles ou LQ), puis G est calculé pour que y(∞) = r. La boucle fermée s'écrit ẋ = (A − BK) x + BG r et y = (C − DK) x + DG r.</p>
+<p><strong>Démonstration (théorème de la valeur finale, consigne en échelon R(p) = r/p)</strong></p>
+<p><img src="image1.webp" width="483" height="135" alt="Formule" loading="lazy"></p>
+<p><strong>Résultat à connaître</strong></p>
+<p><img src="image2.webp" width="381" height="152" alt="Formule" loading="lazy"></p>
+<p>Conditions pour que ce calcul ait un sens :</p>
+<ul>
+<li><p>A − BK doit être <strong>stable</strong> : sinon il n'y a pas de valeur finale (la limite p → 0 n'a pas le droit d'être utilisée).</p></li>
+<li><p>Autant de consignes que de sorties réglées : la matrice entre crochets doit être carrée et inversible.</p></li>
+<li><p>Pas de zéro du système en p = 0 : sinon C(BK − A)⁻¹B = 0 et G serait infini. Le retour d'état ne déplace pas les zéros.</p></li>
+</ul>
+<p><strong>Raccourci</strong> : G = 1 / H_BF(0), où H_BF(p) est la transmittance consigne → sortie de la boucle fermée sans G. En forme compagne de commandabilité avec H(p) = b₀ / (pⁿ + … + a₁p + a₀) et y = b₀x₁, le retour d'état remplace a₀ par a₀ + k₁, donc G = (a₀ + k₁)/b₀.</p>
+<p><strong>Exemple : grue simplifiée (TD2 ex. 8)</strong>, modèle ÿ + y = u, soit A = (0 1 ; −1 0), B = (0 ; 1), C = (1 0). On place un pôle double en −2 :</p>
+<p><img src="image3.webp" width="426" height="157" alt="Formule" loading="lazy"></p>
+<p>Vérification par le raccourci : a₀ = 1, k₁ = 3, b₀ = 1, donc G = (1 + 3)/1 = 4. Même calcul pour l'exemple du chapitre 1 (ex. 3) : K = (10 2) donnait y(∞) = v/5, donc G = 5.</p>
+<h2 id="p3">3. Pré-compensateur ou action intégrale ?</h2>
+<p>Le pré-compensateur est exact seulement si le modèle l'est et s'il n'y a pas de perturbation ; l'action intégrale annule l'erreur statique dans les deux cas, au prix d'un état en plus.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Critère</th>
+<th>Pré-compensateur G</th>
+<th>Action intégrale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Loi de commande</td>
+<td>u = G r − K x</td>
+<td>u = −K x + kᵢ ∫(r − y) dt</td>
+</tr>
+<tr class="even">
+<td>Ordre de la boucle fermée</td>
+<td>n</td>
+<td>n + 1 (un pôle de plus à placer)</td>
+</tr>
+<tr class="odd">
+<td>Erreur statique, modèle exact</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Erreur statique, modèle faux (A, B mal connus)</td>
+<td>≠ 0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Perturbation constante d</td>
+<td>erreur résiduelle</td>
+<td>rejetée</td>
+</tr>
+<tr class="even">
+<td>Calcul</td>
+<td>formule de G après le choix de K</td>
+<td>placement de pôles sur le système augmenté (x, ∫(r − y))</td>
+</tr>
+<tr class="odd">
+<td>Dynamique consigne → sortie</td>
+<td>celle de A − BK</td>
+<td>ajoute un pôle, souvent plus lente</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Exemple : grue avec perturbation d'entrée d</strong> (couple ou effort parasite constant). Avec K = (3 4) et G = 4 :</p>
+<p><img src="image4.webp" width="508" height="50" alt="Formule" loading="lazy"></p>
+<p>L'erreur d/4 ne disparaît pas : le pré-compensateur agit en boucle ouverte sur la consigne, il ne « voit » pas d.</p>
+<p><strong>Même grue avec action intégrale</strong> : état augmenté (y, ẏ, ξ) avec ξ̇ = r − y, et u = −k₁ y − k₂ ẏ + kᵢ ξ. Le polynôme caractéristique vaut λ³ + k₂λ² + (1 + k₁)λ + kᵢ. Pour un pôle triple en −1, on identifie avec (λ + 1)³ = λ³ + 3λ² + 3λ + 1 :</p>
+<ul>
+<li><p>k₂ = 3, k₁ = 2, kᵢ = 1 ;</p></li>
+<li><p>transmittance consigne → sortie : y/r = 1/(p + 1)³, de gain statique 1 ;</p></li>
+<li><p>une perturbation constante d entre comme une entrée : ξ continue d'intégrer tant que y ≠ r, donc y(∞) = r quel que soit d.</p></li>
+</ul>
+<p>Attention au signe : selon les polys, la loi s'écrit u = −Kx − kᵢ∫(y − r) ou u = −Kx + kᵢ∫(r − y). C'est la même chose, mais le signe de kᵢ change. Écris toujours la loi avant de calculer.</p>
+<h2 id="p4">4. Commande LQ : critère, hypothèses, équation de Riccati</h2>
+<p>Au lieu d'imposer les pôles, on choisit le gain K qui minimise un coût : un compromis entre ramener l'état vite à zéro (terme en Q) et dépenser peu de commande (terme en R).</p>
+<p><strong>Critère</strong></p>
+<p><img src="image5.webp" width="436" height="56" alt="Formule" loading="lazy"></p>
+<ul>
+<li><p>xᵀQx pénalise les écarts d'état ; uᵀRu pénalise l'énergie de commande.</p></li>
+<li><p>α ≥ 0 est un <strong>degré de stabilité</strong> imposé : tous les pôles de la boucle fermée auront une partie réelle &lt; −α. Le cas de base est α = 0.</p></li>
+</ul>
+<p><strong>Hypothèses</strong></p>
+<ul>
+<li><p>Q symétrique <strong>semi-définie positive</strong> (Q ≥ 0) ; R symétrique <strong>définie positive</strong> (R &gt; 0, sinon R⁻¹ n'existe pas).</p></li>
+<li><p>(A, B) commandable (au minimum stabilisable).</p></li>
+<li><p>(A, Q^½) observable (au minimum détectable) : tout mode instable doit être « vu » par le coût.</p></li>
+</ul>
+<p><strong>Solution : équation algébrique de Riccati, puis gain</strong></p>
+<p><img src="image6.webp" width="508" height="71" alt="Formule" loading="lazy"></p>
+<ul>
+<li><p>P est l'<strong>unique</strong> solution symétrique définie positive de l'équation (elle en a d'autres : on garde celle-là).</p></li>
+<li><p>La loi est u = −Kx et la boucle fermée A − BK est alors asymptotiquement stable.</p></li>
+<li><p>Le coût minimal vaut J_min = x₀ᵀ P x₀.</p></li>
+<li><p>Résultat classique en mono-entrée : marge de gain infinie (de 1/2 à ∞) et marge de phase d'au moins 60°. C'est la principale raison de préférer LQ au placement de pôles « à la main ».</p></li>
+<li><p>Seul le rapport Q/R compte : multiplier Q et R par le même nombre ne change pas K.</p></li>
+</ul>
+<p><strong>Placement de pôles ou LQ ?</strong> Le placement impose exactement les pôles mais ne dit rien de l'effort de commande. LQ ne fixe pas les pôles, mais garantit la stabilité et des marges, et se règle avec des poids qui ont un sens physique.</p>
+<h2 id="p5">5. Deux exemples LQ à savoir refaire à la main</h2>
+<p><strong>Cas scalaire</strong> (une seule variable d'état) : l'équation de Riccati devient une équation du second degré en P, dont on garde la racine positive.</p>
+<p><img src="image7.webp" width="623" height="173" alt="Formule" loading="lazy"></p>
+<p>Lecture du résultat :</p>
+<ul>
+<li><p>q/r grand (commande « bon marché ») : λ_BF ≈ −|b|√(q/r), boucle très rapide, commande forte.</p></li>
+<li><p>q/r petit (commande « chère ») : λ_BF → −|a|. Si le système est stable (a &lt; 0), on ne commande presque plus ; s'il est instable (a &gt; 0), LQ ramène le pôle à son symétrique −a, le minimum pour stabiliser.</p></li>
+</ul>
+<p><strong>Double intégrateur</strong> (ÿ = u, par exemple une masse pilotée en force), état x = (y, ẏ), P = (p₁ p₂ ; p₂ p₃). L'équation de Riccati donne trois équations scalaires :</p>
+<ol type="1">
+<li><p>terme (1,1) : q₁ − p₂² = 0, donc p₂ = √q₁ ;</p></li>
+<li><p>terme (1,2) : p₁ − p₂p₃ = 0 ;</p></li>
+<li><p>terme (2,2) : 2p₂ − p₃² + q₂ = 0, donc p₃ = √(q₂ + 2√q₁) ;</p></li>
+</ol>
+<p>puis K = R⁻¹BᵀP = (p₂ p₃) :</p>
+<p><img src="image8.webp" width="487" height="218" alt="Formule" loading="lazy"></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Q (R = 1)</th>
+<th>K</th>
+<th>Pôles de la boucle fermée</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>diag(1, 0)</td>
+<td>(1 1,414)</td>
+<td>−0,707 ± 0,707j</td>
+<td>ξ = 0,707, ωn = 1 rad/s</td>
+</tr>
+<tr class="even">
+<td>diag(1, 1)</td>
+<td>(1 1,732)</td>
+<td>−0,866 ± 0,5j</td>
+<td>pénaliser la vitesse amortit plus (ξ = 0,866)</td>
+</tr>
+<tr class="odd">
+<td>diag(100, 0)</td>
+<td>(10 4,472)</td>
+<td>−2,236 ± 2,236j</td>
+<td>pénaliser plus la position accélère (ωn = 100^¼ ≈ 3,16 rad/s)</td>
+</tr>
+</tbody>
+</table></div>
+<p>À retenir : augmenter q₁ rend la boucle plus rapide (ωn = q₁^¼) ; augmenter q₂ l'amortit davantage.</p>
+<h2 id="p6">6. Régler Q et R ; application au robot flexible (TD2 ex. 10)</h2>
+<p>On part de poids simples, on simule, puis on ajuste : Q et R se règlent par essais, pas par une formule exacte.</p>
+<p><strong>Point de départ (règle de Bryson)</strong> : on normalise chaque variable par sa valeur maximale admissible.</p>
+<p><img src="image9.webp" width="607" height="59" alt="Formule" loading="lazy"></p>
+<p><strong>Effet des réglages</strong></p>
+<ul>
+<li><p>Augmenter Qᵢᵢ : l'état xᵢ converge plus vite et s'écarte moins, au prix d'une commande plus forte.</p></li>
+<li><p>Augmenter R : commande plus douce (moins de saturation, moins de bruit amplifié), boucle plus lente.</p></li>
+<li><p>Q = I, R = 1 est un premier essai courant, à corriger ensuite.</p></li>
+<li><p>Seul le rapport Q/R compte.</p></li>
+</ul>
+<p><strong>Exemple : bras de robot à transmission flexible (TD2 ex. 10)</strong>. Moteur (inertie J_m, frottement f_m) relié à la charge (J_c, f_c) par un arbre de raideur K ; la commande est le couple moteur.</p>
+<p><img src="image10.webp" width="597" height="346" alt="Formule" loading="lazy"></p>
+<p>En boucle ouverte, les valeurs propres sont 0, −0,2 et −0,91 ± 14,79j : un mode de résonance très peu amorti (ξ ≈ 0,06), qui fait osciller la charge. Le but est d'amortir ce mode.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Synthèse</th>
+<th>K = (k₁ k₂ k₃ k₄)</th>
+<th>Pôles de la boucle fermée</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Placement de pôles</td>
+<td>(0,911 −0,019 −0,875 0,036)</td>
+<td>−2,8 ± 2,857j ; −1,8 ± 2,4j (imposés)</td>
+</tr>
+<tr class="even">
+<td>LQ, Q = I, R = 1</td>
+<td>(−2,801 0,603 4,215 1,011)</td>
+<td>−199 ; −2,099 ± 4,899j ; −1,001</td>
+</tr>
+<tr class="odd">
+<td>LQ, Q = diag(100, 1, 1, 1), R = 1</td>
+<td>(0,841 2,449 9,209 1,035)</td>
+<td>−199 ; −2,746 ± 6,078j ; −4,541</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lecture :</p>
+<ul>
+<li><p>Les deux réglages LQ amortissent la résonance (ξ passe de 0,06 à environ 0,4).</p></li>
+<li><p>Le pôle en −199 vient de la vitesse moteur, très vite régulée car B = 200 : k₄ ≈ 1 suffit à créer une boucle rapide.</p></li>
+<li><p>Passer de Q₁₁ = 1 à 100 (on pénalise plus la position de la charge q) accélère le pôle lent de −1 à −4,5 : la charge rejoint sa consigne environ 4 fois plus vite.</p></li>
+<li><p>Le placement de pôles donne des gains plus faibles, mais c'est toi qui dois choisir des pôles réalistes, sans garantie de marge.</p></li>
+</ul>
+<p>Pour suivre une consigne de position q_r, on ajoute ensuite un pré-compensateur (section 2) ou une action intégrale (section 3).</p>
+<h2 id="p7">7. Méthodes pas à pas</h2>
+<p><strong>Méthode A — Calculer le pré-compensateur G</strong></p>
+<ol type="1">
+<li><p>Vérifier que K est fixé et que A − BK est stable (valeurs propres à partie réelle &lt; 0).</p></li>
+<li><p>Calculer la matrice BK − A puis son inverse (en 2×2 : inverse = comatrice transposée / déterminant).</p></li>
+<li><p>Calculer C(BK − A)⁻¹B (un nombre en mono-sortie), en ajoutant D si D ≠ 0, avec C − DK à la place de C.</p></li>
+<li><p>G = l'inverse de ce nombre (ou de cette matrice).</p></li>
+<li><p>Contrôle : en forme compagne, G = (a₀ + k₁)/b₀ ; ou recalculer y(∞) avec le théorème de la valeur finale.</p></li>
+</ol>
+<p><strong>Méthode B — Ajouter une action intégrale</strong></p>
+<ol type="1">
+<li><p>Créer l'état ξ avec ξ̇ = r − y.</p></li>
+<li><p>Écrire le système augmenté (x, ξ) : A_a = (A 0 ; −C 0), B_a = (B ; 0).</p></li>
+<li><p>Vérifier que (A_a, B_a) est commandable.</p></li>
+<li><p>Choisir n + 1 pôles, écrire u = −Kx + kᵢξ, identifier le polynôme caractéristique.</p></li>
+<li><p>Contrôle : gain statique consigne → sortie = 1.</p></li>
+</ol>
+<p><strong>Méthode C — LQ à la main (ordre 1 ou 2)</strong></p>
+<ol type="1">
+<li><p>Écrire A, B, Q, R et vérifier Q ≥ 0, R &gt; 0, (A, B) commandable.</p></li>
+<li><p>Poser P symétrique : p en ordre 1 ; (p₁ p₂ ; p₂ p₃) en ordre 2.</p></li>
+<li><p>Développer AᵀP + PA − PBR⁻¹BᵀP + Q = 0 terme à terme : 1 équation en ordre 1, 3 en ordre 2.</p></li>
+<li><p>Résoudre en choisissant les racines qui rendent P définie positive (p₁ &gt; 0 et dét P &gt; 0).</p></li>
+<li><p>K = R⁻¹BᵀP.</p></li>
+<li><p>Contrôle : valeurs propres de A − BK toutes à partie réelle &lt; 0.</p></li>
+</ol>
+<p><strong>Méthode D — LQ sur ordinateur et réglage</strong></p>
+<ol type="1">
+<li><p>Point de départ : Q = I et R = 1, ou la règle de Bryson.</p></li>
+<li><p>Calculer K avec lqr, puis les pôles avec eig(A - B*K).</p></li>
+<li><p>Simuler la réponse à une condition initiale ou à un échelon ; relever le temps de réponse, le dépassement et le maximum de |u|.</p></li>
+<li><p>Trop lent : augmenter les Qᵢᵢ des états concernés. Commande trop forte : augmenter R.</p></li>
+<li><p>Recommencer, puis calculer G (méthode A) ou ajouter une intégrale (méthode B) pour la consigne.</p></li>
+</ol>
+<p><strong>Méthode E — Choisir la bonne technique</strong></p>
+<ul>
+<li><p>On te donne les pôles ou un cahier des charges (ξ, temps de réponse) : placement de pôles.</p></li>
+<li><p>On te parle de coût, d'énergie de commande ou de poids : LQ.</p></li>
+<li><p>Modèle sûr, pas de perturbation : pré-compensateur.</p></li>
+<li><p>Perturbation constante ou paramètres incertains : action intégrale.</p></li>
+</ul>
+<h2 id="p8">8. Pièges, check-list et commandes Matlab</h2>
+<p><strong>Pièges fréquents</strong></p>
+<ul>
+<li><p>Signe dans G : c'est (BK − A)⁻¹, pas (A − BK)⁻¹. Avec (A − BK)⁻¹, il faut un signe moins devant.</p></li>
+<li><p>Le poly écrit « A − DK » dans la formule générale de G : il faut lire <strong>C − DK</strong>.</p></li>
+<li><p>G dépend de K : si K change, recalculer G.</p></li>
+<li><p>Appliquer la valeur finale à un système instable : résultat faux. Vérifier la stabilité d'abord.</p></li>
+<li><p>Le pré-compensateur ne rejette ni les perturbations ni les erreurs de modèle.</p></li>
+<li><p>R = 0 est interdit (R⁻¹) ; Q peut avoir des zéros sur la diagonale.</p></li>
+<li><p>Riccati a plusieurs solutions : garder la seule P définie positive.</p></li>
+<li><p>Dimensions : K = R⁻¹BᵀP est de taille m × n (entrées × états).</p></li>
+<li><p>lqr et place renvoient K pour la loi u = −Kx : ne pas rajouter de signe.</p></li>
+</ul>
+<p><strong>Check-list avant de rendre une copie</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />La loi de commande est écrite (u = Gr − Kx, ou avec intégrale) avant tout calcul.</label></p></li>
+<li><p><label><input type="checkbox" />La stabilité de A − BK est vérifiée.</label></p></li>
+<li><p><label><input type="checkbox" />G est calculé avec le K final, et y(∞) = r est vérifié.</label></p></li>
+<li><p><label><input type="checkbox" />Pour LQ : Q ≥ 0, R &gt; 0, commandabilité vérifiée, P définie positive.</label></p></li>
+<li><p><label><input type="checkbox" />Les pôles obtenus sont interprétés (ξ, ωn, temps de réponse).</label></p></li>
+<li><p><label><input type="checkbox" />Les limites sont dites : perturbation, erreur de modèle, saturation de u.</label></p></li>
+</ul>
+<p><strong>Commandes Matlab utiles</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Commande</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>K = place(A, B, p)</td>
+<td>gain de placement de pôles (p = vecteur des pôles voulus)</td>
+</tr>
+<tr class="even">
+<td>[K, P, E] = lqr(A, B, Q, R)</td>
+<td>gain LQ, solution de Riccati, pôles de la boucle fermée</td>
+</tr>
+<tr class="odd">
+<td>eig(A - B*K)</td>
+<td>pôles de la boucle fermée</td>
+</tr>
+<tr class="even">
+<td>G = 1/(C*inv(B*K - A)*B)</td>
+<td>pré-compensateur (mono-entrée, D = 0)</td>
+</tr>
+<tr class="odd">
+<td>sysBF = ss(A - B*K, B*G, C, 0)</td>
+<td>modèle de la boucle fermée avec G</td>
+</tr>
+<tr class="even">
+<td>step(sysBF) et dcgain(sysBF)</td>
+<td>réponse indicielle et gain statique (doit valoir 1)</td>
+</tr>
+<tr class="odd">
+<td>initial(ss(A - B*K, B, C, 0), x0)</td>
+<td>réponse à une condition initiale</td>
+</tr>
+</tbody>
+</table></div>
+</div></article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../cds-retour/"><small>Mémo précédent</small>Retour d&#x27;état et placement de pôles</a><a href="../cds-methodes/"><small>Mémo suivant</small>Méthodes des exercices : TD1 et TD2</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="cds-lq",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

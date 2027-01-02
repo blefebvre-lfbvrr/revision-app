@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo TI · TP1 : data logger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#66601A;--tint:#f0efe8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+@media screen{.a4{height:auto!important;min-height:1123px}}@media screen and (max-width:840px){.a4{min-height:0}}</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/ti">← Mémos</a><span class="t">TP1 : data logger</span></div></div>
+<main>
+<article class="a4" id="p1" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Transmission de l&#x27;information · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 1/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #2F6B2F">TP1 : Data logger</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 8 · 1/3 · Capteur I2C et export CSV · Sources : sujet TP1 Data Logger, partie 1</p>
+</header>
+
+<section style="background: #2F6B2F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; background: #FFFFFF; color: #2F6B2F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Objectifs du TP</h2><span>Validation : capture d'écran + code + photo du montage.</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #2F6B2F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">1</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #2F6B2F">Protocoles</h3></div><p style="margin: 0">Comprendre l'intérêt de plusieurs protocoles de transmission (I2C, SPI, OneWire).</p></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #2F6B2F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">2</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #2F6B2F">Mesurer</h3></div><p style="margin: 0">Mettre en œuvre des capteurs et enregistrer leurs données.</p></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #2F6B2F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">3</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #2F6B2F">Exploiter</h3></div><p style="margin: 0">Exporter les données (CSV) et les tracer dans un tableur.</p></div></div>
+</section>
+<section style="background: #e6ede6; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #2F6B2F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Montages : modules et protocoles</h2>
+<div class="tw"><table class="wide" style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden;"><thead><tr><th style="width: 96px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">Module</th><th style="width: 150px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">Rôle</th><th style="width: 70px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">Protocole</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">Branchement sur l'Uno</th></tr></thead><tbody><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>BMP280</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Température et pression</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">I2C</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">5V, GND, SDA, SCL (câble Grove sur une prise I2C)</td></tr><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>DS3231</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Horloge temps réel (RTC)</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">I2C</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Même bus que le BMP280 ; adresse donnée dans le TP : 0x57</td></tr><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>Lecteur µSD</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Sauvegarde sur carte</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">SPI</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">SCK 13, MISO 12, MOSI 11, CS 10 (4 sur shield Grove)</td></tr><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>TSL2561</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Luminosité (lux)</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">I2C</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Prise Grove I2C ; version V1.x ou V2.x au dos</td></tr><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>DS18B20</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Température (sonde)</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">OneWire</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Une broche numérique (D2 dans l'exemple)</td></tr></tbody></table></div>
+<p style="margin: 0">Q2.2 : la carte Arduino est le <b>maître</b>, BMP280 et DS3231 sont des <b>esclaves</b> reliés à Vcc, GND, SCL et SDA. Sur les modules DS3231 courants, la puce RTC répond en 0x68 et l'EEPROM du module en 0x57.</p>
+</section>
+<section style="background: #2F6B2F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #2F6B2F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">M1.6 : une ligne CSV par mesure</h2>
+<p style="margin: 0">Format attendu : AAAA;BBBB;CCCC (ms depuis le démarrage, température, pression), sans unités, avec la ligne d'étiquettes DATE;TEMPERATURE;PRESSION. Proposition (correction non fournie) :</p>
+<pre style="margin: 0; background: #F6F8FA; color: #1F2328; border: 1px solid #b6cbb6; border-radius: 8px; padding: 6px 9px; font-family: JetBrains Mono, monospace; font-size: 10.5px; line-height: 1.35; font-variant-ligatures: none; white-space: pre-wrap; overflow-wrap: anywhere">#include "Seeed_BMP280.h"
+#include &lt;Wire.h&gt;
+BMP280 bmp280;
+void setup() {
+  Serial.begin(9600); delay(500);
+  Serial.println("DATE;TEMPERATURE;PRESSION");   // étiquettes
+  bmp280.init();
+}
+void loop() {
+  Serial.print(millis());                Serial.print(';');
+  Serial.print(bmp280.getTemperature()); Serial.print(';');
+  Serial.println(bmp280.getPressure());           // pas d'unité
+  delay(1000);
+}</pre>
+</section>
+<section style="background: #e6ede6; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #2F6B2F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">M1.7–1.8 : du moniteur série au graphique</h2>
+<div style="display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap"><span style="background: #FFFFFF; color: #1F2328; border-radius: 8px; padding: 4px 9px; font-weight: 600">Moniteur série (défilement auto décoché)</span><span aria-hidden="true" style="font-weight: 700">→</span><span style="background: #FFFFFF; color: #1F2328; border-radius: 8px; padding: 4px 9px; font-weight: 600">20 lignes copiées</span><span aria-hidden="true" style="font-weight: 700">→</span><span style="background: #FFFFFF; color: #1F2328; border-radius: 8px; padding: 4px 9px; font-weight: 600">Bloc-notes : datas.txt</span><span aria-hidden="true" style="font-weight: 700">→</span><span style="background: #FFFFFF; color: #1F2328; border-radius: 8px; padding: 4px 9px; font-weight: 600">Renommer en datas.csv</span><span aria-hidden="true" style="font-weight: 700">→</span><span style="background: #FFFFFF; color: #1F2328; border-radius: 8px; padding: 4px 9px; font-weight: 600">Tableur</span><span aria-hidden="true" style="font-weight: 700">→</span><span style="background: #FFFFFF; color: #1F2328; border-radius: 8px; padding: 4px 9px; font-weight: 600">Graphique</span></div>
+<p style="margin: 0"><b>Google Sheets</b> : Fichier › Importer, séparateur personnalisé « ; » ; les valeurs à point ne sont pas des nombres : Paramètres › paramètres régionaux <b>États-Unis</b>, puis Format › Nombre. <b>Excel</b> : Ctrl+H pour remplacer le point par la virgule. Le point décimal est le standard américain.</p>
+</section>
+
+</article>
+<article class="a4" id="p2" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Transmission de l&#x27;information · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 2/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #2F6B2F">TP1 : Data logger</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 8 · 2/3 · Horloge temps réel et carte SD en SPI · Sources : sujet TP1, parties 2 à 5</p>
+</header>
+
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">M2 : horloge temps réel DS3231</h2>
+<pre style="margin: 0; background: #F6F8FA; color: #1F2328; border: 1px solid #b6cbb6; border-radius: 8px; padding: 6px 9px; font-family: JetBrains Mono, monospace; font-size: 10px; line-height: 1.35; font-variant-ligatures: none; white-space: pre-wrap; overflow-wrap: anywhere">rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // mise à l'heure = heure du PC à la compilation
+DateTime now = rtc.now();                         // interroger la RTC
+Serial.print(now.unixtime()); Serial.print(';');  // remplace millis()</pre>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden; font-size: 11px;"><thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">Timestamp Unix : secondes depuis le 1<sup>er</sup> janvier 1970, 0 h UTC</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328"></th></tr></thead><tbody><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>Avantages</b> : comparer deux dates = une soustraction ; géré par la plupart des langages et des SGBD ; universel, sans fuseau horaire.</td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>Inconvénients</b> : nombre peu parlant pour un humain (convertisseur) ; ne gère pas nativement les dates avant 1970 (dates de naissance).</td></tr></tbody></table></div>
+<p style="margin: 0">Sans RTC disponible, on garde millis() comme horodatage et on passe à la carte SD.</p>
+</section>
+<section style="background: #e6ede6; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #2F6B2F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Q3.1 : le schéma SPI</h2>
+<p style="margin: 0">Arduino = <b>maître</b> ; module µSD = <b>esclave</b>. MISO = Master In / Slave Out (carte SD → Arduino), MOSI = Master Out / Slave In (Arduino → carte SD), SCK = Serial Clock (horloge du maître), CS = broche 10, choisie dans le programme. Tester et formater la carte sur l'ordinateur au besoin.</p>
+</section>
+<section style="background: #2F6B2F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #2F6B2F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">M3.7–3.9 : enregistrer sur la carte SD</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 10px"><pre style="margin: 0; background: #F6F8FA; color: #1F2328; border: 1px solid #b6cbb6; border-radius: 8px; padding: 6px 9px; font-family: JetBrains Mono, monospace; font-size: 10px; line-height: 1.35; font-variant-ligatures: none; white-space: pre-wrap; overflow-wrap: anywhere">#include &lt;SPI.h&gt;
+#include &lt;SD.h&gt;
+int broche_CS = 10;
+// setup : while(!SD.begin(broche_CS)) { ... delay(2000); }
+File dataFile = SD.open("datalog.txt", FILE_WRITE);
+uint32_t timestamp = now.unixtime();
+float temperature = bmp280.getTemperature();
+uint32_t pression = bmp280.getPressure(); // cf. piège
+String dataString = "";
+dataString += timestamp;   dataString += ';';
+dataString += temperature; dataString += ';';
+dataString += pression;
+if (dataFile) {                 // fichier valide ?
+  dataFile.println(dataString);
+  dataFile.close();             // toujours refermer
+}
+Serial.println(dataString);</pre><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #2F6B2F">Les 5 étapes</h3><ul><li>Définir la broche CS (choix libre, ici 10).</li><li>Ouvrir ou créer le fichier en écriture.</li><li>Tester que le fichier est valide.</li><li>Écrire comme sur le moniteur série.</li><li>Refermer le fichier.</li></ul><p style="margin: 0">Puis alimentation autonome (pile 9 V ou boîtier), campagne de mesures dehors, lecture de la carte et nouveau graphique.</p></div></div>
+</section>
+<section style="background: #e6ede6; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #2F6B2F; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">M4–M5 et challenges</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #2F6B2F">Capteurs supplémentaires</h3><ul><li><b>TSL2561</b> : ajoute la luminosité en lux (lib Digital_Light_TSL2561 en V1.x, ISL29035 en V2.x).</li><li><b>DS18B20</b> : protocole <b>OneWire</b> ; libs OneWire + DallasTemperature ; sensors.requestTemperatures() puis getTempCByIndex(0).</li></ul></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #2F6B2F">Challenges (sans aide)</h3><ul><li>C0 : campagne avec au moins 3 valeurs et un graphique complet.</li><li>C1 : envoyer toutes les secondes sans delay(), avec millis().</li><li>C2 : moyenne glissante des 5 dernières valeurs (tableau circulaire de 5 cases).</li></ul></div></div>
+</section>
+
+</article>
+<article class="a4" id="p3" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Transmission de l&#x27;information · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 3/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #2F6B2F">TP1 : Data logger</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 8 · 3/3 · Challenges, synthèse et pièges · Sources : sujet TP1, challenges et annexes</p>
+</header>
+
+<section style="background: #2F6B2F; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #2F6B2F; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Challenges C1 et C2 : une proposition</h2>
+<pre style="margin: 0; background: #F6F8FA; color: #1F2328; border: 1px solid #b6cbb6; border-radius: 8px; padding: 6px 9px; font-family: JetBrains Mono, monospace; font-size: 10px; line-height: 1.35; font-variant-ligatures: none; white-space: pre-wrap; overflow-wrap: anywhere">const int N = 5;
+float tab[N]; int idx = 0, nb = 0;
+uint32_t last = 0;
+void loop() {
+  if (millis() - last &gt;= 1000) {      // C1 : chaque seconde, sans delay()
+    last = millis();
+    tab[idx] = bmp280.getTemperature();
+    idx = (idx + 1) % N;              // tableau circulaire
+    if (nb &lt; N) nb++;
+    float somme = 0;
+    for (int i = 0; i &lt; nb; i++) somme += tab[i];
+    Serial.println(somme / nb);       // C2 : moyenne des 5 dernières valeurs
+  }
+}</pre>
+<p style="margin: 0">Écrire <b>millis() − last ≥ période</b> reste juste quand millis() repasse par 0 (après environ 49 jours), contrairement à millis() &gt; last + période.</p>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Synthèse à savoir rédiger</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden; font-size: 11px;"><thead><tr><th style="width: 130px; text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">Point</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #b6cbb6; color: #1F2328">Éléments de réponse</th></tr></thead><tbody><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>Datalogging</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Enregistrer automatiquement, au cours du temps, les données d'un système pour le surveiller ou faire des statistiques ; volumes énormes, d'où un filtrage.</td></tr><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>Format CSV</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Texte simple, lisible par l'humain et la machine, ouvert par tous les tableurs. Autres choix : JSON, XML (structurés), binaire (compact mais illisible), base de données.</td></tr><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>Intérêt de l'I2C</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Deux fils seulement pour plusieurs capteurs sur le même bus, chacun repéré par son adresse ; câblage Grove simple.</td></tr><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>Intérêt du SPI</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Rapide et full-duplex : adapté aux gros volumes comme une carte SD ; un CS par esclave.</td></tr><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>Timestamp</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Voir le tableau avantages / inconvénients de la page précédente.</td></tr><tr><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328"><b>Applications</b></td><td style="padding: 3px 8px; border-top: 1px solid #b6cbb6; vertical-align: top; text-align: left; color: #1F2328">Station météo, suivi d'une serre ou d'un bâtiment, surveillance industrielle, boîte noire, chaîne du froid…</td></tr></tbody></table></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #2F6B2F; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; gap: 8px; color: #2F6B2F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pièges</h2></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px"><span>• uint16_t s'arrête à 65 535 : une pression ≈ 101 325 Pa déborde (le sujet l'utilise) ; prendre uint32_t ou float.</span><span>• Copier-coller depuis Chrome et supprimer les lignes vides si erreurs absurdes.</span><span>• CSV : séparateur « ; » et point décimal à gérer dans le tableur.</span><span>• Toujours close() le fichier, sinon les données ne sont pas écrites.</span><span>• CS = 10 pour le module, 4 pour le shield Grove.</span><span>• adjust() dans setup() remet la RTC à l'heure de compilation à chaque redémarrage : le retirer (ou le réserver à rtc.lostPower()) avant la campagne sur pile.</span></div></section>
+
+</article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../ti-rsa/"><small>Mémo précédent</small>7. Chiffrement RSA</a><a href="../ti-tp2/"><small>Mémo suivant</small>TP2 : série et radio</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="ti-tp1",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

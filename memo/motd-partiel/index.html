@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo MOTD · Corrigé du partiel 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#2F6B2F;--tint:#eaf0ea}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+
+.doc{width:min(100% - 24px,860px);background:#fff;border-radius:26px;padding:34px 44px 40px;font-size:16px;line-height:1.6;box-shadow:0 2px 14px rgba(28,43,74,.1);overflow-wrap:break-word}
+.doc h1{font:700 30px/1.15 Poppins,sans-serif;color:var(--acc);margin:0 0 6px;text-wrap:balance}.doc .kk{font-weight:600;color:#57606a;margin:0 0 8px;font-size:14px}
+.doc h2{font:600 21px/1.25 Poppins,sans-serif;color:var(--acc);margin:38px 0 10px;padding-top:16px;border-top:2px solid #e6eaf0;scroll-margin-top:76px}.doc h3{font:600 17px/1.3 Poppins,sans-serif;margin:26px 0 8px}.doc h4{margin:20px 0 6px}
+.doc p,.doc ul,.doc ol{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px}.doc li{margin:0 0 6px}.doc li>p{margin:0 0 6px}.doc img{max-width:100%;height:auto;display:block;margin:12px auto}
+.doc .tw{overflow-x:auto;margin:0 0 16px;border:1px solid #dfe4ec;border-radius:14px}.doc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}.doc th,.doc td{padding:9px 12px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;min-width:84px}.doc tr:last-child td{border-bottom:0}.doc thead th{background:var(--tint);color:var(--acc);font-weight:600}
+.doc pre{background:#f3f5f9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}.doc code{font-family:"JetBrains Mono",monospace;font-size:.9em}.doc .eq,.doc .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}.doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.doc input[type=checkbox]{margin:0 8px 0 0;width:16px;height:16px;accent-color:var(--acc)}.doc li:has(>input),.doc li:has(>p>input),.doc li:has(>label){list-style:none;margin-left:-20px}
+.som{background:var(--tint);border-radius:16px;margin:18px 0}.som summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--acc)}.som ol{list-style:none;margin:0;padding:0 18px 12px}.som li{margin:0}.som a{display:block;padding:7px 0;color:#1f2328}
+@media(max-width:840px){.doc{width:100%;border-radius:0;padding:22px 16px 28px}.doc h1{font-size:25px}.doc h2{font-size:19px}}
+@media print{.doc{width:auto;box-shadow:none;padding:0;border-radius:0}.som{display:none}@page{margin:14mm}}
+</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/motd">← Mémos</a><span class="t">Corrigé du partiel 2024</span></div></div>
+<main>
+<article class="doc"><p class="kk">Méthodes et outils de traitement des données · Révision d&#x27;examen</p><h1>Corrigé du partiel 2024</h1><details class="som"><summary>Sommaire</summary><ol><li><a href="#p1">Partie SQL : questions 1 à 3</a></li><li><a href="#p2">Partie SQL : question 4, les requêtes</a></li><li><a href="#p3">Partie VBA : questions 1 à 3</a></li><li><a href="#p4">Partie VBA : questions 4 à 6</a></li></ol></details>
+<div><p>Corrigé proposé du partiel 2024 (centre de vacances), rédigé avec l&#39;aide de Claude. Le sujet n&#39;est pas repris ici. Les questions marquées (*) sont celles retirées de l&#39;examen réduit.</p>
+<h2 id="p1">Partie SQL : questions 1 à 3</h2>
+<h3>Question 1 (*) : l&#39;index</h3>
+<p>Un index est une structure qui accélère la recherche des lignes à partir d&#39;une ou plusieurs colonnes, au prix de place en plus et d&#39;insertions plus lentes ; la clé primaire est indexée d&#39;office et, sous MySQL, une clé étrangère doit l&#39;être aussi.</p>
+<h3>Question 2 : les deux types de clés</h3>
+<ul>
+<li><strong>Clé primaire</strong> : identifie de façon unique chaque enregistrement d&#39;une table. Elle tient sur un ou plusieurs champs, sans doublon ni NULL.</li>
+<li><strong>Clé étrangère</strong> : colonne (ou groupe de colonnes) d&#39;une table qui fait référence à la clé primaire d&#39;une autre table. Elle crée le lien entre les deux tables et garantit l&#39;intégrité des données.</li>
+</ul>
+<h3>Question 3 : les cardinalités</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Côté</th>
+<th>Cardinalité</th>
+<th>Justification tirée du contexte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>vacancier → louer</td>
+<td><strong>1,1</strong></td>
+<td>Un vacancier occupe un et un seul logement (il donne son numéro pour s&#39;inscrire)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Logement → louer</td>
+<td><strong>0,n</strong></td>
+<td>Un logement accueille zéro, un ou plusieurs vacanciers</td>
+</tr>
+<tr>
+<td>3</td>
+<td>vacancier → réserver</td>
+<td><strong>1,1</strong></td>
+<td>Chaque vacancier a une seule formule : demi-pension ou pension complète</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Pension → réserver</td>
+<td><strong>0,n</strong></td>
+<td>Une formule est choisie par plusieurs vacanciers, ou par aucun (la future P3 « sans pension »)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>vacancier → souscrire</td>
+<td><strong>0,1</strong></td>
+<td>Le forfait est facultatif : on peut payer à l&#39;activité</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Forfait → souscrire</td>
+<td><strong>0,n</strong></td>
+<td>Un pack de 3 ou 5 activités peut être pris par plusieurs vacanciers, ou par aucun</td>
+</tr>
+<tr>
+<td>7</td>
+<td>vacancier → inscrire</td>
+<td><strong>0,n</strong></td>
+<td>Un vacancier s&#39;inscrit à zéro, une ou plusieurs activités</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Activité → inscrire</td>
+<td><strong>0,n</strong></td>
+<td>Une activité peut n&#39;avoir aucun inscrit (la requête 4f le suppose)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Activité → appartenir</td>
+<td><strong>1,1</strong></td>
+<td>Une activité appartient à une seule catégorie</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Catégorie → appartenir</td>
+<td><strong>1,n</strong></td>
+<td>Chaque catégorie (sport, créativité, détente) regroupe au moins une activité</td>
+</tr>
+</tbody></table></div>
+<p>Aussi défendables selon ta lecture du sujet, à justifier sur la copie : 1,n en case 2 (logement toujours occupé), 0,n en case 5 (plusieurs packs par vacancier) et 0,n en case 10.</p>
+<h2 id="p2">Partie SQL : question 4, les requêtes</h2>
+<h3>Le MLD déduit du MCD</h3>
+<p>louer, réserver, souscrire et appartenir sont des associations x,1 — x,n : chacune devient une clé étrangère du côté 1. inscrire est n–n : elle devient une table, avec sa propriété paiement_effectué.</p>
+<ul>
+<li>VACANCIER(<u>ID_vacancier</u>, Nom_vacancier, Prenom_vacancier, #Numero, #ID_pension, #ID_forfait), avec ID_forfait à NULL si le vacancier n&#39;a pas de forfait</li>
+<li>LOGEMENT(<u>Numero</u>, Type_logement)</li>
+<li>PENSION(<u>ID_pension</u>, Type_pension)</li>
+<li>FORFAIT(<u>ID_forfait</u>, Nombre_activité, Prix_forfait)</li>
+<li>ACTIVITÉ(<u>ID_activité</u>, Nom_activite, Date_activité, Heure_activité, Durée, Prix_hors_forfait, #ID_catégorie)</li>
+<li>CATÉGORIE(<u>ID_catégorie</u>, Nom_catégorie)</li>
+<li>INSCRIRE(<u>#ID_vacancier, #ID_activité</u>, paiement_effectué)</li>
+</ul>
+<p>Les libellés (&#39;demi-pension&#39;, &#39;bungalow&#39;, &#39;créativité&#39;…) ne sont pas donnés par le sujet : adapte-les à ceux de la base.</p>
+<h3>a. (*) Vacanciers avec un R dans le nom, en demi-pension et en bungalow</h3>
+<pre><code>SELECT v.Nom_vacancier
+FROM vacancier v
+INNER JOIN pension p  ON v.ID_pension = p.ID_pension
+INNER JOIN logement l ON v.Numero = l.Numero
+WHERE v.Nom_vacancier LIKE '%R%'
+  AND p.Type_pension = 'demi-pension'
+  AND l.Type_logement = 'bungalow';</code></pre>
+<h3>b. Prix hors forfait total par vacancier, activités payées jusqu&#39;au 1er novembre 2024</h3>
+<pre><code>SELECT v.ID_vacancier, v.Nom_vacancier, v.Prenom_vacancier,
+       SUM(a.Prix_hors_forfait) AS prix_total_hors_forfait
+FROM vacancier v
+INNER JOIN inscrire i ON v.ID_vacancier = i.ID_vacancier
+INNER JOIN activité a ON i.ID_activité = a.ID_activité
+WHERE a.Date_activité &lt;= '2024-11-01'
+  AND i.paiement_effectué = TRUE
+GROUP BY v.ID_vacancier, v.Nom_vacancier, v.Prenom_vacancier
+ORDER BY MIN(a.Date_activité) ASC;</code></pre>
+<ul>
+<li>&lt;= car « jusqu&#39;au 1er novembre » inclut ce jour-là. Pour un BOOL, = TRUE et = 1 se valent.</li>
+<li>Un groupe par vacancier n&#39;a plus une date unique : on trie sur sa première activité avec MIN(Date_activité).</li>
+<li>Variante défendable : un total par vacancier et par date, avec GROUP BY v.ID_vacancier, a.Date_activité puis ORDER BY a.Date_activité.</li>
+</ul>
+<h3>c. Nouveau type de pension P3</h3>
+<pre><code>INSERT INTO pension (ID_pension, Type_pension)
+VALUES ('P3', 'sans pension');</code></pre>
+<h3>d. Vacanciers avec forfait en pension complète, par forfait de moins de 5 vacanciers</h3>
+<pre><code>SELECT f.ID_forfait, f.Nombre_activité, COUNT(v.ID_vacancier) AS nb_vacanciers
+FROM vacancier v
+INNER JOIN forfait f ON v.ID_forfait = f.ID_forfait
+INNER JOIN pension p ON v.ID_pension = p.ID_pension
+WHERE p.Type_pension = 'pension complète'
+GROUP BY f.ID_forfait, f.Nombre_activité
+HAVING COUNT(v.ID_vacancier) &lt; 5;</code></pre>
+<ul>
+<li>INNER JOIN forfait ne garde que les vacanciers qui ont un forfait (ID_forfait non NULL).</li>
+<li>Le filtre sur la pension porte sur les lignes : WHERE. Le seuil de 5 porte sur les groupes : HAVING.</li>
+</ul>
+<h3>e. (*) Le logement L1 devient un mobil-home</h3>
+<pre><code>UPDATE logement
+SET Type_logement = 'mobil-home'
+WHERE Numero = 'L1';</code></pre>
+<h3>f. Durée moyenne des activités de créativité et détente de 2023 avec au moins un inscrit</h3>
+<pre><code>SELECT AVG(a.Durée) AS duree_moyenne
+FROM activité a
+INNER JOIN catégorie c ON a.ID_catégorie = c.ID_catégorie
+WHERE c.Nom_catégorie IN ('créativité', 'détente')
+  AND YEAR(a.Date_activité) = 2023
+  AND a.ID_activité IN (SELECT ID_activité FROM inscrire);</code></pre>
+<ul>
+<li><strong>Piège</strong> : joindre directement inscrire compterait chaque activité autant de fois qu&#39;elle a d&#39;inscrits et fausserait la moyenne. La sous-requête IN garde chaque activité une seule fois.</li>
+<li>Sans sous-requête : créer d&#39;abord une vue des activités distinctes qui ont un inscrit (SELECT DISTINCT a.ID_activité, a.Durée … INNER JOIN inscrire …), puis faire AVG(Durée) sur cette vue.</li>
+<li>Pour une moyenne par catégorie, ajouter c.Nom_catégorie au SELECT et un GROUP BY c.Nom_catégorie.</li>
+</ul>
+<h2 id="p3">Partie VBA : questions 1 à 3</h2>
+<h3>Questions 1 et 3 : les QCM</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Réponse</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.1 Afficher le titre</td>
+<td><strong>b) Label</strong></td>
+<td>Un Label affiche un texte fixe que l&#39;utilisateur ne modifie pas</td>
+</tr>
+<tr>
+<td>1.2 Entête du formulaire</td>
+<td><strong>d) Caption</strong></td>
+<td>Caption est le texte de la barre de titre du UserForm ; Name sert dans le code</td>
+</tr>
+<tr>
+<td>1.3 (*) Choisir un forfait dans une liste</td>
+<td><strong>b) ComboBox</strong></td>
+<td>Liste déroulante de choix prédéfinis</td>
+</tr>
+<tr>
+<td>3.1 Saisir ID et nom</td>
+<td><strong>a) TextBox</strong></td>
+<td>Zone de saisie</td>
+</tr>
+<tr>
+<td>3.2 (*) Nommer le bouton Ajout_Valider</td>
+<td><strong>a) Name</strong></td>
+<td>Nom de l&#39;objet dans le code, d&#39;où la macro Ajout_Valider_Click. Si la question vise le texte affiché sur le bouton, c&#39;est Caption</td>
+</tr>
+<tr>
+<td>3.3 (*) Événement au clic</td>
+<td><strong>d) Click</strong></td>
+<td>Initialize se déclenche à l&#39;ouverture, Change à la modification d&#39;une valeur</td>
+</tr>
+</tbody></table></div>
+<h3>Question 2 : SOMME.SI</h3>
+<p><strong>c) =SOMME.SI(A:A;J2;E:E)</strong>, écrit en K2 puis recopié vers le bas. La plage de critère est A (ID_Vacancier), le critère est J2 (le vacancier de la ligne) et la plage à sommer est E (Prix_hors_forfait). Les autres propositions se trompent de critère (J entier au lieu de J2) ou somment K, la colonne du résultat.</p>
+<h3>Question 3.4 : la macro du bouton Ajout_Valider</h3>
+<pre><code>Private Sub Command()
+Dim nCateg As Integer        'nCateg va contenir le nombre des lignes dans plg_Categ
+  nCateg = Range("plg_Categ").Rows.Count
+  With Sheets("Categorie")
+     .Range("A" &amp; nCateg + 2) = input_ID_Categ
+     .Range("B" &amp; nCateg + 2) = input_Nom_Categ
+     .Range("A2:B" &amp; nCateg + 2).Name = "plg_Categ"
+  End With
+Unload NewCateg
+NewCateg.Hide
+End Sub</code></pre>
+<ul>
+<li>Sur la figure 3a, plg_Categ couvre A2:B4, sans l&#39;en-tête : nCateg = 3.</li>
+<li>La ligne 1 est l&#39;en-tête, donc la première ligne vide est nCateg + 2 = 5.</li>
+<li>On redéfinit ensuite la plage nommée sur A2:B5 pour qu&#39;elle inclue la nouvelle catégorie.</li>
+<li>Écrire input_ID_Categ.Value revient au même. Le Hide après Unload est inutile, car Unload ferme déjà le formulaire, mais le sujet garde les deux lignes.</li>
+</ul>
+<h2 id="p4">Partie VBA : questions 4 à 6</h2>
+<h3>Question 4 (*) : modifier le nom d&#39;une catégorie</h3>
+<pre><code>Private Sub Valide_Click()
+Sheets("Categorie").Activate
+nCateg = Range("plg_Categ").Rows.Count
+For i = 1 To nCateg
+     If Cells(i + 1, 1) = listCateg.Value Then
+       Cells(i + 1, 2).Value = NewNom.Value
+       Exit For
+    End If
+  Next i
+  NewNomCateg.Hide
+End Sub</code></pre>
+<ul>
+<li>Les données commencent ligne 2, d&#39;où la ligne i + 1. La colonne 1 contient ID_Categorie, la colonne 2 NomCategorie.</li>
+<li>Les pointillés du début : activer la feuille, car Cells vise la feuille active, puis calculer nCateg (4 sur la figure).</li>
+<li>Si NewNom est une variable et non la zone de texte, écrire simplement NewNom.</li>
+</ul>
+<p><strong>4.2 : b) UserForm_Initialize</strong>. Cette macro s&#39;exécute à l&#39;ouverture du formulaire, avant son affichage, ce qui permet de remplir la liste :</p>
+<pre><code>Private Sub UserForm_Initialize()
+    listCateg.RowSource = "plg_Categ"
+End Sub</code></pre>
+<p>Une boucle For avec listCateg.AddItem Cells(i + 1, 1) donne le même résultat.</p>
+<h3>Question 5 : RECHERCHEV dans le UserForm Tarif Activité</h3>
+<pre><code>ta = Application.WorksheetFunction.VLookup(listAc à t.Value, _
+     Sheets("Activites").Range("A2:C5"), 3, False)</code></pre>
+<ul>
+<li>Les 4 cases : listAct.Value, A2, C5 et 3.</li>
+<li>On cherche l&#39;ID dans la première colonne de la plage (A) et on renvoie la 3e colonne (C, Tarif Hors Forfait). False demande une correspondance exacte : Act2 renvoie 10.</li>
+<li>Range(&quot;A:C&quot;) marche aussi et suit les activités ajoutées plus tard.</li>
+<li>Remarque hors barème : avec WorksheetFunction.VLookup, un ID absent déclenche l&#39;erreur 1004 avant le test, donc le Else n&#39;est jamais atteint. Pour que IsError serve, il faut Dim ta As Variant et Application.VLookup(…).</li>
+</ul>
+<h3>Question 6 : nombre d&#39;activités par catégorie avec CountIfs</h3>
+<pre><code>Sub Act_Categ()
+Dim total(4) As Integer      'Tableau pour stocker le nombre total d'activités par catégorie
+Sheets("recap").Activate
+For i = 1 To 4
+  total(i) = Application.WorksheetFunction.CountIfs _
+           (Sheets("recap").Range("D2:D11"), "Cat" &amp; i)
+Next i
+With Sheets("recap")
+   .Range("F1") = "Catégorie "
+   For i = 1 To 4
+      .Range("F" &amp; i + 1) = "Cat" &amp; i
+   Next i
+   .Range("G1") = "Nombre_Activites"
+   For i = 1 To 4
+      .Range("G" &amp; i + 1) = total(i)
+   Next i
+End With
+End Sub</code></pre>
+<ul>
+<li>Les ID_Categorie sont en colonne D, de D2 à D11 : le critère &quot;Cat&quot; &amp; i donne Cat1 à Cat4.</li>
+<li>La ligne 1 sert aux titres, donc la catégorie i s&#39;écrit ligne i + 1.q</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th>Cat1</th>
+<th>Cat2</th>
+<th>Cat3</th>
+<th>Cat4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nombre_Activites attendu</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+</div></article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../motd-fiche/"><small>Mémo précédent</small>Conception, SQL et VBA : la fiche détaillée</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="motd-partiel",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

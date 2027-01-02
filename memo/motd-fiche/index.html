@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo MOTD · Conception, SQL et VBA : la fiche détaillée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#2F6B2F;--tint:#eaf0ea}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+
+.doc{width:min(100% - 24px,860px);background:#fff;border-radius:26px;padding:34px 44px 40px;font-size:16px;line-height:1.6;box-shadow:0 2px 14px rgba(28,43,74,.1);overflow-wrap:break-word}
+.doc h1{font:700 30px/1.15 Poppins,sans-serif;color:var(--acc);margin:0 0 6px;text-wrap:balance}.doc .kk{font-weight:600;color:#57606a;margin:0 0 8px;font-size:14px}
+.doc h2{font:600 21px/1.25 Poppins,sans-serif;color:var(--acc);margin:38px 0 10px;padding-top:16px;border-top:2px solid #e6eaf0;scroll-margin-top:76px}.doc h3{font:600 17px/1.3 Poppins,sans-serif;margin:26px 0 8px}.doc h4{margin:20px 0 6px}
+.doc p,.doc ul,.doc ol{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px}.doc li{margin:0 0 6px}.doc li>p{margin:0 0 6px}.doc img{max-width:100%;height:auto;display:block;margin:12px auto}
+.doc .tw{overflow-x:auto;margin:0 0 16px;border:1px solid #dfe4ec;border-radius:14px}.doc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}.doc th,.doc td{padding:9px 12px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;min-width:84px}.doc tr:last-child td{border-bottom:0}.doc thead th{background:var(--tint);color:var(--acc);font-weight:600}
+.doc pre{background:#f3f5f9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}.doc code{font-family:"JetBrains Mono",monospace;font-size:.9em}.doc .eq,.doc .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}.doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.doc input[type=checkbox]{margin:0 8px 0 0;width:16px;height:16px;accent-color:var(--acc)}.doc li:has(>input),.doc li:has(>p>input),.doc li:has(>label){list-style:none;margin-left:-20px}
+.som{background:var(--tint);border-radius:16px;margin:18px 0}.som summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--acc)}.som ol{list-style:none;margin:0;padding:0 18px 12px}.som li{margin:0}.som a{display:block;padding:7px 0;color:#1f2328}
+@media(max-width:840px){.doc{width:100%;border-radius:0;padding:22px 16px 28px}.doc h1{font-size:25px}.doc h2{font-size:19px}}
+@media print{.doc{width:auto;box-shadow:none;padding:0;border-radius:0}.som{display:none}@page{margin:14mm}}
+</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/motd">← Mémos</a><span class="t">Conception, SQL et VBA : la fiche détaillée</span></div></div>
+<main>
+<article class="doc"><p class="kk">Méthodes et outils de traitement des données · Révision d&#x27;examen</p><h1>Conception, SQL et VBA : la fiche détaillée</h1><details class="som"><summary>Sommaire</summary><ol><li><a href="#p1">1. Conception : MCD et MLD</a></li><li><a href="#p2">2. SQL : SELECT, WHERE et jointures</a></li><li><a href="#p3">3. VBA : syntaxe et boucles</a></li></ol></details>
+<div><h2 id="p1">1. Conception : MCD et MLD</h2>
+<p>Le MCD décrit les données et leurs liens avec des cardinalités ; le MLD les traduit en tables avec clés primaires et étrangères. Le passage de l&#39;un à l&#39;autre tient en 3 règles, qui ne dépendent que des cardinalités maximales.</p>
+<h3>Du besoin à la base</h3>
+<ol>
+<li>Règles de gestion : ce que dit le client (« un projet appartient à un seul programme »).</li>
+<li>MCD : entités, associations, cardinalités (modèle entité-association, Merise).</li>
+<li>MLD : modèle relationnel, tables et clés.</li>
+<li>MPD : le script SQL propre au SGBD (MySQL), avec les CREATE TABLE.</li>
+</ol>
+<h3>Vocabulaire du MCD</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Définition</th>
+<th>Exemple du cours</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entité</td>
+<td>Groupe d&#39;objets qui partagent les mêmes caractéristiques</td>
+<td>Client</td>
+</tr>
+<tr>
+<td>Propriété</td>
+<td>Information nécessaire et suffisante pour décrire l&#39;entité</td>
+<td>Nom, Adresse, Tel</td>
+</tr>
+<tr>
+<td>Identifiant</td>
+<td>Propriété soulignée qui identifie chaque occurrence ; une clé artificielle est permise</td>
+<td>ID_Client</td>
+</tr>
+<tr>
+<td>Occurrence</td>
+<td>Un enregistrement de l&#39;entité</td>
+<td>Client n° 1, Maurice Dupont</td>
+</tr>
+<tr>
+<td>Association</td>
+<td>Lien entre entités : réflexive (1 entité), binaire (2), ternaire (3)</td>
+<td>Acheter (Client–Produit)</td>
+</tr>
+<tr>
+<td>Propriété d&#39;association</td>
+<td>Propriété qui dépend de toutes les entités liées</td>
+<td>Quantité dans Acheter</td>
+</tr>
+</tbody></table></div>
+<h3>Cardinalités</h3>
+<p>Une cardinalité s&#39;écrit à côté d&#39;une entité : c&#39;est le nombre minimum et maximum de fois où une de ses occurrences participe à l&#39;association. Exemple : Employé 1,1 — Être affecté — 1,n Service se lit « un employé est affecté à un et un seul service ; un service contient un ou plusieurs employés ».</p>
+<ul>
+<li>0,1 : au plus une · 1,1 : une et une seule · 0,n : zéro ou plusieurs · 1,n : une ou plusieurs.</li>
+<li>Association hiérarchique : maximum 1 d&#39;un côté, n de l&#39;autre (Employé–Service).</li>
+<li>Association maillée (non hiérarchique) : n des deux côtés (Client 1,n — Acheter — 0,n Produit).</li>
+<li>Le minimum dit si la participation est obligatoire ; seul le maximum décide de la traduction en MLD.</li>
+</ul>
+<h3>Règles de bonne modélisation</h3>
+<ul>
+<li>Chaque propriété, entité et association a un nom unique (Nom_C et Nom_F plutôt que deux fois Nom).</li>
+<li>Une seule valeur par propriété et par occurrence. Sinon, nouvelle entité et association de maximum n : un livre a plusieurs auteurs, donc entité Auteur et association Écrire.</li>
+<li>Pas de propriété calculable à partir d&#39;autres (Montant_total d&#39;une commande).</li>
+<li>Une propriété non clé ne dépend pas d&#39;une autre propriété non clé.</li>
+<li>La clé d&#39;une association n&#39;est pas dessinée : c&#39;est la concaténation implicite des identifiants des entités liées, par exemple (Client_ID, Référence).</li>
+<li>Pas d&#39;entité qui ne serait qu&#39;une association déguisée, pas d&#39;association redondante.</li>
+</ul>
+<h3>Vocabulaire du MLD</h3>
+<ul>
+<li>Table (relation) ; colonne = attribut ; ligne = enregistrement = occurrence = tuple.</li>
+<li>Schéma écrit en texte : CLIENT(ID_client, Nom_client, Prenom_client), clé primaire soulignée.</li>
+<li>Clé primaire : identifie chaque ligne de façon unique, sur un ou plusieurs champs.</li>
+<li>Clé étrangère, notée # : colonne qui référence la clé primaire d&#39;une autre table et garantit l&#39;intégrité entre les deux.</li>
+<li>Domaine : le type des valeurs (INT, VARCHAR(50), DATE, DECIMAL(10,2)).</li>
+</ul>
+<h3>Passage MCD → MLD : les 3 règles</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Cas</th>
+<th>Traduction</th>
+<th>Exemple du cours</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Une entité</td>
+<td>Une table : propriétés → colonnes, identifiant → clé primaire</td>
+<td>Client → CLIENT(ID_client, Nom, Prénom, Tel)</td>
+</tr>
+<tr>
+<td>x,1 — x,n (hiérarchique)</td>
+<td>Clé étrangère ajoutée dans la table du côté 1, avec les éventuelles propriétés de l&#39;association</td>
+<td>CLIENT 1,n — Passer — 1,1 COMMANDE → COMMANDE(Cde_Nb, Date_cde, #ID_client)</td>
+</tr>
+<tr>
+<td>x,n — x,n (maillée)</td>
+<td>Nouvelle table : clé primaire = concaténation des clés liées (chacune aussi clé étrangère), plus les propriétés de l&#39;association</td>
+<td>COMMANDE 1,n — Contenir — 0,n PRODUIT → CONTENIR(#Cde_Nb, #ID_P, Quantité)</td>
+</tr>
+<tr>
+<td>x,1 — x,1</td>
+<td>Selon les règles de gestion : fusion en une seule table, ou clé étrangère d&#39;un seul côté</td>
+<td>SERVICE(Service_ID, Nom_service, #ID) et EMPLOYE(ID, Nom, Bureau)</td>
+</tr>
+</tbody></table></div>
+<p>Pour retenir : la clé étrangère va chez celui qui a le « 1 », car il ne pointe que vers une seule occurrence en face.</p>
+<h3>Du MLD au script SQL (ce que fait le TP)</h3>
+<p>On crée d&#39;abord les tables avec leur clé primaire, puis on ajoute les clés étrangères. Sous MySQL, une colonne doit être indexée pour devenir clé étrangère ; Workbench crée l&#39;index tout seul.</p>
+<pre><code>CREATE TABLE IF NOT EXISTS contenir (
+  Cde_Nb   INT NOT NULL,
+  ID_P     INT NOT NULL,
+  Quantite INT,
+  PRIMARY KEY (Cde_Nb, ID_P)
+);
+
+ALTER TABLE contenir
+  ADD CONSTRAINT fk_contenir_commande FOREIGN KEY (Cde_Nb) REFERENCES commande (Cde_Nb),
+  ADD CONSTRAINT fk_contenir_produit  FOREIGN KEY (ID_P)  REFERENCES produit (ID_P)
+      ON DELETE RESTRICT;</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Option ON DELETE / ON UPDATE</th>
+<th>Effet quand la ligne référencée est supprimée ou modifiée</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RESTRICT</td>
+<td>Refusé tant qu&#39;une ligne l&#39;utilise</td>
+</tr>
+<tr>
+<td>SET NULL</td>
+<td>La clé étrangère passe à NULL</td>
+</tr>
+<tr>
+<td>CASCADE</td>
+<td>Les lignes qui l&#39;utilisent sont supprimées ou mises à jour aussi</td>
+</tr>
+<tr>
+<td>NO ACTION</td>
+<td>Sous MySQL, même effet que RESTRICT</td>
+</tr>
+</tbody></table></div>
+<p>Ordre de remplissage : d&#39;abord les tables référencées, ensuite celles qui portent les clés étrangères (partenaire avant associer).</p>
+<h3>Pièges</h3>
+<ul>
+<li>Mettre la clé étrangère du côté n : elle va du côté 1.</li>
+<li>Traduire une association n–n par une clé étrangère : elle devient toujours une table.</li>
+<li>Oublier les propriétés de l&#39;association (Quantité) dans la nouvelle table.</li>
+<li>Oublier la clé primaire composée de la table d&#39;association, ce qui autorise les doublons.</li>
+<li>Lire une cardinalité du mauvais côté : elle décrit l&#39;entité à côté de laquelle elle est écrite.</li>
+</ul>
+<p>Question à se poser : le MCD du TP met 1,1 côté Projet pour concerner et localiser, mais P1 n&#39;a pas de thématique et 79 projets n&#39;ont pas de code INSEE. Faudrait-il 0,1 ?</p>
+<h3>TP à refaire : TP MySQL (conception)</h3>
+<ol>
+<li><strong>MCD → MLD du PIA (p. 3)</strong>. Cache la page 4. À partir du MCD, écris le MLD en texte : clés primaires soulignées, clés étrangères avec #. Pour chacune des 6 associations (correspondre, concerner, être, localiser, appartenir, associer), dis quelle règle tu appliques. Corrigé : le MLD de la page 4.</li>
+<li><strong>Question 4, CREATE TABLE</strong>. Écris sur papier le CREATE TABLE de partenaire, puis celui d&#39;associer, d&#39;après le MLD : types, NOT NULL, clé primaire (composée pour associer).</li>
+<li><strong>Question 5, clés étrangères</strong>. Écris les ALTER TABLE … ADD CONSTRAINT … FOREIGN KEY … REFERENCES … qui relient associer à projet et à partenaire. Choisis RESTRICT, SET NULL ou CASCADE et justifie en une phrase.</li>
+<li><strong>Question 9, ordre d&#39;import</strong>. Explique pourquoi partenaire.csv doit passer avant associer.csv.</li>
+<li><strong>Bonus, question 6</strong>. Ajoute cout_total en DECIMAL(10,2) après duree avec ALTER TABLE … ADD … AFTER.</li>
+</ol>
+<h2 id="p2">2. SQL : SELECT, WHERE et jointures</h2>
+<p>Une requête de lecture s&#39;écrit toujours dans le même ordre : SELECT, FROM, JOIN … ON, WHERE, ORDER BY. Les exemples ci-dessous tournent sur la base du TP, mais ce ne sont pas les vues a à j : elles restent à faire.</p>
+<h3>La base du TP</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Colonnes (clé primaire en premier)</th>
+<th>Clés étrangères</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>projet</td>
+<td>ID_projet, Nom_projet, date_validation, description, duree, cout_total</td>
+<td>Code_INSEE → commune, IT_type → type, ID_programme → programme, ID_thematique → thematique</td>
+</tr>
+<tr>
+<td>programme</td>
+<td>ID_programme, Nom_programme</td>
+<td></td>
+</tr>
+<tr>
+<td>thematique</td>
+<td>ID_thematique, nom_thematique</td>
+<td></td>
+</tr>
+<tr>
+<td>type</td>
+<td>IT_type, nom_type</td>
+<td></td>
+</tr>
+<tr>
+<td>commune</td>
+<td>Code_INSEE, nom_commune</td>
+<td>Code_dpt → departement</td>
+</tr>
+<tr>
+<td>departement</td>
+<td>Code_dpt, nom_dpt</td>
+<td></td>
+</tr>
+<tr>
+<td>partenaire</td>
+<td>ID_partenaire, Nom_partenaire</td>
+<td></td>
+</tr>
+<tr>
+<td>associer</td>
+<td>ID_projet + ID_partenaire (clé composée)</td>
+<td>ID_projet → projet, ID_partenaire → partenaire</td>
+</tr>
+</tbody></table></div>
+<p>Volumes : 1 133 projets, 10 programmes (C1 à C10), 47 thématiques, 8 types, 509 communes, 98 départements, 60 partenaires, 60 lignes dans associer.</p>
+<h3>Ordre d&#39;écriture et ordre d&#39;exécution</h3>
+<pre><code>SELECT   colonnes             -- 5. ce qu'on affiche
+FROM     table                -- 1. d'où viennent les lignes
+JOIN     autre ON condition   -- 1. tables recollées
+WHERE    condition            -- 2. filtre des lignes
+GROUP BY colonnes             -- 3. regroupement
+HAVING   condition            -- 4. filtre des groupes
+ORDER BY colonnes             -- 6. tri
+LIMIT    n;                   -- 7. nombre de lignes affichées</code></pre>
+<p>Conséquence : un alias créé dans SELECT ne marche pas dans WHERE, mais il marche dans ORDER BY.</p>
+<h3>SELECT</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Syntaxe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Toutes les colonnes</td>
+<td>SELECT * FROM projet;</td>
+</tr>
+<tr>
+<td>Certaines colonnes</td>
+<td>SELECT Nom_projet, duree FROM projet;</td>
+</tr>
+<tr>
+<td>Renommer une colonne</td>
+<td>SELECT Nom_projet AS projet FROM projet;</td>
+</tr>
+<tr>
+<td>Sans doublons</td>
+<td>SELECT DISTINCT IT_type FROM projet; (8 lignes)</td>
+</tr>
+<tr>
+<td>Trier</td>
+<td>ORDER BY date_validation (ASC par défaut) ou DESC ; plusieurs clés : ORDER BY duree DESC, Nom_projet</td>
+</tr>
+<tr>
+<td>Limiter</td>
+<td>LIMIT 10</td>
+</tr>
+</tbody></table></div>
+<h3>WHERE et opérateurs</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Opérateur</th>
+<th>Exemple</th>
+<th>À savoir</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>=, &lt;&gt;, &lt;, &lt;=, &gt;, &gt;=</td>
+<td>WHERE duree &gt;= 36</td>
+<td>Texte entre apostrophes (IT_type = &#39;CI&#39;), nombres sans</td>
+</tr>
+<tr>
+<td>AND, OR, NOT</td>
+<td>WHERE IT_type = &#39;DTIGA&#39; AND (duree = 36 OR duree = 48)</td>
+<td>AND passe avant OR : mets des parenthèses</td>
+</tr>
+<tr>
+<td>IN</td>
+<td>WHERE ID_programme IN (&#39;C4&#39;, &#39;C5&#39;)</td>
+<td>Remplace une suite de OR sur une même colonne</td>
+</tr>
+<tr>
+<td>BETWEEN</td>
+<td>WHERE cout_total BETWEEN 100000 AND 200000</td>
+<td>Les deux bornes sont incluses</td>
+</tr>
+<tr>
+<td>LIKE</td>
+<td>WHERE Nom_projet LIKE &#39;SOL%&#39;</td>
+<td>% = n&#39;importe quelle suite, _ = un seul caractère</td>
+</tr>
+<tr>
+<td>IS NULL, IS NOT NULL</td>
+<td>WHERE duree IS NULL</td>
+<td>Jamais = NULL</td>
+</tr>
+<tr>
+<td>Dates</td>
+<td>WHERE date_validation &gt;= &#39;2020-01-01&#39; ou YEAR(date_validation) = 2021</td>
+<td>Format &#39;AAAA-MM-JJ&#39;</td>
+</tr>
+</tbody></table></div>
+<p>Le piège AND/OR, vérifié sur la base :</p>
+<pre><code>-- Projets DTIGA de 36 ou 48 mois : 21 lignes
+SELECT Nom_projet FROM projet
+WHERE IT_type = 'DTIGA' AND (duree = 36 OR duree = 48);
+
+-- Sans parenthèses : 26 lignes, car SQL lit (DTIGA et 36 mois) OU (48 mois, tous types)
+SELECT Nom_projet FROM projet
+WHERE IT_type = 'DTIGA' AND duree = 36 OR duree = 48;</code></pre>
+<p>Le piège NULL : 937 projets sur 1 133 n&#39;ont pas de durée. WHERE duree &lt;&gt; 24 n&#39;en renvoie que 150, car un NULL n&#39;est ni égal ni différent de 24.</p>
+<h3>Jointures</h3>
+<p>Une jointure recolle deux tables en faisant correspondre la clé étrangère de l&#39;une à la clé primaire de l&#39;autre. Pour l&#39;écrire, suis les flèches du MLD.</p>
+<pre><code>-- Projets avec leur commune et leur département : 2 jointures enchaînées
+SELECT p.Nom_projet, c.nom_commune, d.nom_dpt
+FROM projet p
+INNER JOIN commune c     ON p.Code_INSEE = c.Code_INSEE
+INNER JOIN departement d ON c.Code_dpt = d.Code_dpt;</code></pre>
+<ul>
+<li>Cette requête rend 1 054 lignes, pas 1 133 : INNER JOIN ne garde que les lignes qui ont une correspondance, et 79 projets n&#39;ont pas de code INSEE.</li>
+<li>LEFT JOIN garde toutes les lignes de la table de gauche, avec NULL en face. Avec LEFT JOIN commune, on retrouve les 1 133 projets. C&#39;est l&#39;outil pour « les éventuels partenaires » de la procédure a.</li>
+<li>Une association n–n se traverse par sa table d&#39;association : projet → associer → partenaire.</li>
+<li>Alias de table (p, c, d) : indispensables dès qu&#39;une colonne existe dans deux tables (Code_INSEE, ID_programme…), sinon MySQL répond « column is ambiguous ».</li>
+<li>Ancienne écriture équivalente : FROM projet p, programme g WHERE p.ID_programme = g.ID_programme. Sans la condition, on obtient le produit cartésien : 1 133 × 10 = 11 330 lignes.</li>
+<li>Un filtre sur une table jointe se met dans WHERE, après tous les JOIN.</li>
+</ul>
+<pre><code>-- Traverser une association n–n
+SELECT p.Nom_projet, pa.Nom_partenaire
+FROM projet p
+INNER JOIN associer a    ON p.ID_projet = a.ID_projet
+INNER JOIN partenaire pa ON a.ID_partenaire = pa.ID_partenaire;
+
+-- Jointure dans un UPDATE (question 8 du TP)
+UPDATE projet
+INNER JOIN projet_update ON projet.ID_projet = projet_update.ID_projet
+SET projet.cout_total = projet_update.cout_total;</code></pre>
+<h3>Vues</h3>
+<p>Une vue ne stocke aucune donnée, seulement la requête qui la produit. Elle s&#39;interroge comme une table.</p>
+<pre><code>CREATE VIEW vue_longs_projets AS
+SELECT Nom_projet, duree FROM projet WHERE duree &gt;= 60;   -- 16 lignes
+
+SELECT * FROM vue_longs_projets;
+SELECT COUNT(*) FROM vue_longs_projets;                   -- vérifier le nombre de lignes
+CREATE OR REPLACE VIEW vue_longs_projets AS SELECT ...;   -- corriger une vue
+DROP VIEW vue_longs_projets;</code></pre>
+<h3>Pièges</h3>
+<ul>
+<li>Code_INSEE et Code_dpt sont du texte : &#39;01%&#39; entre apostrophes, sinon le zéro de tête saute.</li>
+<li>Des parenthèses dès qu&#39;un OR côtoie un AND.</li>
+<li>BETWEEN inclut ses deux bornes.</li>
+<li>= NULL ne renvoie rien : écrire IS NULL.</li>
+<li>ORDER BY vient en dernier, juste avant LIMIT.</li>
+<li>Une jointure sans ON donne un produit cartésien.</li>
+<li>La collation de la base (utf8mb4_0900_ai_ci) ignore casse et accents : &#39;vehicule du futur&#39; trouve &#39;VEHICULE DU FUTUR&#39;.</li>
+</ul>
+<h3>TP à refaire : vues a à j du TP MySQL (§ 10)</h3>
+<p>Papier d&#39;abord, Workbench ensuite. Pour vérifier, compte les lignes de chaque vue avec SELECT COUNT(*) FROM nom_de_la_vue. Ces nombres supposent une base complète : cout_total mis à jour avec projet_update.csv (question 8) et partenaires importés (question 9).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vue</th>
+<th>Énoncé</th>
+<th>Notion travaillée</th>
+<th>Lignes attendues</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td>La liste de tous les projets, toutes les colonnes</td>
+<td>SELECT *</td>
+<td>1 133</td>
+</tr>
+<tr>
+<td>b</td>
+<td>Noms des projets et date de validation, triés par date croissante</td>
+<td>ORDER BY</td>
+<td>1 133 (1re ligne : VERTIWIND, 2010-12-02)</td>
+</tr>
+<tr>
+<td>c</td>
+<td>Noms des projets de 24 mois, triés par date de validation décroissante</td>
+<td>WHERE, ORDER BY DESC</td>
+<td>46</td>
+</tr>
+<tr>
+<td>d</td>
+<td>Noms des projets dont le coût total est inférieur à 1 million d&#39;euros</td>
+<td>Comparaison</td>
+<td>553</td>
+</tr>
+<tr>
+<td>e</td>
+<td>Noms des projets de type CI d&#39;une durée de 12 ou 24 mois</td>
+<td>AND et OR</td>
+<td>31</td>
+</tr>
+<tr>
+<td>f</td>
+<td>Communes dont le code INSEE commence par 01</td>
+<td>LIKE</td>
+<td>7</td>
+</tr>
+<tr>
+<td>g</td>
+<td>Noms des projets dont le coût total est entre 500 000 € et 1 500 000 €</td>
+<td>BETWEEN</td>
+<td>344</td>
+</tr>
+<tr>
+<td>h</td>
+<td>Noms des projets avec le nom du programme associé</td>
+<td>1 jointure</td>
+<td>1 133</td>
+</tr>
+<tr>
+<td>i</td>
+<td>Noms des projets de type VTF de la thématique « Vehicule rechargeable et Infrastructure »</td>
+<td>Jointure + WHERE</td>
+<td>46</td>
+</tr>
+<tr>
+<td>j</td>
+<td>Idem i, pour les types VTF, SAD et ADEIP</td>
+<td>Jointure + IN</td>
+<td>53</td>
+</tr>
+</tbody></table></div>
+<h2 id="p3">3. VBA : syntaxe et boucles</h2>
+<p>Une macro est une procédure Sub qui lit et écrit des cellules. Le TP2 repose sur 4 briques : Dim, Range ou Cells, For … Next et If … Then. Vérifie au pas à pas (F8) plutôt qu&#39;en relançant la macro.</p>
+<h3>L&#39;environnement</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Où ou raccourci</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Activer l&#39;onglet Développeur</td>
+<td>Fichier &gt; Options &gt; Personnaliser le ruban</td>
+</tr>
+<tr>
+<td>Garder les macros</td>
+<td>Enregistrer en .xlsm (un .xlsx les supprime)</td>
+</tr>
+<tr>
+<td>Ouvrir l&#39;éditeur</td>
+<td>Alt + F11, puis Insertion &gt; Module</td>
+</tr>
+<tr>
+<td>Lancer une macro</td>
+<td>F5, ou un bouton (Développeur &gt; Insérer &gt; Bouton), ou une forme (clic droit &gt; Affecter une macro)</td>
+</tr>
+<tr>
+<td>Pas à pas</td>
+<td>F8, avec Affichage &gt; Fenêtre Variables locales</td>
+</tr>
+<tr>
+<td>Point d&#39;arrêt</td>
+<td>F9 sur la ligne</td>
+</tr>
+<tr>
+<td>Afficher une valeur</td>
+<td>MsgBox &quot;Total : &quot; &amp; total, ou Debug.Print total (fenêtre Exécution, Ctrl + G)</td>
+</tr>
+</tbody></table></div>
+<h3>Structure d&#39;une macro</h3>
+<pre><code>Option Explicit                ' en haut du module : chaque variable doit être déclarée
+
+Sub Nom_Macro()
+    ' un commentaire commence par une apostrophe
+    Dim n As Long
+    n = 10
+    MsgBox "n vaut " &amp; n        ' &amp; colle du texte et des valeurs
+End Sub</code></pre>
+<p>Une ligne trop longue se coupe par « espace + _ » en fin de ligne.</p>
+<h3>Variables et tableaux</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Contenu</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Integer</td>
+<td>Entier jusqu&#39;à 32 767</td>
+<td>Dim i As Integer</td>
+</tr>
+<tr>
+<td>Long</td>
+<td>Grand entier, à préférer pour les lignes et les compteurs</td>
+<td>Dim n As Long</td>
+</tr>
+<tr>
+<td>Double</td>
+<td>Nombre à virgule</td>
+<td>Dim cout As Double</td>
+</tr>
+<tr>
+<td>String</td>
+<td>Texte</td>
+<td>Dim nom As String</td>
+</tr>
+<tr>
+<td>Boolean</td>
+<td>True ou False</td>
+<td>Dim trouve As Boolean</td>
+</tr>
+<tr>
+<td>Variant</td>
+<td>N&#39;importe quelle valeur, y compris une erreur</td>
+<td>Dim res As Variant</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>Une plage, affectée avec Set</td>
+<td>Set r = Range(&quot;A1:A10&quot;)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Dim T(10) As Double crée 11 cases, de T(0) à T(10) ; le TP n&#39;utilise que T(1) à T(10).</li>
+<li>Dim T(1 To 10) As Double crée exactement 10 cases.</li>
+<li>On lit et écrit une case par son indice : T(i) = 5, puis x = T(i).</li>
+<li>Dim a, b As Long ne type que b ; a reste Variant. Écrire Dim a As Long, b As Long.</li>
+</ul>
+<h3>Lire et écrire des cellules</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Syntaxe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Une cellule</td>
+<td>Range(&quot;V6&quot;).Value = 1133</td>
+</tr>
+<tr>
+<td>Une ligne variable</td>
+<td>Range(&quot;F&quot; &amp; i) ou Cells(i, 6), soit ligne i, colonne 6 = F</td>
+</tr>
+<tr>
+<td>Sur une autre feuille</td>
+<td>Sheets(&quot;Projet&quot;).Range(&quot;V6&quot;)</td>
+</tr>
+<tr>
+<td>Une plage nommée</td>
+<td>Range(&quot;plg_projet&quot;)</td>
+</tr>
+<tr>
+<td>Son nombre de lignes</td>
+<td>Range(&quot;plg_projet&quot;).Rows.Count</td>
+</tr>
+<tr>
+<td>Écrire une formule</td>
+<td>Range(&quot;O1&quot;).Formula = &quot;=MAX(F1:F1133)&quot; : toujours en syntaxe anglaise, avec des virgules</td>
+</tr>
+<tr>
+<td>Dernière ligne remplie</td>
+<td>Cells(Rows.Count, 1).End(xlUp).Row</td>
+</tr>
+<tr>
+<td>Activer une feuille</td>
+<td>Sheets(&quot;Projet&quot;).Activate</td>
+</tr>
+<tr>
+<td>Plusieurs actions sur une feuille</td>
+<td>With Sheets(&quot;Projet&quot;) … .Range(&quot;V5&quot;) = &quot;Nb des projets&quot; … End With (le point devant Range renvoie à la feuille du With)</td>
+</tr>
+</tbody></table></div>
+<p>Piège de la feuille active : un Range sans feuille vise la feuille active. C&#39;est l&#39;origine du #DIV/0! de Macro_Test lancée depuis la feuille Macros.</p>
+<h3>Conditions</h3>
+<pre><code>If cout &gt; 1000000 Then
+    nbGros = nbGros + 1
+ElseIf cout &gt; 500000 Then
+    nbMoyens = nbMoyens + 1
+Else
+    nbPetits = nbPetits + 1
+End If</code></pre>
+<p>Opérateurs : =, &lt;&gt;, &lt;, &lt;=, &gt;, &gt;=, And, Or, Not. Version sur une ligne, sans End If : If n = 0 Then MsgBox &quot;vide&quot;.</p>
+<h3>Boucles</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Boucle</th>
+<th>Quand l&#39;utiliser</th>
+<th>Syntaxe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>For … Next</td>
+<td>Nombre de tours connu</td>
+<td>For i = 1 To n … Next i (Step 2 pour sauter, Step -1 pour reculer)</td>
+</tr>
+<tr>
+<td>For Each … Next</td>
+<td>Chaque cellule d&#39;une plage</td>
+<td>For Each c In Range(&quot;F1:F10&quot;) … Next c</td>
+</tr>
+<tr>
+<td>Do While … Loop</td>
+<td>Tant qu&#39;une condition est vraie</td>
+<td>Do While Cells(i, 1) &lt;&gt; &quot;&quot; … i = i + 1 … Loop</td>
+</tr>
+<tr>
+<td>Sortie anticipée</td>
+<td>Arrêter avant la fin</td>
+<td>Exit For, Exit Do</td>
+</tr>
+</tbody></table></div>
+<p>Le modèle compteur et accumulateur (ce n&#39;est pas une question du TP) :</p>
+<pre><code>Sub Total_gros_projets()
+    Dim i As Long, n As Long, nb As Long
+    Dim total As Double
+    With Sheets("Projet")
+        n = .Range("plg_projet").Rows.Count
+        For i = 1 To n
+            If .Cells(i, 6).Value &gt; 1000000 Then     ' colonne F = coût total
+                total = total + .Cells(i, 6).Value
+                nb = nb + 1
+            End If
+        Next i
+    End With
+    MsgBox nb &amp; " projets à plus de 1 M€, pour " &amp; Format(total, "#,##0") &amp; " €"
+End Sub</code></pre>
+<p>Sur TP2_DATA, elle doit afficher 580 projets pour 7 460 757 167 €.</p>
+<h3>Fonctions Excel dans VBA</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fonction Excel</th>
+<th>Syntaxe VBA</th>
+<th>À savoir</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NB.SI.ENS</td>
+<td>Application.WorksheetFunction.CountIfs(Range(&quot;I1:I1133&quot;), &quot;C&quot; &amp; i)</td>
+<td>Compte les lignes qui vérifient le critère</td>
+</tr>
+<tr>
+<td>RECHERCHEV</td>
+<td>Application.WorksheetFunction.VLookup(valeur, Range(&quot;plg_commune&quot;), 2, False)</td>
+<td>Plante (erreur 1004) si la valeur est introuvable</td>
+</tr>
+<tr>
+<td>RECHERCHEV sans plantage</td>
+<td>res = Application.VLookup(valeur, Range(&quot;plg_commune&quot;), 2, False), puis If IsError(res) Then …</td>
+<td>res doit être un Variant</td>
+</tr>
+<tr>
+<td>SOMME, MOYENNE, MAX</td>
+<td>Application.WorksheetFunction.Sum(…), .Average(…), .Max(…)</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h3>Pièges</h3>
+<ul>
+<li>Un fichier enregistré en .xlsx perd ses macros.</li>
+<li>Integer déborde au-delà de 32 767 : Long pour les lignes et les compteurs.</li>
+<li>Dim T(10) donne 11 cases, indice 0 compris.</li>
+<li>Un Range sans feuille vise la feuille active.</li>
+<li>WorksheetFunction.VLookup plante sur une valeur absente (79 projets sans code INSEE) : passer par Application.VLookup et IsError.</li>
+<li>Set est obligatoire pour affecter un objet : Set r = Range(&quot;A1&quot;).</li>
+<li>Un Next ou un End If oublié bloque la compilation.</li>
+</ul>
+<h3>TP à refaire : TP2 Excel/VBA (classeur TP2_DATA.xlsm)</h3>
+<p>Sans le sujet, dans un module neuf. Passe chaque macro au pas à pas (F8) avec la fenêtre Variables locales.</p>
+<ol>
+<li><strong>Échauffement, partie I : Macro_Test.</strong> Écris une macro qui place =AVERAGE(F1:F11) en O14, affecte-la à un bouton, puis déplace le bouton sur la feuille Macros et relance. Explique le #DIV/0! obtenu.</li>
+<li><strong>Nb_projets.</strong> Compte les lignes de plg_projet dans une variable et observe-la en pas à pas. Écris ensuite « Nb des projets » en V5 et le résultat en V6 de la feuille Projet, avec Activate et With. Attendu : 1 133.</li>
+<li><strong>Couts_10projets.</strong> Remplis un tableau Cout_Pr avec les coûts (colonne F) des 10 premiers projets grâce à une boucle For. Regarde le tableau se remplir dans Variables locales.</li>
+<li><strong>Commune_Projet.</strong> Pour chaque projet, cherche le nom de la commune à partir du code INSEE (colonne G) par une RECHERCHEV dans plg_commune, et range-le dans un tableau CommuneID. Attendu : 79 projets sans code INSEE, à gérer avec IsError sans planter.</li>
+<li><strong>projts_par_pgm : nombre de projets par programme.</strong> Boucle sur les programmes C1 à C10 et compte leurs projets (colonne I) avec CountIfs dans un tableau total(10). Écris ensuite les étiquettes et les totaux sur la feuille Projet, par exemple en X2:Y11.</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Programme</th>
+<th>C1</th>
+<th>C2</th>
+<th>C3</th>
+<th>C4</th>
+<th>C5</th>
+<th>C6</th>
+<th>C7</th>
+<th>C8</th>
+<th>C9</th>
+<th>C10</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Projets attendus</td>
+<td>253</td>
+<td>133</td>
+<td>308</td>
+<td>43</td>
+<td>4</td>
+<td>83</td>
+<td>210</td>
+<td>27</td>
+<td>12</td>
+<td>60</td>
+<td>1 133</td>
+</tr>
+</tbody></table></div>
+<p>S&#39;il reste du temps : Projets_par_pgm_Ligne, le même calcul écrit en ligne.</p>
+</div></article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../motd-vba/"><small>Mémo précédent</small>4. VBA : syntaxe et boucles</a><a href="../motd-partiel/"><small>Mémo suivant</small>Corrigé du partiel 2024</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="motd-fiche",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

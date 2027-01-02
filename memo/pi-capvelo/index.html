@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo PI · Deuxième sujet blanc : Cap&#x27;Vélo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#3F3A9E;--tint:#ecebf5}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+
+.doc{width:min(100% - 24px,860px);background:#fff;border-radius:26px;padding:34px 44px 40px;font-size:16px;line-height:1.6;box-shadow:0 2px 14px rgba(28,43,74,.1);overflow-wrap:break-word}
+.doc h1{font:700 30px/1.15 Poppins,sans-serif;color:var(--acc);margin:0 0 6px;text-wrap:balance}.doc .kk{font-weight:600;color:#57606a;margin:0 0 8px;font-size:14px}
+.doc h2{font:600 21px/1.25 Poppins,sans-serif;color:var(--acc);margin:38px 0 10px;padding-top:16px;border-top:2px solid #e6eaf0;scroll-margin-top:76px}.doc h3{font:600 17px/1.3 Poppins,sans-serif;margin:26px 0 8px}.doc h4{margin:20px 0 6px}
+.doc p,.doc ul,.doc ol{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px}.doc li{margin:0 0 6px}.doc li>p{margin:0 0 6px}.doc img{max-width:100%;height:auto;display:block;margin:12px auto}
+.doc .tw{overflow-x:auto;margin:0 0 16px;border:1px solid #dfe4ec;border-radius:14px}.doc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}.doc th,.doc td{padding:9px 12px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;min-width:84px}.doc tr:last-child td{border-bottom:0}.doc thead th{background:var(--tint);color:var(--acc);font-weight:600}
+.doc pre{background:#f3f5f9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}.doc code{font-family:"JetBrains Mono",monospace;font-size:.9em}.doc .eq,.doc .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}.doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.doc input[type=checkbox]{margin:0 8px 0 0;width:16px;height:16px;accent-color:var(--acc)}.doc li:has(>input),.doc li:has(>p>input),.doc li:has(>label){list-style:none;margin-left:-20px}
+.som{background:var(--tint);border-radius:16px;margin:18px 0}.som summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--acc)}.som ol{list-style:none;margin:0;padding:0 18px 12px}.som li{margin:0}.som a{display:block;padding:7px 0;color:#1f2328}
+@media(max-width:840px){.doc{width:100%;border-radius:0;padding:22px 16px 28px}.doc h1{font-size:25px}.doc h2{font-size:19px}}
+@media print{.doc{width:auto;box-shadow:none;padding:0;border-radius:0}.som{display:none}@page{margin:14mm}}
+</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/pi">← Mémos</a><span class="t">Deuxième sujet blanc : Cap&#x27;Vélo</span></div></div>
+<main>
+<article class="doc"><p class="kk">Protection de l&#x27;information · Révision d&#x27;examen</p><h1>Deuxième sujet blanc : Cap&#x27;Vélo</h1><details class="som"><summary>Sommaire</summary><ol><li><a href="#p1">Les 5 règles à appliquer le jour J</a></li><li><a href="#p2">Sujet blanc — Section I : questions de cours (5 × 2 points)</a></li><li><a href="#p3">Sujet blanc — Section II : cas pratique (10 points)</a></li><li><a href="#p4">Corrigé type — Section I</a></li><li><a href="#p5">Corrigé type — Section II</a></li><li><a href="#p6">Boîte à outils pour le cas pratique</a></li></ol></details>
+<div><p>Un sujet blanc inventé par Claude (l&#39;entreprise Cap&#39;Vélo n&#39;existe pas), au format de l&#39;examen : une page de questions de cours, puis un dossier d&#39;entreprise à protéger. Le corrigé type suit. Essaie le sujet avant de l&#39;ouvrir.</p>
+<h2 id="p1">Les 5 règles à appliquer le jour J</h2>
+<ol>
+<li>Section I : liste puis définitions, une ligne chacune, mots du cours.</li>
+<li>Section II : chaque constat = un fait du dossier + le critère DIC touché + l&#39;impact pour l&#39;entreprise.</li>
+<li>Couvrir tous les sites et toutes les couches : physique, réseau, poste, application, données, humain, organisation, continuité.</li>
+<li>Actions prioritaires : quoi, où, pourquoi, et l&#39;ordre (urgent / important).</li>
+<li>Titres soulignés, points numérotés : le correcteur doit pouvoir compter vos 10 constats et vos 5 actions.</li>
+</ol>
+<h2 id="p2">Sujet blanc — Section I : questions de cours (5 × 2 points)</h2>
+<p>PROTECTION DE L&#39;INFORMATION — 3A — Sujet blanc, 2 heures (examen réel : vendredi 8 janvier 2027, 9 h – 11 h). Calculatrices et documents interdits. Comptez 30 minutes pour cette section et gardez 1 h 30 pour le cas pratique.</p>
+<p><strong>1 — Le pot de miel.</strong> En cours, nous avons illustré cette solution avec Winnie l&#39;ourson la tête dans son pot de miel.</p>
+<ul>
+<li>a) Donnez une définition du « honeypot ».</li>
+<li>b) Expliquez pourquoi c&#39;est une stratégie de sécurité « active ». Citez deux solutions de sécurité « passives » (nom + définition).</li>
+</ul>
+<p><strong>2 — La signature numérique.</strong> Jean envoie à Paul un message signé.</p>
+<ul>
+<li>a) Donnez les 4 garanties apportées par une signature numérique, avec une définition pour chacune.</li>
+<li>b) Expliquez en quelques étapes comment la signature est fabriquée puis vérifiée (quelle clé, quel mécanisme).</li>
+</ul>
+<p><strong>3 — La continuité d&#39;activité.</strong></p>
+<ul>
+<li>a) Donnez la signification et une définition de : PCA, PRA.</li>
+<li>b) Donnez les étapes de construction d&#39;un PCA. Pourquoi faut-il le tester ?</li>
+</ul>
+<p><strong>4 — La surveillance.</strong></p>
+<ul>
+<li>a) Que signifie SOC ? Donnez les 4 composantes d&#39;un SOC.</li>
+<li>b) Que signifie SIEM ? Décrivez en deux ou trois lignes ce que fait cet outil.</li>
+</ul>
+<p><strong>5 — Les familles de mesures.</strong> Le schéma « en résumé » du cours range les mesures de sécurité en trois grandes familles autour de couches concentriques.</p>
+<ul>
+<li>a) Donnez le nom de ces 3 familles, avec une définition pour chacune.</li>
+<li>b) Donnez deux exemples de mesures pour chaque famille.</li>
+</ul>
+<h2 id="p3">Sujet blanc — Section II : cas pratique (10 points)</h2>
+<p>Cap&#39;Vélo SAS est une entreprise fictive. Le dossier est plus court que les 10 pages du vrai sujet, mais il est aussi dense : chaque phrase cache un constat exploitable.</p>
+<h3>1. Présentation de l&#39;entreprise</h3>
+<p>Cap&#39;Vélo conçoit, fabrique et vend des vélos à assistance électrique haut de gamme. Créée en 2012, elle a réalisé 38 M€ de chiffre d&#39;affaires en 2025, dont 30 % en ligne. Elle vend dans ses 8 boutiques-ateliers, sur son site e-commerce et auprès de grandes enseignes de sport.</p>
+<p>Son avantage concurrentiel : une batterie de nouvelle génération (autonomie +40 %) mise au point par son centre de R&amp;D, dont le brevet est en cours de dépôt. Ses vélos sont livrés avec une application mobile qui sert d&#39;antivol connecté : elle localise le vélo par GPS et permet de le bloquer à distance.</p>
+<p>L&#39;activité est commerciale, industrielle, logistique, financière et administrative.</p>
+<h3>2. Effectifs : 166 salariés</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Ville</th>
+<th>Salariés</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Siège social</td>
+<td>Lyon (Villeurbanne)</td>
+<td>40, dont 14 commerciaux itinérants</td>
+<td>Direction, finance, RH, marketing, commerciaux, informatique</td>
+</tr>
+<tr>
+<td>Usine</td>
+<td>Saint-Étienne</td>
+<td>70</td>
+<td>Assemblage et soudure des cadres, montage des batteries</td>
+</tr>
+<tr>
+<td>Centre de R&amp;D</td>
+<td>Grenoble</td>
+<td>12</td>
+<td>Conception des batteries et des moteurs</td>
+</tr>
+<tr>
+<td>Entrepôt logistique</td>
+<td>Mâcon</td>
+<td>20, plus des intérimaires en période de pointe</td>
+<td>Stockage, préparation des commandes web et magasins</td>
+</tr>
+<tr>
+<td>8 boutiques-ateliers</td>
+<td>Lyon, Paris, Bordeaux, Nantes, Lille, Marseille, Annecy, Montpellier</td>
+<td>24 (3 par boutique)</td>
+<td>Vente, réparation, essais</td>
+</tr>
+</tbody></table></div>
+<p>L&#39;informatique est assurée par 2 personnes : un responsable informatique, au siège depuis 2013, et un technicien qui fait la maintenance de tous les sites (postes, imprimantes, réseau, sauvegardes). Il n&#39;y a ni RSSI, ni PSSI, ni charte informatique.</p>
+<h3>3. Description des sites</h3>
+<p><strong>Siège social (Lyon).</strong> Immeuble de 3 étages en bord de Rhône, occupé en exclusivité. Bureaux paysagers, quelques bureaux fermés pour la direction et la finance. L&#39;accueil est tenu par une hôtesse de 9 h à 17 h ; en dehors de ces horaires, la porte s&#39;ouvre avec le même badge pour tous les salariés.</p>
+<p>La salle informatique est au sous-sol, à côté du local à vélos. Elle s&#39;ouvre avec ce même badge. Elle héberge le serveur ERP (commandes, stocks, production, comptabilité, paie), l&#39;annuaire Active Directory, le serveur de fichiers et le NAS de sauvegarde. Elle est refroidie par un climatiseur mobile de bureau, protégée par un onduleur d&#39;une autonomie de 15 minutes, sans groupe électrogène. Le technicien y stocke les cartons des PC neufs. En février 2021, une crue a laissé 5 cm d&#39;eau dans le sous-sol pendant une journée.</p>
+<p>Les collaborateurs ont un PC fixe ; les commerciaux ont un PC portable et un smartphone personnel sur lequel ils lisent leurs e-mails professionnels.</p>
+<p><strong>Usine (Saint-Étienne).</strong> La ligne d&#39;assemblage comporte 6 robots de soudure pilotés par des automates. Ils sont supervisés depuis 2 PC sous Windows 7 que le fabricant des robots interdit de mettre à jour « pour ne pas perdre la garantie ». Le fabricant fait sa télémaintenance avec un logiciel de prise en main à distance qui reste ouvert en permanence.</p>
+<p>Le réseau des automates et le réseau bureautique de l&#39;usine forment un seul et même réseau. L&#39;usine est reliée au siège par un VPN. Les ordres de fabrication arrivent de l&#39;ERP du siège : sans ERP, la ligne s&#39;arrête au bout de 4 heures. Une société de nettoyage intervient chaque nuit dans tous les locaux, y compris l&#39;atelier.</p>
+<p><strong>Centre de R&amp;D (Grenoble).</strong> Cap&#39;Vélo loue un plateau ouvert dans une pépinière d&#39;entreprises qui accueille 15 autres sociétés. L&#39;imprimante multifonction de l&#39;étage est partagée entre toutes les entreprises du plateau. Les ingénieurs travaillent sur des PC portables puissants.</p>
+<p>Le serveur de fichiers du siège étant jugé « trop lent », les plans des batteries sont échangés via un service de partage de fichiers en ligne gratuit, avec des comptes personnels. Les ingénieurs utilisent aussi des clés USB pour échanger avec les fournisseurs de cellules. Deux stagiaires y travaillent chaque semestre.</p>
+<p><strong>Entrepôt logistique (Mâcon).</strong> Le stock est géré par un logiciel en ligne (SaaS) relié à l&#39;ERP. Pour aller plus vite en période de pointe, les intérimaires utilisent tous le même compte « prepa / prepa ». Le quai de chargement reste ouvert toute la journée.</p>
+<p><strong>Boutiques-ateliers.</strong> Chaque boutique compte une seule pièce avec un coin atelier. Elle dispose d&#39;une caisse connectée à l&#39;ERP et d&#39;un PC. Une box Internet grand public fournit à la fois la connexion de la caisse et le Wi-Fi gratuit des clients, avec le même réseau. Chaque boutique tient en plus un fichier Excel de ses clients (nom, adresse, téléphone, numéro de série du vélo) sur le PC du magasin.</p>
+<h3>4. Le système d&#39;information</h3>
+<ul>
+<li><strong>ERP :</strong> hébergé dans la salle du sous-sol à Lyon. Les boutiques et l&#39;entrepôt y accèdent par un portail web ouvert sur Internet, avec un identifiant et un mot de passe.</li>
+<li><strong>Messagerie et bureautique :</strong> suite collaborative en ligne. Aucune double authentification. Le mot de passe par défaut à l&#39;arrivée est « Capvelo2026 » ; on ne demande pas de le changer.</li>
+<li><strong>Comptes :</strong> un compte administrateur unique, « admin », est partagé entre le responsable informatique, le technicien et le prestataire réseau. Un audit rapide fait en novembre a trouvé 23 comptes d&#39;anciens salariés encore actifs.</li>
+<li><strong>Réseau :</strong> un pare-feu au siège, dont les règles n&#39;ont pas été revues depuis 2019. Les PC des boutiques et de la R&amp;D ont un antivirus gratuit grand public, les autres un antivirus d&#39;entreprise. Les journaux (logs) restent sur chaque équipement et ne sont jamais consultés.</li>
+<li><strong>Sauvegardes :</strong> chaque nuit, copie de l&#39;ERP et des fichiers sur le NAS, dans la même salle. Une fois par mois, le technicien copie le NAS sur un disque USB qu&#39;il garde chez lui. Personne n&#39;a jamais testé une restauration.</li>
+<li><strong>Postes portables :</strong> disques non chiffrés.</li>
+</ul>
+<h3>5. Les prestataires</h3>
+<ul>
+<li><strong>Hébergeur du site e-commerce et de l&#39;application mobile :</strong> une société de cloud choisie pour son prix. Contrat type accepté en ligne : pas de niveau de service (SLA) avec pénalités, pas de clause de réversibilité, localisation des données inconnue. L&#39;application mobile stocke la position GPS des vélos et les coordonnées de 41 000 clients.</li>
+<li><strong>Développeur de l&#39;application mobile :</strong> un développeur indépendant, payé au forfait. Aucun test de sécurité n&#39;a été demandé. Il garde les codes sources et les accès administrateur de l&#39;application.</li>
+<li><strong>Prestataire réseau :</strong> intervient à distance avec le compte « admin ».</li>
+<li><strong>Prestataire de paiement en ligne :</strong> traite les cartes bancaires du site.</li>
+</ul>
+<h3>6. Faits marquants de l&#39;année 2026</h3>
+<ol>
+<li><strong>Mars :</strong> la comptable reçoit un e-mail du « fournisseur de cadres en aluminium » annonçant un changement de RIB. Elle vire 48 000 € sur le nouveau compte. Le vrai fournisseur réclame son paiement un mois plus tard.</li>
+<li><strong>Juin :</strong> le site e-commerce est indisponible 2 jours, en plein week-end de soldes, après une mise à jour ratée chez l&#39;hébergeur. Perte estimée : 120 000 € de ventes. L&#39;hébergeur ne verse aucune compensation.</li>
+<li><strong>Septembre :</strong> un ingénieur batterie démissionne et rejoint un concurrent. Deux mois plus tard, ce concurrent annonce une batterie aux performances très proches. Le compte de l&#39;ingénieur est toujours actif.</li>
+<li><strong>Octobre :</strong> le PC portable d&#39;un commercial est volé dans sa voiture. Il contenait l&#39;export complet du fichier clients.</li>
+<li><strong>Octobre :</strong> dans la boutique de Lille, un client connecté au Wi-Fi gratuit a pu afficher la page d&#39;administration de la caisse.</li>
+<li><strong>Novembre :</strong> un fabricant de vélos voisin est victime d&#39;un rançongiciel ; sa production est arrêtée 3 semaines. Le directeur général de Cap&#39;Vélo s&#39;inquiète.</li>
+</ol>
+<h3>7. Projets et contraintes</h3>
+<ul>
+<li>Lancement du site e-commerce en Allemagne au printemps 2027.</li>
+<li>Réponse à un appel d&#39;offres de la Métropole de Lyon pour 2 000 vélos en libre-service : le cahier des charges exige un plan d&#39;assurance sécurité (PAS) et la preuve d&#39;un plan de continuité.</li>
+<li>Le responsable informatique propose de migrer l&#39;ERP dans le cloud en 2028.</li>
+<li>Budget sécurité disponible : 150 000 € la première année. Le DG veut des résultats visibles en 6 mois.</li>
+</ul>
+<h3>8. Travail demandé</h3>
+<p>Le directeur général a compris que toute son activité dépend de l&#39;informatique. Il vous demande une évaluation globale de la sécurité (en 2 ou 3 jours) et un plan d&#39;actions pratique et simple.</p>
+<ol>
+<li>Présentez au dirigeant une dizaine de points élémentaires mais argumentés d&#39;évaluation de la sécurité : risques, menaces, vulnérabilités, impacts. (6 points)</li>
+<li>Proposez-lui 5 actions prioritaires, en distinguant ce qui est urgent de ce qui est important. (4 points)</li>
+</ol>
+<h2 id="p4">Corrigé type — Section I</h2>
+<p>Le format conseillé : la liste d&#39;abord, puis une ligne de définition par élément. C&#39;est ce qu&#39;il faut pouvoir écrire en 5 à 6 minutes par question.</p>
+<p><strong>1) a) Honeypot (pot de miel) :</strong> système leurre qui simule une ou plusieurs machines (souvent virtuelles) qui ont l&#39;air vulnérables, pour attirer les pirates et enregistrer toutes leurs tentatives d&#39;attaque.</p>
+<p><strong>b)</strong> C&#39;est une stratégie active : au lieu d&#39;attendre l&#39;attaque, la victime potentielle tend un piège au criminel. Elle étudie ses techniques et l&#39;éloigne des vrais actifs. Deux solutions passives :</p>
+<ul>
+<li>Firewall (garde-barrière) : filtre les flux entre deux réseaux selon des règles (autoriser / bloquer).</li>
+<li>IDS (système de détection d&#39;intrusion) : analyse le trafic, repère les attaques connues ou les comportements anormaux et lève une alerte.</li>
+<li>(Antivirus : détecte et supprime les logiciels malveillants connus.)</li>
+</ul>
+<p><strong>2) a) Les 4 garanties de la signature numérique :</strong></p>
+<ul>
+<li>Authentification : le lecteur a la garantie de l&#39;identité de l&#39;auteur.</li>
+<li>Intégrité : le document n&#39;a pas été modifié.</li>
+<li>Non-répudiation : le signataire ne peut pas nier être l&#39;auteur.</li>
+<li>Non-réutilisation : une signature est unique pour un message donné.</li>
+</ul>
+<p><strong>b)</strong> Elle combine hachage et chiffrement asymétrique :</p>
+<ol>
+<li>Jean calcule le hash (résumé) du message.</li>
+<li>Il chiffre ce hash avec sa clé privée : c&#39;est la signature.</li>
+<li>Il envoie le message + la signature.</li>
+<li>Paul déchiffre la signature avec la clé publique de Jean et recalcule le hash du message reçu.</li>
+<li>Les deux hash sont égaux → message authentique et intègre.</li>
+</ol>
+<p><strong>3) a)</strong></p>
+<ul>
+<li>PCA, Plan de Continuité d&#39;Activité : ensemble des mesures (organisation, technique, humain) qui permettent de maintenir les activités critiques pendant un sinistre, si besoin en mode dégradé.</li>
+<li>PRA, Plan de Reprise d&#39;Activité : ensemble des mesures qui permettent de redémarrer le SI et les activités après un sinistre (restauration, site de secours) dans un délai fixé.</li>
+</ul>
+<p><strong>b)</strong> Définir → Rédiger → Vérifier → Tester → Valider, en gardant toujours le DIC en tête. On le teste car un plan jamais testé échoue le jour du sinistre. Exemples : tests d&#39;accès en mobilité, sites de repli, tests surprise depuis chaque site, puis bilan et mise à jour du PCA.</p>
+<p><strong>4) a) SOC, Security Operations Center :</strong> centre qui surveille en continu (24 h/24, 7 j/7) la sécurité du SI, détecte les incidents et les traite. Ses 4 composantes :</p>
+<ul>
+<li>Gouvernance : mission, périmètre contrôlé, niveau d&#39;autorité.</li>
+<li>Équipe : experts et analystes.</li>
+<li>Processus : supervision, amélioration continue (PDCA).</li>
+<li>Technologie : sondes, SIEM, référentiel.</li>
+</ul>
+<p><strong>b) SIEM, Security Information and Event Management :</strong> outil qui collecte les journaux (logs) des systèmes, des applications et des sondes. Il les enrichit (inventaire, base de vulnérabilités) et les corrèle (statistiques, scénarios d&#39;attaque) pour lever des alertes et produire des rapports.</p>
+<p><strong>5) a)</strong></p>
+<ul>
+<li>Prévention (« policy management ») : mesures en amont qui réduisent la probabilité d&#39;un incident.</li>
+<li>Protection : barrières techniques en couches successives (périmètre, réseau, hôte, application, données) qui empêchent ou ralentissent l&#39;attaquant ; c&#39;est la défense en profondeur.</li>
+<li>Surveillance et réponse (« operations ») : détecter les incidents, réagir et en tirer les leçons.</li>
+</ul>
+<p><strong>b)</strong></p>
+<ul>
+<li>Prévention : PSSI et charte, sensibilisation et formation, analyse des risques, tests d&#39;intrusion.</li>
+<li>Protection : firewall et DMZ, anti-malware, gestion des correctifs, chiffrement des données, gestion des identités et des accès (IAM), WAF.</li>
+<li>Surveillance et réponse : monitoring par un SOC 24/7, processus d&#39;escalade, traitement des incidents par le CIRT, forensique.</li>
+</ul>
+<h2 id="p5">Corrigé type — Section II</h2>
+<p>Le point le plus grave du dossier : tout Cap&#39;Vélo repose sur une salle serveur inondable au sous-sol de Lyon, avec des sauvegardes dans la même pièce et aucun plan de continuité. Le corrigé suit quatre temps (analyse, risques majeurs, constats, actions) et chaque constat part d&#39;un fait du dossier.</p>
+<h3>Analyse de la situation</h3>
+<p>On commence par une étude des risques : identifier les actifs critiques, ce qui les menace et les failles exploitables, puis choisir pour chaque risque un traitement (éviter, accepter, réduire, transférer). Actifs critiques de Cap&#39;Vélo :</p>
+<ul>
+<li>l&#39;ERP (production, stocks, ventes, paie) ;</li>
+<li>le savoir-faire batterie de la R&amp;D, brevet en cours ;</li>
+<li>les données des 41 000 clients, dont la position GPS de leurs vélos ;</li>
+<li>la ligne de production de Saint-Étienne ;</li>
+<li>le site e-commerce (30 % du chiffre d&#39;affaires).</li>
+</ul>
+<p>Les 3 risques principaux :</p>
+<ol>
+<li>Arrêt de toute l&#39;activité si la salle serveur de Lyon tombe (crue, incendie, rançongiciel) → <strong>disponibilité</strong>, tous les sites.</li>
+<li>Vol du savoir-faire batterie au profit d&#39;un concurrent → <strong>confidentialité</strong>, R&amp;D de Grenoble.</li>
+<li>Fuite ou modification des données clients et des paiements → <strong>confidentialité et intégrité</strong>, boutiques, nomades, application mobile.</li>
+</ol>
+<h3>Dix points d&#39;évaluation</h3>
+<p>À l&#39;examen, écrivez chaque ligne en 3 ou 4 lignes de copie : le fait, la faille, le critère DIC, l&#39;impact.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Constat tiré du dossier</th>
+<th>Vulnérabilité ou menace</th>
+<th>DIC</th>
+<th>Impact pour Cap&#39;Vélo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Salle serveur au sous-sol en bord de Rhône, inondée en 2021 ; clim mobile, onduleur 15 min, pas de groupe électrogène, cartons stockés, badge commun à tous</td>
+<td>Point unique de défaillance ; sécurité physique et environnementale faible (zone 3 accessible comme une zone 2)</td>
+<td>D</td>
+<td>Sans ERP, l&#39;usine s&#39;arrête en 4 h, les boutiques et l&#39;entrepôt aussi : pertes financières, retards clients</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sauvegardes sur un NAS dans la même salle ; copie mensuelle sur un disque USB chez le technicien ; aucune restauration testée ; ni PCA ni PRA</td>
+<td>Un sinistre ou un rançongiciel détruit données et sauvegardes ensemble ; disque non chiffré hors site</td>
+<td>D, I, C</td>
+<td>Le voisin rançonné a perdu 3 semaines ; ici la perte pourrait être définitive. Appel d&#39;offres de la Métropole perdu sans PCA</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Compte « admin » partagé à 3 dont un prestataire ; 23 comptes d&#39;anciens salariés actifs ; mot de passe par défaut jamais changé ; pas de double authentification ; compte « prepa » commun aux intérimaires</td>
+<td>Gestion des identités et des accès absente ; aucune imputabilité</td>
+<td>C, I</td>
+<td>N&#39;importe qui peut entrer avec un compte valide et on ne saura pas qui a fait quoi</td>
+</tr>
+<tr>
+<td>4</td>
+<td>R&amp;D : partage en ligne gratuit avec comptes personnels, clés USB, imprimante partagée avec 15 sociétés, stagiaires, ingénieur parti chez un concurrent avec son compte actif</td>
+<td>Fuite du savoir-faire par l&#39;interne et par des outils non maîtrisés ; diamant de la menace complet (motivation, opportunité, capacité, impunité)</td>
+<td>C</td>
+<td>Perte de l&#39;avantage concurrentiel et du brevet ; c&#39;est sans doute déjà arrivé (septembre)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Usine : PC de supervision sous Windows 7 non mis à jour, télémaintenance ouverte en permanence, réseau des automates non séparé de la bureautique</td>
+<td>Porte d&#39;entrée idéale pour un rançongiciel, qui se propage partout</td>
+<td>D, I</td>
+<td>Arrêt de production ; une commande modifiée sur un robot peut aussi blesser un opérateur</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Virement de 48 000 € sur un faux RIB</td>
+<td>Ingénierie sociale (fraude au faux fournisseur) ; pas de procédure de vérification, pas de sensibilisation, pas de charte ni de PSSI</td>
+<td>I</td>
+<td>Perte financière directe ; l&#39;attaque se reproduira tant que rien ne change</td>
+</tr>
+<tr>
+<td>7</td>
+<td>PC portable volé avec l&#39;export complet du fichier clients ; disques non chiffrés ; e-mails pro sur des smartphones personnels</td>
+<td>Nomadisme non protégé</td>
+<td>C</td>
+<td>Violation de données personnelles : obligation de notifier la CNIL sous 72 h (RGPD), atteinte à l&#39;image</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Boutiques : même box pour la caisse et le Wi-Fi gratuit ; page d&#39;admin de la caisse visible à Lille ; antivirus gratuit ; fichiers clients Excel</td>
+<td>Pas de cloisonnement réseau en magasin</td>
+<td>C, I</td>
+<td>Fraude à la caisse, vol de données clients, piratage d&#39;un magasin qui rebondit vers l&#39;ERP</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Hébergeur sans SLA ni pénalités ni réversibilité, données localisées on ne sait où ; développeur seul détenteur des sources et des accès ; aucune exigence de sécurité sur l&#39;application qui géolocalise les clients</td>
+<td>Externalisation non maîtrisée : contrat standard, sécurité des développements absente</td>
+<td>D, C</td>
+<td>2 jours de panne = 120 000 € perdus sans compensation ; fuite des positions GPS = risque de vol de vélos et RGPD ; lancement en Allemagne fragilisé</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ERP accessible par un portail web ouvert sur Internet ; règles du pare-feu inchangées depuis 2019 ; logs jamais consultés ; informatique tenue par 2 personnes, sans RSSI</td>
+<td>Surface d&#39;attaque exposée et aucune détection ; dépendance à une seule personne (le technicien)</td>
+<td>D, I, C</td>
+<td>Une intrusion peut durer des mois sans être vue, comme le compte de l&#39;ingénieur parti</td>
+</tr>
+</tbody></table></div>
+<p>À citer aussi si le temps le permet : badge unique pour tous les locaux, société de nettoyage la nuit dans l&#39;atelier, quai de l&#39;entrepôt ouvert toute la journée.</p>
+<h3>Cinq actions prioritaires</h3>
+<p><strong>Urgent (sous 1 mois, peu coûteux) :</strong></p>
+<ol>
+<li><strong>Reprendre le contrôle des comptes, sur tous les sites.</strong> Désactiver les 23 comptes orphelins (dont celui de l&#39;ingénieur), un compte administrateur nominatif par personne, supprimer « prepa », imposer le changement du mot de passe initial et la double authentification sur la messagerie et le portail ERP. Pourquoi : c&#39;est la porte d&#39;entrée la plus simple (constats 3 et 4) ; on applique le modèle AAA et une gestion des identités (IAM).</li>
+<li><strong>Rendre les sauvegardes fiables.</strong> Une copie chiffrée hors du site de Lyon et déconnectée du réseau (règle 3-2-1), puis un test de restauration de l&#39;ERP. Pourquoi : c&#39;est la seule parade à un rançongiciel ou à une crue (constats 1 et 2).</li>
+<li><strong>Cloisonner les réseaux.</strong> Séparer le réseau des automates de la bureautique à l&#39;usine, n&#39;ouvrir la télémaintenance que sur demande et via VPN, séparer le Wi-Fi clients de la caisse dans les 8 boutiques, mettre le portail ERP derrière un VPN, revoir les règles du pare-feu. Pourquoi : on empêche une infection de se propager (défense en profondeur, constats 5, 8, 10).</li>
+</ol>
+<p><strong>Important (sous 6 mois) :</strong></p>
+<ol start="4">
+<li><strong>Organiser la sécurité et former les personnes.</strong> Nommer un RSSI (au moins à temps partagé), rédiger une PSSI courte signée par le DG et une charte signée par tous. Sensibiliser chaque salarié ; mettre une double validation avec rappel du fournisseur pour tout changement de RIB. Chiffrer les portables, gérer les smartphones (MDM), faire signer des engagements de confidentialité à la R&amp;D, aux stagiaires et aux prestataires, et prévoir une procédure de départ. Pourquoi : la plupart des incidents de 2026 sont humains (constats 4, 6, 7).</li>
+<li><strong>Préparer la continuité et encadrer les prestataires.</strong> Analyse d&#39;impact puis PCA et PRA testés. Déplacer les serveurs hors du sous-sol, vers un datacenter de niveau Tier III par exemple. Renégocier l&#39;hébergeur : SLA avec pénalités, réversibilité, données en Europe, droit d&#39;audit, plan d&#39;assurance sécurité. Récupérer les sources de l&#39;application et faire un test d&#39;intrusion avant l&#39;Allemagne. Pourquoi : on protège 30 % du chiffre d&#39;affaires, et c&#39;est exigé par l&#39;appel d&#39;offres de la Métropole (constats 1, 2, 9).</li>
+</ol>
+<p>Ensuite, avec le reste du budget : un SIEM et une surveillance par un SOC externalisé pour enfin lire les logs, une GED chiffrée avec contrôle des clés USB à la R&amp;D, éventuellement un pot de miel.</p>
+<h3>Pourquoi ce corrigé viserait 10/10</h3>
+<ul>
+<li>Chaque constat cite un fait précis du dossier, et tous les sites sont couverts.</li>
+<li>Les trois familles de mesures sont représentées : prévention (PSSI, sensibilisation), protection (IAM, cloisonnement, chiffrement), surveillance et réponse (sauvegardes, PCA/PRA, SIEM).</li>
+<li>Les actions sont classées et chiffrables, ce que le DG a demandé, et chacune renvoie aux constats qu&#39;elle traite.</li>
+</ul>
+<h2 id="p6">Boîte à outils pour le cas pratique</h2>
+<p>Sur un dossier de 10 pages, il faut lire avec une grille : on surligne chaque phrase qui répond à une des questions ci-dessous, puis chaque surlignage devient un constat.</p>
+<h3>Grille de lecture, site par site</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Couche</th>
+<th>Questions à se poser</th>
+<th>Mots du cours à placer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Physique</td>
+<td>Qui entre où ? Où sont les serveurs ? Eau, feu, électricité, clim ? Prestataires la nuit ?</td>
+<td>zonage 0 à 3, contrôle d&#39;accès, onduleur, groupe électrogène, Tier</td>
+</tr>
+<tr>
+<td>Réseau</td>
+<td>Les sites sont-ils reliés par VPN ? Qu&#39;est-ce qui est ouvert sur Internet ? Tout est-il sur le même réseau ?</td>
+<td>firewall, DMZ, cloisonnement, VPN, IDS/IPS, NAC</td>
+</tr>
+<tr>
+<td>Postes et serveurs</td>
+<td>Systèmes non mis à jour ? Antivirus ? Portables chiffrés ? Clés USB ?</td>
+<td>gestion des correctifs, anti-malware, durcissement, chiffrement</td>
+</tr>
+<tr>
+<td>Applications</td>
+<td>Qui a développé ? Testé ? Qui détient les sources ?</td>
+<td>sécurité des développements, test d&#39;intrusion, WAF, revue de code</td>
+</tr>
+<tr>
+<td>Données</td>
+<td>Quelles données sont précieuses ou personnelles ? Où sont-elles copiées ?</td>
+<td>classification, DLP, RGPD, chiffrement des données</td>
+</tr>
+<tr>
+<td>Identités</td>
+<td>Comptes partagés, anciens salariés, mots de passe faibles, double authentification ?</td>
+<td>IAM, AAA, authentification forte, moindre privilège</td>
+</tr>
+<tr>
+<td>Humain</td>
+<td>Fraude, phishing, départs, stagiaires, intérimaires ?</td>
+<td>sensibilisation, charte, engagement de confidentialité, diamant de la menace</td>
+</tr>
+<tr>
+<td>Organisation</td>
+<td>RSSI ? PSSI ? Dépendance à une seule personne ?</td>
+<td>PSSI, ISO 27001/27002, gouvernance</td>
+</tr>
+<tr>
+<td>Continuité</td>
+<td>Sauvegardes où, testées ? PCA, PRA ?</td>
+<td>sauvegarde 3-2-1, PCA, PRA, site de repli, test</td>
+</tr>
+<tr>
+<td>Prestataires</td>
+<td>Contrat, SLA, pénalités, réversibilité, localisation des données ?</td>
+<td>clauses de sécurité, PAS, réversibilité, auditabilité</td>
+</tr>
+<tr>
+<td>Surveillance</td>
+<td>Quelqu&#39;un lit-il les logs ? Saurait-on qu&#39;on est attaqué ?</td>
+<td>SIEM, SOC, CIRT, escalade, forensique</td>
+</tr>
+</tbody></table></div>
+<h3>Modèle de phrase pour un constat</h3>
+<p>« [Fait du dossier] → [vulnérabilité / menace] → atteinte à la [D / I / C] de [actif] → [impact : financier, image, juridique, humain]. »</p>
+<p>Exemple : « Les sauvegardes sont dans la même salle que les serveurs → une crue ou un rançongiciel détruirait les deux → atteinte à la disponibilité de l&#39;ERP → arrêt de l&#39;usine en 4 h et pertes financières. »</p>
+<h3>Gestion du temps sur 2 heures (le 8 janvier : 0:00 = 9 h, fin à 11 h)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Tâche</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0:00 – 0:30</td>
+<td>Section I : les 5 questions, liste puis définitions</td>
+</tr>
+<tr>
+<td>0:30 – 0:55</td>
+<td>Lire le dossier en surlignant avec la grille ; noter les faits marquants et les projets</td>
+</tr>
+<tr>
+<td>0:55 – 1:35</td>
+<td>Analyse, 3 risques majeurs, 10 constats numérotés</td>
+</tr>
+<tr>
+<td>1:35 – 1:55</td>
+<td>5 actions classées urgent / important, chacune reliée à ses constats</td>
+</tr>
+<tr>
+<td>1:55 – 2:00</td>
+<td>Relire : titres soulignés, tout est numéroté, tous les sites cités</td>
+</tr>
+</tbody></table></div>
+</div></article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../pi-entrainement/"><small>Mémo précédent</small>Sujet blanc 2026 corrigé</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="pi-capvelo",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

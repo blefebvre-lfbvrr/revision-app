@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo CdS · Commandabilité et observabilité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#1F5F99;--tint:#e9eff5}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+
+.doc{width:min(100% - 24px,860px);background:#fff;border-radius:26px;padding:34px 44px 40px;font-size:16px;line-height:1.6;box-shadow:0 2px 14px rgba(28,43,74,.1);overflow-wrap:break-word}
+.doc h1{font:700 30px/1.15 Poppins,sans-serif;color:var(--acc);margin:0 0 6px;text-wrap:balance}.doc .kk{font-weight:600;color:#57606a;margin:0 0 8px;font-size:14px}
+.doc h2{font:600 21px/1.25 Poppins,sans-serif;color:var(--acc);margin:38px 0 10px;padding-top:16px;border-top:2px solid #e6eaf0;scroll-margin-top:76px}.doc h3{font:600 17px/1.3 Poppins,sans-serif;margin:26px 0 8px}.doc h4{margin:20px 0 6px}
+.doc p,.doc ul,.doc ol{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px}.doc li{margin:0 0 6px}.doc li>p{margin:0 0 6px}.doc img{max-width:100%;height:auto;display:block;margin:12px auto}
+.doc .tw{overflow-x:auto;margin:0 0 16px;border:1px solid #dfe4ec;border-radius:14px}.doc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}.doc th,.doc td{padding:9px 12px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;min-width:84px}.doc tr:last-child td{border-bottom:0}.doc thead th{background:var(--tint);color:var(--acc);font-weight:600}
+.doc pre{background:#f3f5f9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}.doc code{font-family:"JetBrains Mono",monospace;font-size:.9em}.doc .eq,.doc .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}.doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.doc input[type=checkbox]{margin:0 8px 0 0;width:16px;height:16px;accent-color:var(--acc)}.doc li:has(>input),.doc li:has(>p>input),.doc li:has(>label){list-style:none;margin-left:-20px}
+.som{background:var(--tint);border-radius:16px;margin:18px 0}.som summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--acc)}.som ol{list-style:none;margin:0;padding:0 18px 12px}.som li{margin:0}.som a{display:block;padding:7px 0;color:#1f2328}
+@media(max-width:840px){.doc{width:100%;border-radius:0;padding:22px 16px 28px}.doc h1{font-size:25px}.doc h2{font-size:19px}}
+@media print{.doc{width:auto;box-shadow:none;padding:0;border-radius:0}.som{display:none}@page{margin:14mm}}
+</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/cds">← Mémos</a><span class="t">Commandabilité et observabilité</span></div></div>
+<main>
+<article class="doc"><p class="kk">Commande des systèmes · Chapitre 1 · Représentation d&#x27;état</p><h1>Commandabilité et observabilité</h1><details class="som"><summary>Sommaire</summary><ol><li><a href="#p1">1. L'intuition : actionneurs et capteurs</a></li><li><a href="#p2">2. Définitions</a></li><li><a href="#p3">3. Critères de Kalman</a></li><li><a href="#p4">4. Lecture en base modale</a></li><li><a href="#p5">5. Invariance, lien avec la fonction de transfert, formes canoniques</a></li><li><a href="#p6">6. Méthodes pas à pas</a></li><li><a href="#p7">7. Exemples corrigés</a></li><li><a href="#p8">8. Pourquoi c'est important pour la commande</a></li><li><a href="#p9">9. Pièges, check-list et Matlab</a></li></ol></details>
+<div><p>Un système (A, B, C) est commandable si rang[B AB … Aⁿ⁻¹B] = n, et observable si rang[C ; CA ; … ; CAⁿ⁻¹] = n (critères de Kalman). La commandabilité ne dépend que de (A, B), l'observabilité que de (A, C). Fiche construite à partir du Chapitre 1 (§2), du TD2 et de la Séance 1.</p>
+<h2 id="p1">1. L'intuition : actionneurs et capteurs</h2>
+<ul>
+<li><p><strong>Commandabilité = question sur les actionneurs (matrice B).</strong> Est-ce qu'avec les entrées dont je dispose, je peux amener <strong>tout</strong> l'état où je veux ? Si une partie de l'état évolue sans jamais être influencée par u, le système n'est pas commandable.</p></li>
+<li><p><strong>Observabilité = question sur les capteurs (matrice C).</strong> Est-ce qu'en regardant seulement les sorties y pendant un temps fini, je peux reconstituer <strong>tout</strong> l'état ? Si une partie de l'état ne laisse aucune trace dans y, le système n'est pas observable.</p></li>
+</ul>
+<p>Dans l'industrie, un système non commandable est considéré comme mal conçu (mauvais choix d'actionneurs) ; un système non observable, comme un mauvais choix de capteurs. Ce sont des <strong>propriétés structurelles</strong> : elles dépendent des matrices, pas des signaux.</p>
+<p><strong>Image du bac d'eau (Ch.1 §2.4)</strong> : on alimente le bac du bas, alors que le bac du haut se vide dedans. Aucun débit u ne peut faire monter le bac du haut, donc le système n'est pas commandable, quels que soient les capteurs.</p>
+<h2 id="p2">2. Définitions</h2>
+<p>On considère ẋ = A·x + B·u, y = C·x, avec A de taille n × n, B de taille n × m, C de taille p × n.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Notion</th>
+<th>Définition</th>
+<th>À retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Complètement commandable</td>
+<td>Il existe une commande u(t) sur un intervalle fini [t₀, t_f] qui amène le système de <strong>n'importe quel</strong> état initial x(t₀) = x₀ à l'état nul x(t_f) = 0 en temps fini.</td>
+<td>On peut faire varier arbitrairement le vecteur d'état dans l'espace d'état. Ne dépend que de (A, B). Exemple trivial de non-commandabilité : B = 0.</td>
+</tr>
+<tr class="even">
+<td>Complètement observable</td>
+<td>On peut déterminer <strong>n'importe quelle</strong> condition initiale x(t₀) = x₀ à partir de la seule connaissance de y(t) sur un horizon fini t₀ ≤ t ≤ t_f.</td>
+<td>Équivaut à pouvoir reconstruire tout le vecteur d'état à partir des sorties. Ne dépend que de (A, C).</td>
+</tr>
+<tr class="odd">
+<td>Mesurabilité</td>
+<td>Propriété matérielle : une variable d'état est mesurable s'il y a un capteur dessus.</td>
+<td><strong>Différent de l'observabilité</strong>, qui est une propriété algébrique : une variable non mesurée peut être observable (on la reconstruit).</td>
+</tr>
+<tr class="even">
+<td>Mode / pôle non commandable</td>
+<td>Valeur propre de A dont la dynamique n'est pas influencée par u.</td>
+<td>Il ne disparaît pas : il évolue « tout seul ».</td>
+</tr>
+<tr class="odd">
+<td>Mode / pôle non observable</td>
+<td>Valeur propre de A dont la dynamique n'apparaît pas dans y.</td>
+<td>Il existe mais on ne le voit pas dans la sortie.</td>
+</tr>
+<tr class="even">
+<td>Stabilisable (pour (A, B))</td>
+<td>Tous les pôles non commandables sont stables.</td>
+<td>Version affaiblie de la commandabilité (cours, partie LQ).</td>
+</tr>
+<tr class="odd">
+<td>Détectable (pour (A, C))</td>
+<td>Tous les pôles non observables sont stables.</td>
+<td>Version affaiblie de l'observabilité.</td>
+</tr>
+<tr class="even">
+<td>Réalisation minimale</td>
+<td>Représentation d'état à la fois commandable et observable.</td>
+<td>Son ordre est le plus petit possible : le degré du dénominateur de H(p) après simplification.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="p3">3. Critères de Kalman</h2>
+<p>Les définitions ne s'appliquent pas directement en pratique ; on utilise les critères algébriques de Kalman (1960).</p>
+<p><strong>Théorème 1 — Commandabilité.</strong> La paire (A, B) est complètement commandable si et seulement si la matrice de commandabilité est de rang plein n :</p>
+<p><img src="image1.webp" width="560" height="33" alt="Matrice de commandabilité de Kalman" loading="lazy"></p>
+<p><strong>Théorème 2 — Observabilité.</strong> La paire (A, C) est complètement observable si et seulement si la matrice d'observabilité est de rang plein n :</p>
+<p><img src="image2.webp" width="378" height="144" alt="Matrice d&#39;observabilité de Kalman" loading="lazy"></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Cas</th>
+<th>Taille de 𝒞</th>
+<th>Taille de 𝒪</th>
+<th>Test pratique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Une entrée (m = 1)</td>
+<td>n × n (carrée)</td>
+<td>—</td>
+<td>det(𝒞) ≠ 0</td>
+</tr>
+<tr class="even">
+<td>Une sortie (p = 1)</td>
+<td>—</td>
+<td>n × n (carrée)</td>
+<td>det(𝒪) ≠ 0</td>
+</tr>
+<tr class="odd">
+<td>Plusieurs entrées (m &gt; 1)</td>
+<td>n × nm (rectangulaire)</td>
+<td>—</td>
+<td>Trouver n colonnes indépendantes (un mineur d'ordre n non nul)</td>
+</tr>
+<tr class="even">
+<td>Plusieurs sorties (p &gt; 1)</td>
+<td>—</td>
+<td>np × n (rectangulaire)</td>
+<td>Trouver n lignes indépendantes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Astuce de calcul</strong> : chaque bloc se déduit du précédent. A²B = A·(AB), A³B = A·(A²B) ; de même CA² = (CA)·A. On ne calcule jamais A² seule. On peut s'arrêter dès qu'on a trouvé n colonnes (ou lignes) indépendantes.</p>
+<p><strong>Moyen mnémotechnique</strong> : 𝒞 se construit « vers la droite » en multipliant B à gauche par A ; 𝒪 se construit « vers le bas » en multipliant C à droite par A. Dualité : (A, C) est observable si et seulement si (Aᵀ, Cᵀ) est commandable.</p>
+<h2 id="p4">4. Lecture en base modale</h2>
+<p>En base modale (Ã diagonale, éléments λ₁, …, λₙ distincts), chaque état zⱼ = x̃ⱼ ne dépend que de lui-même : żⱼ = λⱼ·zⱼ + (ligne j de B̃)·u, et y = Σ (colonne j de C̃)·zⱼ.</p>
+<ul>
+<li><p><strong>Ligne j de B̃ nulle</strong> ⇒ la commande n'agit pas sur zⱼ ⇒ le <strong>pôle λⱼ n'est pas commandable</strong>.</p></li>
+<li><p><strong>Colonne j de C̃ nulle</strong> ⇒ zⱼ n'apparaît pas dans y ⇒ le <strong>pôle λⱼ n'est pas observable</strong>.</p></li>
+<li><p>Si A est déjà diagonale dans l'énoncé (TD2 ex.2), on lit directement B et C, sans changer de base.</p></li>
+</ul>
+<p><strong>Piège : valeurs propres multiples.</strong> La règle « ligne non nulle = commandable » ne vaut que pour des valeurs propres <strong>distinctes</strong>. Si une valeur propre apparaît k fois sur la diagonale, il faut que les k lignes correspondantes de B forment une matrice de rang k (donc au moins k entrées). Idem pour les k colonnes correspondantes de C (au moins k sorties).</p>
+<p>Exemple (TD2 ex.2.2) : A = −I₂, B = [1 ; 4]. Les deux lignes de B sont non nulles, et pourtant 𝒞 = [B, AB] = [[1, −1], [4, −4]] est de rang 1 : <strong>non commandable</strong>. Avec une seule entrée, une A diagonale avec une valeur propre double n'est jamais commandable.</p>
+<p><strong>Complément hors cours (pratique pour vérifier) — test PBH.</strong> Sans diagonaliser : la valeur propre λ est commandable si et seulement si rang[λI − A, B] = n, et observable si et seulement si rang[λI − A ; C] = n (C placée sous λI − A). On ne teste que les valeurs propres de A. À utiliser comme vérification ; au partiel, rédige avec Kalman ou la base modale comme dans le cours.</p>
+<h2 id="p5">5. Invariance, lien avec la fonction de transfert, formes canoniques</h2>
+<h3 id="invariance-par-changement-de-base-td2-ex.5-q3">5.1 Invariance par changement de base (TD2 ex.5 Q3)</h3>
+<p>Avec x = P·x̃ : 𝒞̃ = [P⁻¹B, P⁻¹AP·P⁻¹B, …] = P⁻¹·𝒞 et 𝒪̃ = 𝒪·P. Multiplier par une matrice inversible ne change pas le rang : <strong>deux représentations liées par un changement de base ont les mêmes propriétés structurelles</strong>. Attention : deux réalisations de la même FT qui ne sont pas liées par un changement de base peuvent avoir des propriétés différentes (TD2 ex.5).</p>
+<h3 id="ce-que-la-fonction-de-transfert-cache">5.2 Ce que la fonction de transfert cache</h3>
+<p>H(p) = C·adj(pI − A)·B / det(pI − A). Les pôles non commandables ou non observables <strong>se simplifient</strong> entre numérateur et dénominateur et disparaissent de H(p).</p>
+<ul>
+<li><p>Si on trouve une simplification pôle/zéro dans H(p) calculée à partir de (A, B, C), la réalisation n'est <strong>pas minimale</strong> : elle est non commandable, non observable, ou les deux.</p></li>
+<li><p>Une réalisation minimale a pour ordre le degré du dénominateur de H(p) <strong>après</strong> simplification.</p></li>
+<li><p><strong>Danger</strong> : si le pôle simplifié est instable, la FT paraît stable alors que le système réel contient un mode instable caché. C'est la limite des méthodes fréquentielles signalée dans l'introduction du cours.</p></li>
+</ul>
+<h3 id="formes-canoniques-td2-ex.5">5.3 Formes canoniques (TD2 ex.5)</h3>
+<p>Pour H(p) = (b₁p + b₀)/(p² + a₁p + a₀) (généralisable à l'ordre n) :</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Forme</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Toujours…</th>
+<th>…et l'autre propriété</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Commandable (compagne)</td>
+<td>[[0, 1], [−a₀, −a₁]]</td>
+<td>[0 ; 1]</td>
+<td>[b₀ b₁]</td>
+<td>commandable</td>
+<td>observable seulement s'il n'y a aucune simplification</td>
+</tr>
+<tr class="even">
+<td>Observable</td>
+<td>[[0, −a₀], [1, −a₁]]</td>
+<td>[b₀ ; b₁]</td>
+<td>[0 1]</td>
+<td>observable</td>
+<td>commandable seulement s'il n'y a aucune simplification</td>
+</tr>
+</tbody>
+</table></div>
+<p>La forme observable est la duale de la forme commandable : A_obs = A_comᵀ, B_obs = C_comᵀ, C_obs = B_comᵀ.</p>
+<h2 id="p6">6. Méthodes pas à pas</h2>
+<h3 id="m1-tester-la-commandabilité-kalman">M1 — Tester la commandabilité (Kalman)</h3>
+<ol type="1">
+<li><p>Repérer n (taille de A) et m (nombre de colonnes de B).</p></li>
+<li><p>Calculer AB, puis A²B = A·(AB), …, jusqu'à Aⁿ⁻¹B.</p></li>
+<li><p>Assembler 𝒞 = [B AB … Aⁿ⁻¹B], de taille n × nm.</p></li>
+<li><p>Calculer le rang : une entrée → det(𝒞) ; plusieurs entrées → chercher n colonnes indépendantes.</p></li>
+<li><p>Conclure : rang = n → commandable. Rang r &lt; n → non commandable, avec n − r modes non commandables ; le sous-espace commandable est engendré par les colonnes de 𝒞.</p></li>
+</ol>
+<h3 id="m2-tester-lobservabilité-kalman">M2 — Tester l'observabilité (Kalman)</h3>
+<ol type="1">
+<li><p>Calculer CA, puis CA² = (CA)·A, …, jusqu'à CAⁿ⁻¹.</p></li>
+<li><p>Empiler 𝒪 = [C ; CA ; … ; CAⁿ⁻¹], de taille np × n.</p></li>
+<li><p>Rang = n → observable ; sinon non observable, avec n − rang modes non observables.</p></li>
+</ol>
+<h3 id="m3-dire-quels-pôles-sont-commandables-observables">M3 — Dire quels pôles sont commandables / observables</h3>
+<ol type="1">
+<li><p>Si A est diagonale à valeurs propres distinctes : ligne j de B nulle ⇒ λⱼ non commandable ; colonne j de C nulle ⇒ λⱼ non observable.</p></li>
+<li><p>Si A est diagonale avec une valeur propre répétée k fois : regarder le rang du bloc de k lignes de B (et de k colonnes de C) associé.</p></li>
+<li><p>Si A n'est pas diagonale : passer en base modale (P = vecteurs propres en colonnes, B̃ = P⁻¹B, C̃ = CP), puis appliquer 1. Vérification possible : un pôle non commandable ou non observable se simplifie dans H(p).</p></li>
+</ol>
+<h3 id="m4-choisir-un-actionneur-ou-un-capteur-td2-ex.3-et-ex.4">M4 — Choisir un actionneur ou un capteur (TD2 ex.3 et ex.4)</h3>
+<ol type="1">
+<li><p>Pour chaque actionneur candidat, garder seulement sa colonne de B et refaire M1.</p></li>
+<li><p>Garder l'actionneur (ou la combinaison minimale) qui donne rang(𝒞) = n.</p></li>
+<li><p>Pour chaque capteur candidat, garder seulement sa ligne de C et refaire M2 ; garder celui qui donne rang(𝒪) = n.</p></li>
+<li><p>Interpréter physiquement : quelle grandeur reste hors d'atteinte ou invisible ?</p></li>
+</ol>
+<h3 id="m5-calculer-un-rang-rapidement">M5 — Calculer un rang rapidement</h3>
+<ul>
+<li><p>Une ligne ou colonne nulle, ou deux colonnes (lignes) proportionnelles → rang non plein.</p></li>
+<li><p>Matrice carrée : rang plein ⇔ det ≠ 0. Développer selon la ligne ou la colonne qui a le plus de zéros.</p></li>
+<li><p>Matrice triangulaire : det = produit des termes diagonaux.</p></li>
+<li><p>Matrice rectangulaire n × k : trouver un mineur n × n non nul (choisir n colonnes) suffit pour conclure rang = n.</p></li>
+<li><p>L'échelonnement de Gauss (combinaisons de lignes) ne change pas le rang.</p></li>
+<li><p>Avec des paramètres littéraux, préciser pour quelles valeurs le déterminant s'annule (ex. ω₀ ≠ 0, r₀ ≠ 0).</p></li>
+</ul>
+<h2 id="p7">7. Exemples corrigés</h2>
+<p>Tous les rangs et déterminants ci-dessous ont été recalculés.</p>
+<h3 id="td2-ex.1-deux-systèmes-dordre-3">7.1 TD2 ex.1 — Deux systèmes d'ordre 3</h3>
+<p><strong>Système 1</strong> : A = [[−1, −2, −2], [0, −1, 1], [1, 0, −1]], B = [2 ; 0 ; 1], C = [1 1 0].</p>
+<ul>
+<li><p>AB = (−4, 1, 1), A²B = A·(AB) = (0, 0, −5), donc 𝒞 = [[2, −4, 0], [0, 1, 0], [1, 1, −5]], det(𝒞) = −10 ≠ 0 : <strong>commandable</strong>.</p></li>
+<li><p>CA = (−1, −3, −1), CA² = (CA)·A = (0, 5, 0), donc 𝒪 = [[1, 1, 0], [−1, −3, −1], [0, 5, 0]], det(𝒪) = 5 ≠ 0 : <strong>observable</strong>.</p></li>
+</ul>
+<p><strong>Système 2</strong> (forme compagne) : A = [[0, 1, 0], [0, 0, 1], [−6, −11, −6]], B = [0 ; 0 ; 1], C = [20 9 1].</p>
+<ul>
+<li><p>AB = (0, 1, −6), A²B = (1, −6, 25), det(𝒞) = −1 : <strong>commandable</strong> (toujours vrai pour une forme compagne avec B = [0 … 0 1]ᵀ).</p></li>
+<li><p>CA = (−6, 9, 3), CA² = (−18, −39, −9), det(𝒪) = 144 : <strong>observable</strong>.</p></li>
+<li><p>Contrôle : H(p) = (p + 4)(p + 5)/((p + 1)(p + 2)(p + 3)), aucune simplification, cohérent avec une réalisation minimale.</p></li>
+</ul>
+<h3 id="td2-ex.2-quels-pôles-sont-commandables-observables">7.2 TD2 ex.2 — Quels pôles sont commandables / observables ?</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Système</th>
+<th>Pôles</th>
+<th>Commandables</th>
+<th>Observables</th>
+<th>H(p) obtenue</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. A = diag(−1, −2, −3), B = [1 ; 4 ; 5], C = [0 1 3]</td>
+<td>−1, −2, −3</td>
+<td>les trois (aucune ligne de B nulle)</td>
+<td>−2 et −3 ; <strong>−1 non observable</strong> (1re colonne de C nulle)</td>
+<td>(19p + 42)/((p + 2)(p + 3)) : −1 a disparu</td>
+</tr>
+<tr class="even">
+<td>2. A = −I₂, B = [1 ; 4], C = [1 0]</td>
+<td>−1 (double)</td>
+<td><strong>non commandable</strong> : rang 𝒞 = 1 &lt; 2 (une seule entrée pour un pôle double)</td>
+<td><strong>non observable</strong> : rang 𝒪 = 1</td>
+<td>1/(p + 1) : un seul des deux modes est visible</td>
+</tr>
+<tr class="odd">
+<td>3. A = diag(−2, −2, −3), B = [[1, 2], [0, 5], [0, 0]], C = [0 1 2]</td>
+<td>−2 (double), −3</td>
+<td>−2 oui (bloc [[1, 2], [0, 5]] de rang 2) ; <strong>−3 non commandable</strong> (3e ligne de B nulle)</td>
+<td>−3 oui (C₃ = 2 ≠ 0) ; <strong>−2 partiellement</strong> : colonnes [0 1] de rang 1 &lt; 2, l'état x₁ est invisible</td>
+<td>[0 , 5/(p + 2)]</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bac-deau-ch.1-2.4">7.3 Bac d'eau (Ch.1 §2.4)</h3>
+<p>A = [[−1/(R₁C₁), 1/(R₂C₁)], [0, −1/(R₂C₂)]], B = [1/C₁ ; 0].</p>
+<ul>
+<li><p>𝒞 = [B, AB] = [[1/C₁, −1/(R₁C₁²)], [0, 0]] : rang 1, <strong>non commandable</strong>. Le pôle −1/(R₂C₂) (bac du haut) échappe à u.</p></li>
+<li><p><strong>(a) seul h₂ mesuré</strong>, C = [0 1] : 𝒪 = [[0, 1], [0, −1/(R₂C₂)]], rang 1, <strong>non observable</strong> (h₂ ne dépend pas de h₁). D'ailleurs le transfert u → h₂ vaut 0.</p></li>
+<li><p><strong>(b) h₁ et h₂ mesurés</strong>, C = I₂ : rang 2, <strong>observable</strong>, mais toujours non commandable.</p></li>
+<li><p><strong>Conclusion</strong> : ajouter des capteurs peut rétablir l'observabilité, jamais la commandabilité (qui ne dépend que de A et B). Le transfert u → h₁ vaut R₁/(R₁C₁p + 1).</p></li>
+</ul>
+<h3 id="td2-ex.3-satellite-choix-dactionneur-et-de-capteur">7.4 TD2 ex.3 — Satellite (choix d'actionneur et de capteur)</h3>
+<p><strong>Q1–Q2.</strong> Le modèle se sépare en deux sous-systèmes indépendants. S₁ (dans le plan de l'orbite) : état (d, ḋ, v), entrées uᵣ et uθ. S₂ (hors plan) : état (φ, φ̇), entrée uφ. Avec x = (d, ḋ, v, φ, φ̇), A et B sont diagonales par blocs.</p>
+<p><img src="image3.webp" width="464" height="192" alt="Matrices A1, B1, A2, B2 du satellite" loading="lazy"></p>
+<p><strong>Q3 — Quel moteur couper ?</strong> Avec uᵣ seul : 𝒞 = [[0, 1/m, 0], [1/m, 0, −ω₀²/m], [0, −2ω₀/(m r₀), 0]] ; la 1re et la 3e colonne sont proportionnelles, rang 2 : non commandable. Avec uθ seul : det(𝒞) = −4ω₀²/(m³r₀⁴) ≠ 0 : commandable. <strong>On coupe uᵣ et on garde uθ.</strong></p>
+<p><strong>Q4 — Si on garde uᵣ (mauvais choix).</strong> Le sous-espace commandable est engendré par (0, 1, 0) et (r₀, 0, −2ω₀). La direction perdue : la quantité 2ω₀·d + r₀·v reste constante quoi que fasse uᵣ (sa dérivée vaut uθ/(m r₀)).</p>
+<p><strong>Q5 — Quel capteur ?</strong> Avec d seul : det(𝒪) = 2ω₀r₀ ≠ 0, observable. Avec ḋ seul : det(𝒪) = 0, non observable. Avec v seul : det(𝒪) = −12ω₀⁴/r₀² ≠ 0, observable. <strong>Un capteur de d (ou de v) suffit ; ḋ seul ne suffit pas.</strong></p>
+<h3 id="td2-ex.4-avion-choix-dactionneur">7.5 TD2 ex.4 — Avion, choix d'actionneur</h3>
+<p>A = [[−10, 0, −10, 0], [0, −0.7, 9, 0], [0, −1, −0.7, 0], [1, 0, 0, 0]], B = [[20, 2.8], [0, −3.13], [0, 0], [0, 0]] (colonnes δa, δr).</p>
+<ul>
+<li><p><strong>Q1, δa seul</strong> : 𝒞 = [[20, −200, 2000, −20000], [0, 0, 0, 0], [0, 0, 0, 0], [0, 20, −200, 2000]], rang 2 : <strong>non commandable</strong>. Les lignes 2 et 3 restent nulles car x₂ et x₃ ne dépendent que d'eux-mêmes et de δr : les ailerons n'atteignent pas le mode oscillant −0.7 ± 3j.</p></li>
+<li><p><strong>Q2, δa et δr</strong> : rang(𝒞) = 4 : <strong>commandable</strong>.</p></li>
+</ul>
+<h3 id="td2-ex.5-réalisation-commandable-vs-observable">7.6 TD2 ex.5 — Réalisation commandable vs observable</h3>
+<p>F(p) = (p − 0.8)/(p² − 0.3p − 0.4) et p² − 0.3p − 0.4 = (p − 0.8)(p + 0.5).</p>
+<ul>
+<li><p><strong>Réalisation 1</strong> (forme commandable) : 𝒞 = [[0, 1], [1, 0.3]], det = −1, commandable ; 𝒪 = [[−0.8, 1], [0.4, −0.5]], det = 0, <strong>non observable</strong>. Le mode 0.8 évolue sans laisser de trace dans y.</p></li>
+<li><p><strong>Réalisation 2</strong> (forme observable) : 𝒪 = [[0, 1], [1, 0.3]], det = −1, observable ; 𝒞 = [[−0.8, 0.4], [1, −0.5]], det = 0, <strong>non commandable</strong>. On ne peut pas agir sur le mode 0.8.</p></li>
+<li><p><strong>Pôles et zéros</strong> : pôles 0.8 (instable) et −0.5, zéro 0.8. Le zéro compense le pôle instable : F(p) = 1/(p + 0.5).</p></li>
+<li><p><strong>Conclusion</strong> : aucune réalisation d'ordre 2 n'est à la fois commandable et observable. La réalisation minimale est d'ordre 1 : ẋ = −0.5·x + u, y = x. Mais si le système physique est vraiment d'ordre 2, il cache un mode instable.</p></li>
+</ul>
+<h2 id="p8">8. Pourquoi c'est important pour la commande</h2>
+<p><strong>Théorème de Wonham (1979)</strong> : avec un retour d'état u = r − K·x, les pôles de la boucle fermée sont les valeurs propres de A − BK. Un <strong>placement de pôles arbitraire</strong> est possible si le système est commandable en boucle ouverte. La matrice K est unique s'il n'y a qu'une entrée (m = 1), non unique sinon.</p>
+<p><strong>Contre-exemple (Ch.1 §5.3, ex.2)</strong> : A = [[1, 1], [0, 2]], B = [1 ; 1]. 𝒞 = [[1, 2], [1, 2]] est de rang 1 : non commandable. Avec K = [K₁ K₂], le polynôme de boucle fermée vaut λ² + (K₁ + K₂ − 3)λ + 2 − K₁ − K₂ : ses deux coefficients sont liés, et λ = 1 en est <strong>toujours</strong> racine, quel que soit K. Le mode instable 1 n'est pas commandable : le système n'est même pas stabilisable.</p>
+<p><strong>Observabilité</strong> : le retour d'état du cours suppose tous les états mesurés. Si ce n'est pas le cas, il faut reconstruire l'état à partir des sorties, ce qui n'est possible que si le système est observable.</p>
+<p><strong>Commande LQ</strong> (fin du Ch.1) : hypothèses (A, B) commandable (ou stabilisable) et (E, A) observable (ou détectable), avec Q = EᵀE.</p>
+<h2 id="p9">9. Pièges, check-list et Matlab</h2>
+<p><strong>Pièges</strong></p>
+<ul>
+<li><p>Aller jusqu'à AⁿB au lieu de Aⁿ⁻¹B : il y a n blocs, pas n + 1.</p></li>
+<li><p>Empiler 𝒞 en lignes ou 𝒪 en colonnes : 𝒞 s'étend vers la droite, 𝒪 vers le bas.</p></li>
+<li><p>Calculer CA² comme C·A·A dans le mauvais ordre : c'est (CA)·A, un vecteur ligne multiplié à droite.</p></li>
+<li><p>Lire la commandabilité sur B en base modale avec une valeur propre multiple : faux, voir section 4.</p></li>
+<li><p>Croire que des capteurs supplémentaires rendent un système commandable : non, la commandabilité ne dépend pas de C.</p></li>
+<li><p>Confondre mesurable et observable : une variable non mesurée peut être observable.</p></li>
+<li><p>Oublier de conclure physiquement : quel état échappe à la commande, quel état est invisible ?</p></li>
+</ul>
+<p><strong>Check-list : je sais…</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />donner les définitions de commandabilité, observabilité, mesurabilité, stabilisabilité, détectabilité ;</label></p></li>
+<li><p><label><input type="checkbox" />construire 𝒞 et 𝒪 et donner leurs tailles ;</label></p></li>
+<li><p><label><input type="checkbox" />calculer leur rang (déterminant ou mineur d'ordre n) ;</label></p></li>
+<li><p><label><input type="checkbox" />dire quels pôles sont commandables / observables en base modale, y compris avec une valeur propre double ;</label></p></li>
+<li><p><label><input type="checkbox" />choisir un actionneur ou un capteur en testant chaque colonne de B ou ligne de C ;</label></p></li>
+<li><p><label><input type="checkbox" />relier une simplification pôle/zéro de H(p) à une perte de commandabilité ou d'observabilité ;</label></p></li>
+<li><p><label><input type="checkbox" />écrire les formes canoniques commandable et observable d'une FT ;</label></p></li>
+<li><p><label><input type="checkbox" />énoncer Wonham et dire pourquoi la commandabilité conditionne le placement de pôles.</label></p></li>
+</ul>
+<p><strong>Matlab (TDAO)</strong> : ctrb(A, B) et obsv(A, C) construisent 𝒞 et 𝒪 ; rank(…) donne leur rang ; eig(A) donne les pôles ; minreal(sys) supprime les modes non commandables ou non observables ; place / acker calculent K pour un placement de pôles.</p>
+</div></article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../cds-modelisation/"><small>Mémo précédent</small>Modélisation et linéarisation</a><a href="../cds-transition/"><small>Mémo suivant</small>Transition, transfert, pôles et zéros</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="cds-commandabilite",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

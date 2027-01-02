@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo MOTD · 3. SQL : agrégats et procédures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#2F6B2F;--tint:#eaf0ea}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+@media screen{.a4{height:auto!important;min-height:1123px}}@media screen and (max-width:840px){.a4{min-height:0}}</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/motd">← Mémos</a><span class="t">3. SQL : agrégats et procédures</span></div></div>
+<main>
+<article class="a4" id="p1" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Méthodes et outils de traitement des données · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 1/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #9D2A6B">SQL : agrégats, GROUP BY et procédures</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 3 · 1/3 · TP MySQL § 10 (vues k à p) et § 11 (procédures stockées)</p>
+</header>
+
+<section style="background: #9D2A6B; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #9D2A6B; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Fonctions d'agrégat</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<colgroup><col style="width: 160px"><col style="width: 230px"><col></colgroup>
+<thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Fonction</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Rôle</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Exemple sur la base du TP</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">COUNT(*)</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Nombre de lignes, NULL compris</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">SELECT COUNT(*) FROM projet</code> → 1 133</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">COUNT(col)</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Lignes où col n'est pas NULL</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">COUNT(duree)</code> → 196</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">COUNT(DISTINCT col)</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Nombre de valeurs différentes</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">COUNT(DISTINCT IT_type)</code> → 8</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">SUM(col)</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Somme, NULL ignorés</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">SUM(cout_total)</code> → 7 764 002 261,08 €</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">AVG(col)</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Moyenne, NULL ignorés</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">AVG(duree)</code> → 33,3 mois, sur les 196 durées</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">MIN(col), MAX(col)</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Plus petite et plus grande valeur, dates comprises</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">MIN(date_validation)</code> → 2010-12-02, <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">MAX</code> → 2022-12-22</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">ROUND(x, n)</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Arrondir à n décimales</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">ROUND(AVG(duree), 1)</code> → 33,3</td></tr>
+</tbody>
+</table></div><p style="margin: 0">Renommer le résultat avec AS : <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">SUM(cout_total) AS cout_cumule</code>. Les vues k à p demandent des noms de colonnes parlants. Sans GROUP BY, une requête avec agrégat rend une seule ligne.</p>
+</section>
+<section style="background: #f3e5ed; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #9D2A6B; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">GROUP BY : une ligne par groupe</h2>
+<p style="margin: 0">GROUP BY regroupe les lignes qui ont la même valeur dans une colonne et calcule l'agrégat pour chaque groupe.</p><div style="display: flex; gap: 10px; align-items: flex-start">
+<pre style="flex: 1 1 0; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #ddb4cb; border-radius: 10px; padding: 7px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.28; color: #1F2328; white-space: pre">SELECT IT_type, COUNT(*) AS nb_projets
+FROM projet
+GROUP BY IT_type
+ORDER BY nb_projets DESC;
+-- 8 lignes : DTEE 433, VTF 308, CI 210…</pre>
+<ul style="flex: 1.1 1 0; min-width: 0">
+<li>Toute colonne du SELECT qui n'est pas dans un agrégat doit figurer dans le GROUP BY (sinon erreur 1055 sous MySQL 8).</li>
+<li>On peut grouper sur une table jointe : GROUP BY g.Nom_programme après un JOIN programme g.</li>
+<li>Plusieurs colonnes : GROUP BY Code_dpt, IT_type donne un groupe par couple de valeurs.</li>
+<li>Avec un LEFT JOIN, les lignes sans correspondance forment un groupe NULL.</li>
+</ul>
+</div>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">WHERE ou HAVING ?</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #9D2A6B">WHERE</h3><p style="margin: 0">Filtre les <b>lignes</b>, avant le regroupement. Aucun agrégat possible.</p><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">WHERE YEAR(date_validation) = 2021</code></div>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #9D2A6B">HAVING</h3><p style="margin: 0">Filtre les <b>groupes</b>, après le regroupement, souvent avec un agrégat.</p><span><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">HAVING COUNT(*) &gt; 100</code> → CI, DTEE, VTF</span></div>
+</div><pre style="margin: 0; background: #FFFFFF; border-radius: 10px; padding: 7px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.28; color: #1F2328; white-space: pre">SELECT IT_type, COUNT(*) AS nb_projets
+FROM projet
+WHERE YEAR(date_validation) = 2021      -- 1. on garde les projets de 2021
+GROUP BY IT_type                        -- 2. un groupe par type
+HAVING COUNT(*) &gt; 10;                   -- 3. on garde les groupes de plus de 10 projets
+-- 2 lignes : CI 31, DTIGA 32</pre><p style="margin: 0">Ordre d'exécution : FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.</p>
+</section>
+
+
+
+</article>
+<article class="a4" id="p2" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Méthodes et outils de traitement des données · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 2/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #9D2A6B">SQL : agrégats, GROUP BY et procédures</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 3 · 2/3 · Procédures stockées</p>
+</header>
+
+<section style="background: #f3e5ed; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #9D2A6B; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Procédures stockées</h2>
+<p style="margin: 0">Une procédure stockée est une suite d'instructions SQL enregistrée dans la base sous un nom. Contrairement à une requête, elle reste après la session ; on l'appelle par son nom, avec des paramètres.</p><div style="display: flex; gap: 10px; align-items: flex-start">
+<pre style="flex: 1 1 0; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #ddb4cb; border-radius: 10px; padding: 7px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.28; color: #1F2328; white-space: pre">CREATE PROCEDURE proc_test
+  (IN id VARCHAR(7))
+BEGIN
+  SELECT * FROM partenaire
+  WHERE ID_partenaire = id;
+END
+-- l'exécuter :
+CALL proc_test('PART1');</pre>
+<div style="flex: 1.1 1 0; min-width: 0; background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #9D2A6B">Dans Workbench (exemple du TP)</h3><ol>
+<li>Clic droit sur Stored Procedures, puis Create Stored Procedure.</li>
+<li>Remplacer new_procedure par le nom et mettre les paramètres entre les parenthèses.</li>
+<li>Écrire le code entre BEGIN et END, avec un « ; » après chaque instruction.</li>
+<li>Apply, Apply, puis Finish. La procédure apparaît sous Stored Procedures ; l'éclair l'exécute et demande les paramètres.</li>
+</ol></div>
+</div>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Syntaxe utile pour les procédures</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<colgroup><col style="width: 130px"><col style="width: 330px"><col></colgroup>
+<thead><tr><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Besoin</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">Syntaxe</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #ddb4cb; color: #1F2328">À savoir</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Paramètre d'entrée</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">IN p_nom VARCHAR(50)</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Même type que la colonne comparée ; plusieurs paramètres séparés par des virgules</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Date saisie</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">IN p_date DATE</code>, puis <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">YEAR(p_date)</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Saisir la date au format 'AAAA-MM-JJ'</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Recherche partielle</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">WHERE Nom_projet LIKE CONCAT('%', p_nom, '%')</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Retrouve BH2 en tapant BH</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Insérer une ligne</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">INSERT INTO projet (ID_projet, Nom_projet, duree) VALUES (p_id, p_nom, p_duree);</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Colonnes non citées : NULL ; les clés étrangères doivent exister</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Modifier une ligne</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">UPDATE projet SET duree = p_duree WHERE Nom_projet = p_nom;</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Toujours un WHERE, sinon toute la table change</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Variable locale</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">DECLARE v_total DECIMAL(14,2);</code> <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">SELECT SUM(cout_total) INTO v_total FROM projet;</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">DECLARE se place juste après BEGIN</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Supprimer, recréer</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">DROP PROCEDURE IF EXISTS proc_test;</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Ou clic droit, Alter Stored Procedure</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Écrire dans un onglet SQL</td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">DELIMITER $$</code> … <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">END $$</code> puis <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">DELIMITER ;</code></td><td style="padding: 3px 8px; border-top: 1px solid #ddb4cb; vertical-align: top; color: #1F2328">Inutile dans l'éditeur de procédure de Workbench</td></tr>
+</tbody>
+</table></div>
+</section>
+
+
+
+</article>
+<article class="a4" id="p3" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Méthodes et outils de traitement des données · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 3/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #9D2A6B">SQL : agrégats, GROUP BY et procédures</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 3 · 3/3 · Pièges et TP à refaire</p>
+</header>
+
+<section style="background: #FFFFFF; border: 2px solid #9D2A6B; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; color: #9D2A6B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pièges</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px">
+<span>• Un agrégat dans WHERE : erreur, il va dans HAVING.</span>
+<span>• COUNT(col) ignore les NULL : COUNT(duree) = 196 mais COUNT(*) = 1 133.</span>
+<span>• Paramètre nommé comme une colonne : WHERE Nom_projet = Nom_projet est toujours vrai. Préfixer : p_nom.</span>
+<span>• Projets « éventuellement » sans partenaire : LEFT JOIN vers associer et partenaire, sinon ils disparaissent.</span>
+<span>• Noms en double dans la base (ACDC, DIVA, IBIS) : une recherche par nom peut rendre 2 projets.</span>
+<span>• INSERT : erreur 1452 si le programme, le type, la thématique ou la commune saisis n'existent pas.</span>
+<span>• Erreur 1175 (safe update de Workbench) : UPDATE dont le WHERE n'utilise pas de clé. Passer par ID_projet ou SET SQL_SAFE_UPDATES = 0;</span>
+<span>• Oublier un « ; » entre deux instructions du BEGIN … END.</span>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #9D2A6B; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #9D2A6B; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span><h2 style="margin: 0; background: #9D2A6B; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">TP à refaire : TP MySQL, vues k à p et procédures a à e</h2><span style="color: #57606A">Résultats attendus</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px"><span style="font-weight: 600">Vues</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">k</b><span>1 959 689 046,82 €</span></span><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">l</b><span>10 lignes</span></span><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">m</b><span>106</span></span><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">n</b><span>98 lignes</span></span><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">o</b><span>82 lignes</span></span><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">p</b><span>7 339 333,10 €</span></span></div></div><div style="display: flex; flex-direction: column; gap: 5px"><span style="font-weight: 600">Procédures</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">a</b><span>ATOLL → 4 lignes, BH2 → 1 ligne</span></span><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">b</b><span>2021-06-15 → 609 164 647 €</span></span><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">c</b><span>92 → 106 lignes</span></span><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">d</b><span>1 134 projets après l'ajout</span></span><span style="background: #f3e5ed; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #9D2A6B">e</b></span></div></div><p style="margin: 0; color: #57606A">Après d, supprimer la ligne ajoutée (P1134).</p>
+</section>
+
+
+
+</article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../motd-sql/"><small>Mémo précédent</small>2. SQL : SELECT, WHERE et jointures</a><a href="../motd-vba/"><small>Mémo suivant</small>4. VBA : syntaxe et boucles</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="motd-agregats",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

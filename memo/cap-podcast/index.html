@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo Capteurs · Podcast de révision : le script</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#00607A;--tint:#e6eff2}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+
+.doc{width:min(100% - 24px,860px);background:#fff;border-radius:26px;padding:34px 44px 40px;font-size:16px;line-height:1.6;box-shadow:0 2px 14px rgba(28,43,74,.1);overflow-wrap:break-word}
+.doc h1{font:700 30px/1.15 Poppins,sans-serif;color:var(--acc);margin:0 0 6px;text-wrap:balance}.doc .kk{font-weight:600;color:#57606a;margin:0 0 8px;font-size:14px}
+.doc h2{font:600 21px/1.25 Poppins,sans-serif;color:var(--acc);margin:38px 0 10px;padding-top:16px;border-top:2px solid #e6eaf0;scroll-margin-top:76px}.doc h3{font:600 17px/1.3 Poppins,sans-serif;margin:26px 0 8px}.doc h4{margin:20px 0 6px}
+.doc p,.doc ul,.doc ol{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px}.doc li{margin:0 0 6px}.doc li>p{margin:0 0 6px}.doc img{max-width:100%;height:auto;display:block;margin:12px auto}
+.doc .tw{overflow-x:auto;margin:0 0 16px;border:1px solid #dfe4ec;border-radius:14px}.doc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}.doc th,.doc td{padding:9px 12px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;min-width:84px}.doc tr:last-child td{border-bottom:0}.doc thead th{background:var(--tint);color:var(--acc);font-weight:600}
+.doc pre{background:#f3f5f9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}.doc code{font-family:"JetBrains Mono",monospace;font-size:.9em}.doc .eq,.doc .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}.doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.doc input[type=checkbox]{margin:0 8px 0 0;width:16px;height:16px;accent-color:var(--acc)}.doc li:has(>input),.doc li:has(>p>input),.doc li:has(>label){list-style:none;margin-left:-20px}
+.som{background:var(--tint);border-radius:16px;margin:18px 0}.som summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--acc)}.som ol{list-style:none;margin:0;padding:0 18px 12px}.som li{margin:0}.som a{display:block;padding:7px 0;color:#1f2328}
+@media(max-width:840px){.doc{width:100%;border-radius:0;padding:22px 16px 28px}.doc h1{font-size:25px}.doc h2{font-size:19px}}
+@media print{.doc{width:auto;box-shadow:none;padding:0;border-radius:0}.som{display:none}@page{margin:14mm}}
+</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/cap">← Mémos</a><span class="t">Podcast de révision : le script</span></div></div>
+<main>
+<article class="doc"><p class="kk">Capteurs · Révision d&#x27;examen</p><h1>Podcast de révision : le script</h1><details class="som"><summary>Sommaire</summary><ol><li><a href="#p1">Générique</a></li><li><a href="#p2">Segment 1 — La chaîne de mesure</a></li><li><a href="#p3">Segment 2 — Caractéristiques et thermistance CTN</a></li><li><a href="#p4">Segment 3 — Conditionnement : diviseur, pont, AOP</a></li><li><a href="#p5">Segment 4 — Numérisation et résolution</a></li><li><a href="#p6">Segment 5 — Erreurs, incertitudes et filtrage</a></li><li><a href="#p7">Quiz éclair et conclusion</a></li></ol></details>
+<div><p>Script d&#39;environ 25 minutes à lire à deux voix pour réviser Capteurs. <strong>Léa</strong> explique, <strong>Hugo</strong> pose les questions qu&#39;on se pose en TD. Sources : cours 1 à 8, TD1 à TD6 et leur corrigé.</p>
+<h2 id="p1">Générique</h2>
+<p><strong>Léa :</strong> Bonjour à tous, et bienvenue dans ce podcast de révision de Capteurs, troisième année. On fait le tour du programme en un épisode.</p>
+<p><strong>Hugo :</strong> Et moi, je suis là pour poser les questions bêtes. Enfin, celles que tout le monde se pose en TD sans oser lever la main.</p>
+<p><strong>Léa :</strong> Ce sont souvent les meilleures. Le plan, en cinq parties : d&#39;abord la chaîne de mesure et le vocabulaire. Ensuite les caractéristiques d&#39;un capteur, avec la thermistance CTN. Puis le conditionnement : pont de Wheatstone et amplificateurs. Quatrième partie, la numérisation. Et pour finir, les erreurs, les incertitudes et le filtrage numérique.</p>
+<p><strong>Hugo :</strong> Et un quiz éclair à la fin ?</p>
+<p><strong>Léa :</strong> Un quiz éclair à la fin. Allez, on y va.</p>
+<h2 id="p2">Segment 1 — La chaîne de mesure</h2>
+<p><strong>Hugo :</strong> On commence par la base. C&#39;est quoi, exactement, une chaîne de mesure ?</p>
+<p><strong>Léa :</strong> C&#39;est tout ce qui se passe entre la grandeur physique que tu veux connaître et le nombre que tu lis à la fin. La grandeur physique, on l&#39;appelle le <strong>mesurande</strong> : un effort, une masse, une température.</p>
+<p><strong>Hugo :</strong> Et ensuite ?</p>
+<p><strong>Léa :</strong> Quatre blocs. Un : le <strong>capteur</strong>, qui transforme le mesurande en grandeur électrique, une résistance, une tension ou un courant. Deux : le <strong>conditionnement</strong>, qui met ce signal en forme, par exemple un pont ou un amplificateur. Trois : le <strong>CAN</strong>, qui convertit la tension en nombre. Quatre : le <strong>traitement</strong>, qui recalcule la grandeur physique et l&#39;affiche.</p>
+<p><strong>Hugo :</strong> Dans le TD1, on demande de faire un schéma. Il y a un piège ?</p>
+<p><strong>Léa :</strong> Oui : il faut <strong>nommer chaque signal</strong> entre deux blocs. Pas juste dessiner des boîtes. Dans l&#39;exercice 1, l&#39;effort F, de 0 à 10 kilonewtons, entre dans les jauges qui donnent 20 millivolts par kilonewton. Donc vc va de 0 à 200 millivolts. L&#39;ampli multiplie par 20 : va va de 0 à 4 volts. Et le CAN 10 bits sort un code N entre 0 et 819.</p>
+<p><strong>Hugo :</strong> Pourquoi 819 et pas 1023 ?</p>
+<p><strong>Léa :</strong> Parce que la pleine échelle du CAN est de 5 volts et qu&#39;on n&#39;arrive qu&#39;à 4 volts. On n&#39;utilise que 80 % de l&#39;échelle. Avec un gain de 25 au lieu de 20, on arriverait pile à 5 volts.</p>
+<p><strong>Hugo :</strong> Et l&#39;exercice 3, avec la surface de la pièce ?</p>
+<p><strong>Léa :</strong> C&#39;est le piège classique. La surface n&#39;est <strong>jamais mesurée directement</strong>. C&#39;est une grandeur dérivée. On mesure la longueur et la largeur avec deux télémètres, donc deux chaînes en parallèle, et on calcule S égale L fois l à la fin.</p>
+<p><strong>Hugo :</strong> Dernière question vocabulaire : capteur actif ou passif ?</p>
+<p><strong>Léa :</strong> Un capteur <strong>actif</strong> produit lui-même un signal électrique, comme un thermocouple. Un capteur <strong>passif</strong>, c&#39;est une de ses propriétés qui varie, par exemple sa résistance. Il faut donc l&#39;<strong>alimenter</strong>. La thermistance, la jauge de déformation et la Pt100 sont passives.</p>
+<p><strong>Hugo :</strong> Et analogique contre numérique ?</p>
+<p><strong>Léa :</strong> Analogique : le signal varie de façon continue. Numérique : il ne prend que des valeurs discrètes, codées en binaire. Une thermistance est analogique.</p>
+<h2 id="p3">Segment 2 — Caractéristiques et thermistance CTN</h2>
+<p><strong>Hugo :</strong> Deuxième partie. Quand on dit « caractéristiques d&#39;un capteur », il faut retenir quoi ?</p>
+<p><strong>Léa :</strong> Trois mots surtout. L&#39;<strong>étendue de mesure</strong> : la plage du mesurande que le capteur sait mesurer. La <strong>sensibilité</strong> : de combien la sortie bouge quand le mesurande bouge, S égale delta s sur delta m. Et la <strong>linéarité</strong> : est-ce que la sortie est une droite du mesurande.</p>
+<p><strong>Hugo :</strong> La sensibilité, elle a une unité ?</p>
+<p><strong>Léa :</strong> Toujours. Des millivolts par kilonewton, des ohms par degré. Et attention : elle n&#39;est constante que si le capteur est linéaire. Sinon, on donne la sensibilité <strong>en un point</strong>.</p>
+<p><strong>Hugo :</strong> Ce qui nous amène à la thermistance du TD2.</p>
+<p><strong>Léa :</strong> Exactement. Une CTN, c&#39;est une résistance qui <strong>diminue</strong> quand la température augmente, d&#39;où « coefficient de température négatif ». Sa loi : R égale R zéro fois exponentielle de B fois, entre parenthèses, un sur T moins un sur T zéro.</p>
+<p><strong>Hugo :</strong> Et T, en degrés Celsius ?</p>
+<p><strong>Léa :</strong> Jamais ! Toujours en <strong>kelvins</strong> dans cette formule. C&#39;est d&#39;ailleurs la question 1 du TD2 : le degré Celsius n&#39;est pas une unité de base du SI, c&#39;est le kelvin.</p>
+<p><strong>Hugo :</strong> Comment on trouve B avec deux mesures ?</p>
+<p><strong>Léa :</strong> On fait le <strong>rapport</strong> des deux résistances, R zéro disparaît, on prend le logarithme népérien et on isole B. Avec 998,2 ohms à 0 degré et 315,7 ohms à 50 degrés, on trouve B environ égal à <strong>2 032 kelvins</strong>.</p>
+<p><strong>Hugo :</strong> Et la régression des questions 10 à 12 ?</p>
+<p><strong>Léa :</strong> L&#39;astuce, c&#39;est de linéariser. Si on prend le ln des deux côtés, on obtient ln R égale A plus B sur T. Donc si on trace ln R en fonction de <strong>un sur T</strong>, on a une droite. La pente, c&#39;est B : on trouve environ 2 020 kelvins, avec un coefficient de corrélation de 0,9995.</p>
+<p><strong>Hugo :</strong> C&#39;est quasiment pareil que la méthode à deux points.</p>
+<p><strong>Léa :</strong> 0,6 % d&#39;écart. Mais la régression est plus fiable, elle utilise onze points au lieu de deux.</p>
+<p><strong>Hugo :</strong> Et la sensibilité de la CTN ?</p>
+<p><strong>Léa :</strong> C&#39;est la dérivée : S égale moins B sur T au carré, fois R. Elle est <strong>négative</strong> et elle change énormément avec la température. Sur les mesures du TD2, environ moins 14 ohms par degré à 20 degrés, et moins 6,6 à 50 degrés.</p>
+<p><strong>Hugo :</strong> Donc pas linéaire du tout.</p>
+<p><strong>Léa :</strong> Pas du tout. C&#39;est la conclusion du TD2 : on ne peut pas utiliser une thermistance <strong>sans correction</strong>, que ce soit par logiciel ou par le montage. À l&#39;opposé, la sonde <strong>Pt100</strong> est en platine, vaut 100 ohms à 0 degré, et elle est presque linéaire : environ plus 0,385 ohm par degré.</p>
+<h2 id="p4">Segment 3 — Conditionnement : diviseur, pont, AOP</h2>
+<p><strong>Hugo :</strong> Une thermistance ou une jauge, ça donne une résistance. Mais un CAN, ça lit une tension. Comment on passe de l&#39;un à l&#39;autre ?</p>
+<p><strong>Léa :</strong> C&#39;est le rôle du <strong>conditionnement</strong>. Le montage le plus simple, c&#39;est le <strong>diviseur de tension</strong> : deux résistances en série sous une tension E. La tension aux bornes de celle du bas vaut E fois R2 sur R1 plus R2.</p>
+<p><strong>Hugo :</strong> Ça marche toujours ?</p>
+<p><strong>Léa :</strong> À une condition : que la sortie soit <strong>à vide</strong>, qu&#39;aucun courant ne parte vers l&#39;appareil de mesure. C&#39;est le cas avec l&#39;entrée d&#39;une Arduino ou d&#39;un ampli. Dans le TD4, la CTN de 6 800 ohms est en série avec 1 900 ohms sous 5 volts. À 25 degrés, on lit environ 3,91 volts. Et pour remonter à la résistance, on inverse la formule.</p>
+<p><strong>Hugo :</strong> Et le fameux pont de Wheatstone ?</p>
+<p><strong>Léa :</strong> C&#39;est deux diviseurs côte à côte, et on mesure la <strong>différence</strong> entre leurs deux sorties. Quand toutes les résistances sont égales, les deux sorties valent E sur 2, et la différence est nulle : le pont est <strong>équilibré</strong>. C&#39;est la question 1 du TD6 : quatre fois 150 ohms sous 5 volts, 2,5 volts de chaque côté, e égale zéro.</p>
+<p><strong>Hugo :</strong> Pourquoi c&#39;est mieux qu&#39;un simple diviseur ?</p>
+<p><strong>Léa :</strong> Parce qu&#39;on ne mesure que la <strong>variation</strong>. Sans effort, on lit zéro, et toute la tension de sortie vient de delta R. Il y a trois montages à connaître. Le <strong>quart de pont</strong>, avec une seule jauge : la sortie vaut environ E fois delta R sur 4 R zéro, et ce n&#39;est qu&#39;une approximation, valable si delta R est petit devant R zéro. Le <strong>demi-pont</strong>, avec deux jauges : E fois delta R sur 2 R zéro. Et le <strong>pont complet</strong>, avec quatre jauges : E fois delta R sur R zéro, exactement, sans approximation.</p>
+<p><strong>Hugo :</strong> Quatre fois plus sensible que le quart de pont, et linéaire.</p>
+<p><strong>Léa :</strong> Voilà. Dans le TD6, delta R vaut 0,03 ohm par newton fois 20 newtons, soit 0,6 ohm. Donc e égale 5 fois 0,6 sur 150 : <strong>20 millivolts</strong>.</p>
+<p><strong>Hugo :</strong> Et où on colle les jauges sur la pièce ?</p>
+<p><strong>Léa :</strong> Une jauge en <strong>traction</strong> s&#39;allonge et sa résistance augmente. En <strong>compression</strong>, elle diminue. Sur une poutre en flexion, on met les jauges R plus delta R sur la face tendue, et les R moins delta R sur la face comprimée. Règle d&#39;or : deux jauges qui varient dans le même sens vont sur des <strong>bras opposés</strong> du pont, pour que leurs effets s&#39;additionnent.</p>
+<p><strong>Hugo :</strong> Reste l&#39;amplification. Les 20 millivolts, c&#39;est trop petit pour le CAN.</p>
+<p><strong>Léa :</strong> D&#39;où l&#39;<strong>AOP</strong>. Idéal, en régime linéaire : aucun courant n&#39;entre, et V plus égale V moins. Dans le TD3, on met deux <strong>suiveurs</strong> pour recopier les tensions du pont sans le charger, puis un <strong>soustracteur</strong> : Vs égale R2 sur R1 fois V2 moins V1.</p>
+<p><strong>Hugo :</strong> Et comment on choisit le gain ?</p>
+<p><strong>Léa :</strong> On veut que la sortie maximale du capteur arrive pile à la <strong>pleine échelle du CAN</strong>. Dans le TD3 : 5 volts divisé par 25 millivolts, un gain de 200, par exemple R1 égale 500 ohms et R2 égale 100 kilo-ohms. Dans le TD6 : 2 volts sur 20 millivolts, un gain de 100. Et si c&#39;est un montage inverseur, on n&#39;oublie pas le <strong>signe moins</strong>.</p>
+<h2 id="p5">Segment 4 — Numérisation et résolution</h2>
+<p><strong>Hugo :</strong> Quatrième partie, le CAN. Qu&#39;est-ce qu&#39;il fait, concrètement ?</p>
+<p><strong>Léa :</strong> Trois étapes. L&#39;<strong>échantillonnage</strong> : on prélève la tension à intervalles réguliers, toutes les Tₑ. Le <strong>blocage</strong> : on maintient la valeur le temps de la convertir. Et le <strong>codage</strong> : on associe un mot binaire à chaque échantillon.</p>
+<p><strong>Hugo :</strong> Et la notion clé, c&#39;est le quantum ?</p>
+<p><strong>Léa :</strong> Oui. Le <strong>quantum</strong> q, c&#39;est la plus petite variation de tension que le CAN distingue : la pleine échelle divisée par 2 puissance n. Pour un CAN 10 bits sous 5 volts : 5 sur 1 024, soit <strong>4,88 millivolts</strong>. À retenir par cœur, il tombe dans presque tous les TD.</p>
+<p><strong>Hugo :</strong> Et pour passer du quantum à une résolution en newtons ou en degrés ?</p>
+<p><strong>Léa :</strong> C&#39;est la méthode la plus rentable du partiel. Un : calculer q. Deux : calculer la sensibilité de toute la chaîne avant le CAN, c&#39;est le <strong>produit</strong> des sensibilités des blocs. Trois : diviser q par cette sensibilité. Exemple, TD1 exercice 1 : 20 millivolts par kilonewton fois un gain de 20, ça fait 400 millivolts par kilonewton. 4,88 divisé par 400 : une résolution de <strong>12,2 newtons</strong>.</p>
+<p><strong>Hugo :</strong> Et pour les autres TD ?</p>
+<p><strong>Léa :</strong> Avec les télémètres du TD1 exercice 3, 12,2 millimètres par axe. Pour la sonde de Pitot du TD3, 19,5 pascals. Et pour la CTN sur l&#39;Arduino du TD4, environ 0,15 degré à 25 degrés, mais ça change avec la température, parce que la CTN n&#39;est pas linéaire.</p>
+<p><strong>Hugo :</strong> Sur l&#39;Arduino, analogRead renvoie des volts ?</p>
+<p><strong>Léa :</strong> Non, et c&#39;est un piège : il renvoie un <strong>code entier</strong> de 0 à 1 023, sans unité. Pour avoir des volts, on multiplie par 5 sur 1 023. Ensuite on remonte à la résistance avec le diviseur inversé, puis à la température avec la loi de la CTN inversée.</p>
+<p><strong>Hugo :</strong> Et l&#39;échantillonnage, il y a une règle ?</p>
+<p><strong>Léa :</strong> Le <strong>théorème de Shannon</strong> : la fréquence d&#39;échantillonnage doit être au moins le double de la fréquence maximale du signal. Fₑ sur 2, c&#39;est la fréquence de Nyquist. Si on échantillonne trop lentement, il y a <strong>repliement</strong> : un signal rapide ressemble à un signal lent, et l&#39;information est perdue. D&#39;où un filtre passe-bas <strong>avant</strong> le CAN.</p>
+<p><strong>Hugo :</strong> Dernière chose sur le TD1 exercice 2, la carte NI6009 réglée en plus ou moins 10 volts ?</p>
+<p><strong>Léa :</strong> Le signal ne va que de 0 à 5 volts, donc on n&#39;utilise qu&#39;un quart de la plage. On perd environ <strong>deux bits</strong> de résolution. Il vaut mieux régler la carte sur une plage adaptée au signal.</p>
+<h2 id="p6">Segment 5 — Erreurs, incertitudes et filtrage</h2>
+<p><strong>Hugo :</strong> Dernière partie, les erreurs. Il y a deux familles, c&#39;est ça ?</p>
+<p><strong>Léa :</strong> Oui. Une erreur <strong>systématique</strong> est prévisible : c&#39;est le même écart à chaque mesure. Décalage du zéro, erreur sur la sensibilité, vieillissement de l&#39;appareil. Elle <strong>se corrige</strong>, par étalonnage du gain et de l&#39;offset. Une erreur <strong>aléatoire</strong>, elle, change d&#39;une mesure à l&#39;autre : erreur de lecture, signaux parasites. Elle <strong>s&#39;évalue</strong> avec une incertitude, et se réduit en moyennant ou en filtrant.</p>
+<p><strong>Hugo :</strong> C&#39;est l&#39;exercice 1 du TD5. Et juste, fidèle, précis ?</p>
+<p><strong>Léa :</strong> <strong>Juste</strong> : la moyenne est proche de la valeur vraie. <strong>Fidèle</strong> : les mesures sont peu dispersées, l&#39;écart-type est faible. <strong>Précis</strong> : les deux à la fois. Dans le TD4, la thermistance et la RTD ont la même moyenne, 22,34 degrés, mais la RTD a un écart-type de 0,18 contre 0,30. Elle est donc plus fidèle, et plus précise.</p>
+<p><strong>Hugo :</strong> Et l&#39;écart-type, on divise par n ou par n moins 1 ?</p>
+<p><strong>Léa :</strong> Par <strong>n moins 1</strong>, c&#39;est un échantillon de mesures. Et moyenne plus ou moins deux écarts-types, ça couvre environ 95 % des mesures.</p>
+<p><strong>Hugo :</strong> Passons à la propagation des incertitudes. Il y a une règle simple ?</p>
+<p><strong>Léa :</strong> Trois règles. Dans une <strong>somme</strong>, les incertitudes <strong>absolues</strong> s&#39;ajoutent. Dans un <strong>produit ou un quotient</strong>, ce sont les incertitudes <strong>relatives</strong> qui s&#39;ajoutent. Et une <strong>puissance n</strong> multiplie l&#39;incertitude relative par n.</p>
+<p><strong>Hugo :</strong> Application, TD5 exercice 2 ?</p>
+<p><strong>Léa :</strong> W égale R fois I au carré fois t, soit 5,1 fois 2,2 au carré fois 60 : environ 1 481 joules. Incertitude relative : 0,1 sur 5,1, plus <strong>deux fois</strong> 0,1 sur 2,2 à cause du carré, plus 0,1 sur 60. Environ 11 %. On arrondit l&#39;incertitude à un chiffre significatif : W égale 1,5 plus ou moins 0,2 fois 10 puissance 3 joules.</p>
+<p><strong>Hugo :</strong> Et le pendule de l&#39;exercice 3 ?</p>
+<p><strong>Léa :</strong> Delta g sur g égale delta L sur L plus deux fois delta T sur T. La méthode est classique. Mais attention, avec les données de l&#39;énoncé, on trouve g autour de 50 mètres par seconde carrée, ce qui est physiquement impossible. Un pendule d&#39;un mètre a une période d&#39;environ 2 secondes. Si ça tombe, montre la méthode et signale l&#39;incohérence.</p>
+<p><strong>Hugo :</strong> Pour finir, le filtrage numérique, le chapitre en autonomie.</p>
+<p><strong>Léa :</strong> Un filtre numérique calcule chaque sortie y de n à partir des entrées, avec une <strong>équation de récurrence</strong>. S&#39;il n&#39;utilise que les entrées présentes et passées, c&#39;est un filtre <strong>RIF</strong>, à réponse impulsionnelle finie : la moyenne glissante en est un. S&#39;il réutilise aussi les sorties passées, c&#39;est un filtre <strong>RII</strong>, à réponse impulsionnelle infinie.</p>
+<p><strong>Hugo :</strong> Et pourquoi numérique plutôt qu&#39;un circuit RC ?</p>
+<p><strong>Léa :</strong> Répétabilité, pas de vieillissement des composants, et on change de filtre en changeant juste le programme. La limite : tout doit tenir dans une période d&#39;échantillonnage, conversion, calcul et mise à jour de la mémoire. Et dans l&#39;activité Filtration, retiens qu&#39;une moyenne glissante sur N valeurs lisse d&#39;autant plus que N est grand, mais elle introduit un <strong>retard</strong> ; la médiane, elle, élimine bien les valeurs aberrantes.</p>
+<h2 id="p7">Quiz éclair et conclusion</h2>
+<p><strong>Léa :</strong> Quiz éclair ! Je pose, tu réponds vite. Le quantum d&#39;un CAN 10 bits sous 5 volts ?</p>
+<p><strong>Hugo :</strong> 4,88 millivolts.</p>
+<p><strong>Léa :</strong> Une CTN, sa résistance monte ou descend quand il fait plus chaud ?</p>
+<p><strong>Hugo :</strong> Elle descend. Coefficient de température négatif.</p>
+<p><strong>Léa :</strong> Dans la loi de la CTN, la température est en ?</p>
+<p><strong>Hugo :</strong> En kelvins, toujours.</p>
+<p><strong>Léa :</strong> La sortie d&#39;un pont complet ?</p>
+<p><strong>Hugo :</strong> E fois delta R sur R zéro. Linéaire, sans approximation.</p>
+<p><strong>Léa :</strong> Un décalage du zéro, erreur systématique ou aléatoire ?</p>
+<p><strong>Hugo :</strong> Systématique. Ça se corrige par étalonnage.</p>
+<p><strong>Léa :</strong> Incertitude relative de I au carré ?</p>
+<p><strong>Hugo :</strong> Deux fois delta I sur I.</p>
+<p><strong>Léa :</strong> La surface d&#39;une pièce, mesurée directement ?</p>
+<p><strong>Hugo :</strong> Jamais : c&#39;est une grandeur dérivée, on calcule L fois l.</p>
+<p><strong>Léa :</strong> Shannon ?</p>
+<p><strong>Hugo :</strong> Fₑ supérieure ou égale à deux fois F max.</p>
+<p><strong>Léa :</strong> Sans faute. Pour conclure, les trois réflexes du jour de l&#39;examen. Un : toujours donner une <strong>unité</strong>, surtout pour une sensibilité ou une pente. Deux : sur un schéma de chaîne, <strong>nommer chaque signal</strong> avec sa plage. Trois : pour une résolution, <strong>quantum divisé par la sensibilité de la chaîne</strong>.</p>
+<p><strong>Hugo :</strong> Et si on bloque sur une formule, on rouvre la fiche de rappel et le corrigé des TD.</p>
+<p><strong>Léa :</strong> Exactement. Bon courage pour le 28, et à bientôt !</p>
+</div></article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../cap-blancs/"><small>Mémo précédent</small>Cinq sujets blancs corrigés</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="cap-podcast",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

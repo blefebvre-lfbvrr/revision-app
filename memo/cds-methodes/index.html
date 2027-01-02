@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo CdS · Méthodes des exercices : TD1 et TD2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../../app/katex/katex.min.css">
+<style>:root{--acc:#1F5F99;--tint:#e9eff5}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+
+.doc{width:min(100% - 24px,860px);background:#fff;border-radius:26px;padding:34px 44px 40px;font-size:16px;line-height:1.6;box-shadow:0 2px 14px rgba(28,43,74,.1);overflow-wrap:break-word}
+.doc h1{font:700 30px/1.15 Poppins,sans-serif;color:var(--acc);margin:0 0 6px;text-wrap:balance}.doc .kk{font-weight:600;color:#57606a;margin:0 0 8px;font-size:14px}
+.doc h2{font:600 21px/1.25 Poppins,sans-serif;color:var(--acc);margin:38px 0 10px;padding-top:16px;border-top:2px solid #e6eaf0;scroll-margin-top:76px}.doc h3{font:600 17px/1.3 Poppins,sans-serif;margin:26px 0 8px}.doc h4{margin:20px 0 6px}
+.doc p,.doc ul,.doc ol{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px}.doc li{margin:0 0 6px}.doc li>p{margin:0 0 6px}.doc img{max-width:100%;height:auto;display:block;margin:12px auto}
+.doc .tw{overflow-x:auto;margin:0 0 16px;border:1px solid #dfe4ec;border-radius:14px}.doc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}.doc th,.doc td{padding:9px 12px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;min-width:84px}.doc tr:last-child td{border-bottom:0}.doc thead th{background:var(--tint);color:var(--acc);font-weight:600}
+.doc pre{background:#f3f5f9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}.doc code{font-family:"JetBrains Mono",monospace;font-size:.9em}.doc .eq,.doc .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}.doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.doc input[type=checkbox]{margin:0 8px 0 0;width:16px;height:16px;accent-color:var(--acc)}.doc li:has(>input),.doc li:has(>p>input),.doc li:has(>label){list-style:none;margin-left:-20px}
+.som{background:var(--tint);border-radius:16px;margin:18px 0}.som summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--acc)}.som ol{list-style:none;margin:0;padding:0 18px 12px}.som li{margin:0}.som a{display:block;padding:7px 0;color:#1f2328}
+@media(max-width:840px){.doc{width:100%;border-radius:0;padding:22px 16px 28px}.doc h1{font-size:25px}.doc h2{font-size:19px}}
+@media print{.doc{width:auto;box-shadow:none;padding:0;border-radius:0}.som{display:none}@page{margin:14mm}}
+</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/cds">← Mémos</a><span class="t">Méthodes des exercices : TD1 et TD2</span></div></div>
+<main>
+<article class="doc"><p class="kk">Commande des systèmes · Chapitre 1 · Représentation d&#x27;état</p><h1>Méthodes des exercices : TD1 et TD2</h1><details class="som"><summary>Sommaire</summary><ol><li><a href="#p1">Ce qui est au programme</a></li><li><a href="#p2">Boîte à outils : fiche de révision du chapitre 1</a></li><li><a href="#p3">TD1 · Exercice 1 : servomoteur du pendule inversé</a></li><li><a href="#p4">TD1 · Exercice 2 : générateur piézoélectrique</a></li><li><a href="#p5">TD1 · Exercice 3 : linéarisation du birotor</a></li><li><a href="#p6">TD1 · Exercice 4 : suspension magnétique (partiel 2020)</a></li><li><a href="#p7">TD2 · Exercice 1 : commandabilité et observabilité</a></li><li><a href="#p8">TD2 · Exercice 2 : pôles commandables et observables</a></li><li><a href="#p9">TD2 · Exercice 3 : satellite</a></li><li><a href="#p10">TD2 · Exercice 4 : avion, choix d&#39;actionneurs</a></li><li><a href="#p11">TD2 · Exercice 5 : réalisations d&#39;une fonction de transfert</a></li><li><a href="#p12">TD2 · Exercice 6 : commande modale</a></li><li><a href="#p13">TD2 · Exercice 7 : placement de pôles et équivalence PD</a></li><li><a href="#p14">TD2 · Exercice 8 : grue</a></li><li><a href="#p15">TD2 · Exercices 9 et 10 : préparations TDAO</a></li></ol></details>
+<div><h2 id="p1">Ce qui est au programme</h2>
+<p>Le calcul de la matrice de gains K par placement de pôles était au programme du partiel. Le gain de pré-compensation et l&#39;ajout d&#39;intégrateurs ne l&#39;étaient pas. Concrètement, ça retire la fin des exercices 7 et 8 du TD2 :</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Exercice</th>
+<th>Au programme</th>
+<th>Hors programme</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TD1 · 1 à 4</td>
+<td>Tout</td>
+<td>Rien</td>
+</tr>
+<tr>
+<td>TD2 · 1 à 6</td>
+<td>Tout</td>
+<td>Rien</td>
+</tr>
+<tr>
+<td>TD2 · 7</td>
+<td>Q1 et Q2</td>
+<td>Q3 à Q6 (les deux solutions sans erreur statique : pré-compensateur et action intégrale)</td>
+</tr>
+<tr>
+<td>TD2 · 8</td>
+<td>Q1 et Q2 (modélisation)</td>
+<td>Q3 à Q7 (système augmenté, bouclage intégral, robustesse)</td>
+</tr>
+<tr>
+<td>TD2 · 9</td>
+<td>Préparation Q1 à Q4, et le calcul de K de la partie simulation (Q2)</td>
+<td>Le reste de la simulation, qui se fait en TDAO</td>
+</tr>
+<tr>
+<td>TD2 · 10</td>
+<td>Préparation Q1 et Q2 (modèle d&#39;état, choix des pôles)</td>
+<td>L&#39;exigence « pas d&#39;erreur statique », qui demande un intégrateur ou un pré-compensateur</td>
+</tr>
+</tbody></table></div>
+<p>Ce découpage est celui du partiel de novembre. Pour l&#39;examen final, vérifie ce qui est demandé.</p>
+<h2 id="p2">Boîte à outils : fiche de révision du chapitre 1</h2>
+<p>Une fiche par notion, dans l&#39;ordre du cours : ce qu&#39;il faut savoir, la formule, la méthode, puis les pièges. Notations du cours : n états, m entrées, p sorties, A ∈ ℜⁿˣⁿ, B ∈ ℜⁿˣᵐ, C ∈ ℜᵖˣⁿ, D ∈ ℜᵖˣᵐ. La lettre p désigne aussi la variable de Laplace.</p>
+<h3>Outil 1 · Modéliser un système</h3>
+<p><strong>À savoir</strong></p>
+<div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo>˙</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mtext> </mtext><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mi>B</mi><mtext> </mtext><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>C</mi><mtext> </mtext><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mi>D</mi><mtext> </mtext><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\dot x(t) = A\,x(t) + B\,u(t), \qquad y(t) = C\,x(t) + D\,u(t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span></div>
+<ul>
+<li><strong>Variables d&#39;état</strong> : les grandeurs dont une dérivée apparaît. L&#39;ordre n est leur nombre.</li>
+<li><strong>Entrées</strong> : ce qu&#39;on impose de l&#39;extérieur, au second membre (commandes et perturbations).</li>
+<li><strong>Sorties</strong> : ce qu&#39;on mesure ou ce qu&#39;on veut asservir. Pas de choix unique, sauf si l&#39;énoncé fixe un capteur.</li>
+</ul>
+<p><strong>Méthode</strong></p>
+<ol>
+<li>Écris les lois physiques et élimine les grandeurs sans dérivée (f.é.m., couple, force).</li>
+<li>Une équation d&#39;ordre k en q apporte q, q̇, …, jusqu&#39;à la dérivée d&#39;ordre k − 1.</li>
+<li>Résous chaque équation en sa plus haute dérivée, puis remplis A et B ligne par ligne : la ligne i donne ẋi.</li>
+</ol>
+<p><strong>Changement de base</strong></p>
+<p>Avec x = P x̃ (P inversible) : Ã = P⁻¹AP, B̃ = P⁻¹B, C̃ = CP et D̃ = D. Les valeurs propres, H(p), la commandabilité et l&#39;observabilité sont conservées. Permuter l&#39;ordre des états en est un cas particulier.</p>
+<p><strong>Formes particulières</strong></p>
+<ul>
+<li><strong>Modale</strong> : A diagonale, ou forme réduite de Jordan si A n&#39;est pas diagonalisable. Les pôles sont sur la diagonale.</li>
+<li><strong>Compagnon (canonique commandable)</strong> : des 1 au-dessus de la diagonale, la dernière ligne contient l&#39;opposé des coefficients du polynôme caractéristique, et B = [0 … 0 1]ᵀ. Toujours commandable.</li>
+<li><strong>Canonique observable</strong> : la transposée de la précédente (A devient Aᵀ, B devient Cᵀ, C devient Bᵀ). Toujours observable.</li>
+</ul>
+<h3>Outil 2 · Équilibre et linéarisation</h3>
+<p><strong>À savoir</strong></p>
+<ul>
+<li><strong>Point d&#39;équilibre</strong> {xe, ue} : f(xe, ue) = 0, c&#39;est-à-dire que toutes les dérivées des variables d&#39;état sont nulles. Il peut y en avoir plusieurs.</li>
+<li><strong>Linéarisation</strong> : développement de Taylor à l&#39;ordre 1, avec δx et δu les petites variations. Les matrices jacobiennes sont calculées à l&#39;équilibre.</li>
+</ul>
+<div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi><mover accent="true"><mi>x</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>x</mi></mrow></mfrac><mtext> </mtext><mi>δ</mi><mi>x</mi><mo>+</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>u</mi></mrow></mfrac><mtext> </mtext><mi>δ</mi><mi>u</mi><mo separator="true">,</mo><mspace width="2em"/><mi>δ</mi><mi>y</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>g</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>x</mi></mrow></mfrac><mtext> </mtext><mi>δ</mi><mi>x</mi><mo>+</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>g</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>u</mi></mrow></mfrac><mtext> </mtext><mi>δ</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\delta\dot x = \frac{\partial f}{\partial x}\,\delta x + \frac{\partial f}{\partial u}\,\delta u, \qquad \delta y = \frac{\partial g}{\partial x}\,\delta x + \frac{\partial g}{\partial u}\,\delta u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal">x</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal">u</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal">x</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal">u</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord mathnormal">u</span></span></span></span></span></div>
+<p><strong>Méthode</strong></p>
+<ol>
+<li>Annule toutes les dérivées pour trouver {xe, ue}.</li>
+<li>Pour chaque terme non linéaire, dérive par rapport à chaque variable, évalue à l&#39;équilibre, puis multiplie par l&#39;écart.</li>
+<li>Recopie les termes déjà linéaires en remplaçant les variables par leurs écarts.</li>
+</ol>
+<p><strong>Pièges</strong></p>
+<ul>
+<li>Les constantes comme mg disparaissent, car f(xe, ue) = 0. Ce n&#39;est plus vrai autour d&#39;un point de fonctionnement qui n&#39;est pas un équilibre.</li>
+<li>Les TD notent les écarts Δμ, Δi ou z̃, Ω̃ : c&#39;est la même chose que δx.</li>
+<li><strong>Stabilité locale</strong> : si le modèle linéarisé est asymptotiquement stable ou instable, le système non linéaire l&#39;est aussi près de l&#39;équilibre. S&#39;il a un pôle sur l&#39;axe imaginaire, on ne peut pas conclure.</li>
+</ul>
+<h3>Outil 3 · Commandabilité et observabilité</h3>
+<p><strong>À savoir</strong> (critères de Kalman, théorèmes 1 et 2 du cours)</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Commandabilité</th>
+<th>Observabilité</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Question</td>
+<td>Peut-on amener l&#39;état n&#39;importe où avec u ?</td>
+<td>Peut-on retrouver x(t0) à partir de y ?</td>
+</tr>
+<tr>
+<td>Paire testée</td>
+<td>(A, B)</td>
+<td>(A, C)</td>
+</tr>
+<tr>
+<td>Matrice</td>
+<td>𝒞(A, B) = [B ⋮ AB ⋮ … ⋮ Aⁿ⁻¹B]</td>
+<td>𝒪(A, C) : C, CA, …, CAⁿ⁻¹ empilées</td>
+</tr>
+<tr>
+<td>Critère</td>
+<td>rang 𝒞(A, B) = n</td>
+<td>rang 𝒪(A, C) = n</td>
+</tr>
+<tr>
+<td>Sous-espace</td>
+<td>commandable = image de 𝒞</td>
+<td>non observable = noyau de 𝒪</td>
+</tr>
+<tr>
+<td>Lecture en base modale</td>
+<td>ligne j de B̃ nulle : λj non commandable</td>
+<td>colonne j de C̃ nulle : λj non observable</td>
+</tr>
+<tr>
+<td>Si le mode raté est stable</td>
+<td>système stabilisable</td>
+<td>système détectable</td>
+</tr>
+<tr>
+<td>Cause en pratique</td>
+<td>mauvais choix d&#39;actionneurs</td>
+<td>mauvais choix de capteurs</td>
+</tr>
+</tbody></table></div>
+<p><strong>Calcul rapide</strong></p>
+<ul>
+<li>AB s&#39;obtient en appliquant A à la colonne B, puis A²B = A(AB). Pas besoin de calculer A².</li>
+<li>CA se calcule ligne par ligne : [0 1] fois A donne la 2e ligne de A.</li>
+<li>Une seule entrée : 𝒞 est carrée, il suffit de vérifier det 𝒞 ≠ 0. Plusieurs entrées : cherche n colonnes indépendantes, souvent déjà dans [B ⋮ AB].</li>
+</ul>
+<p><strong>Pièges</strong></p>
+<ul>
+<li>Observabilité n&#39;est pas mesurabilité : un état peut être reconstruit sans capteur dédié.</li>
+<li>Un pôle répété k fois demande au moins k entrées pour être commandable, et au moins k sorties pour être observable.</li>
+<li>Direction non commandable : les vecteurs w tels que wᵀ𝒞(A, B) = 0. Pour l&#39;interpréter, dérive z = wᵀx et vérifie que u n&#39;y apparaît pas.</li>
+</ul>
+<h3>Outil 4 · Trouver le mode qui pose problème</h3>
+<p><strong>Méthode du cours : la base modale</strong></p>
+<ol>
+<li>Calcule les valeurs propres λj de A, racines de det(pIₙ − A) = 0.</li>
+<li>Forme P = [v1 … vn] avec les vecteurs propres, puis calcule B̃ = P⁻¹B et C̃ = CP.</li>
+<li>Ligne j de B̃ nulle : λj n&#39;est pas commandable. Colonne j de C̃ nulle : λj n&#39;est pas observable.</li>
+</ol>
+<p><strong>Raccourcis</strong></p>
+<ul>
+<li>A déjà diagonale : B̃ = B et C̃ = C, on lit directement.</li>
+<li>A en forme compagnon : les vecteurs propres s&#39;écrivent vj = [1, λj, λj², …]ᵀ, donc la colonne j de C̃ vaut C vj, sans calcul.</li>
+<li>Hors cours, à justifier si tu l&#39;utilises (test de Hautus) : λj est non commandable si rang [A − λjIₙ ⋮ B] &lt; n. Ça évite de calculer P⁻¹.</li>
+</ul>
+<h3>Outil 5 · Fonction de transfert, pôles et zéros</h3>
+<p><strong>À savoir</strong></p>
+<div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mi>C</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>p</mi><msub><mi>I</mi><mi>n</mi></msub><mo>−</mo><mi>A</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>B</mi><mo>+</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">H(p) = C\,(pI_n - A)^{-1}B + D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></span></div>
+<ul>
+<li>H(p) est une matrice p × m. Son dénominateur commun est det(pIₙ − A), le polynôme caractéristique de A.</li>
+<li><strong>Pôles</strong> = valeurs propres de A. Le système est asymptotiquement stable si et seulement si toutes ont une partie réelle strictement négative.</li>
+<li><strong>Zéros</strong> (cas monovariable) : les racines du numérateur de H(p).</li>
+<li>H(p) est unique et invariante par changement de base.</li>
+</ul>
+<p><strong>Calcul rapide</strong></p>
+<p>Pour inverser une matrice 2×2, échange les deux termes de la diagonale, change le signe des deux autres, puis divise par le déterminant.</p>
+<p><strong>Piège (TD2, exercice 5)</strong></p>
+<p>Une simplification pôle-zéro cache un mode non commandable ou non observable. Une réalisation est à la fois commandable et observable si et seulement si son ordre est égal au degré de H(p) après simplification.</p>
+<h3>Outil 6 · Placement de pôles (calcul de K)</h3>
+<p><strong>À savoir</strong></p>
+<ul>
+<li><strong>Loi de commande</strong> : u(t) = r(t) − Kx(t), avec r(t) la consigne et K ∈ ℜᵐˣⁿ la matrice des gains. Les TD notent parfois v(t) et Kp.</li>
+<li><strong>Boucle fermée</strong> : les pôles sont les valeurs propres de Af = A − BK.</li>
+</ul>
+<div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo>˙</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>A</mi><mo>−</mo><mi>B</mi><mi>K</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mi>B</mi><mtext> </mtext><mi>r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>C</mi><mo>−</mo><mi>D</mi><mi>K</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mi>D</mi><mtext> </mtext><mi>r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\dot x(t) = (A - BK)\,x(t) + B\,r(t), \qquad y(t) = (C - DK)\,x(t) + D\,r(t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span></div>
+<ul>
+<li><strong>Théorème de Wonham</strong> : si (A, B) est commandable, on peut placer les pôles de façon arbitraire. La solution est unique si le système est mono-entrée (m = 1).</li>
+</ul>
+<p><strong>Méthode</strong></p>
+<ol>
+<li>Vérifie que (A, B) est commandable (outil 3).</li>
+<li>Choisis les pôles avec l&#39;outil 7, puis développe P_désiré(λ) = (λ − λ1)…(λ − λn) = λⁿ + … + α1 λ + α0.</li>
+<li>Pose K = [k1 … kn] et calcule Δ(λ) = det(λIₙ − (A − BK)).</li>
+<li>Identifie Δ(λ) et P_désiré(λ) terme à terme, puis résous en k1, …, kn.</li>
+</ol>
+<p><strong>Raccourcis</strong></p>
+<ul>
+<li>Forme compagnon : A − BK reste compagnon, donc chaque gain vaut le coefficient désiré moins le coefficient d&#39;origine (cours §5.3, exemple 1).</li>
+<li>Sous Matlab : acker (formule d&#39;Ackermann) ou place.</li>
+</ul>
+<p><strong>À retenir</strong></p>
+<ul>
+<li>u = r − Kx est un bouclage de type PD, sans terme intégral : il règle la dynamique, mais n&#39;annule pas l&#39;erreur statique.</li>
+<li>Le pré-compensateur et l&#39;intégrateur qui corrigent cette erreur sont hors programme.</li>
+</ul>
+<h3>Outil 7 · Performances d&#39;un mode</h3>
+<p><strong>À savoir</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Pôles</th>
+<th>Temps de réponse Tr5%</th>
+<th>Premier dépassement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1er ordre</td>
+<td>−a, avec τ = 1/a</td>
+<td>3τ</td>
+<td>aucun</td>
+</tr>
+<tr>
+<td>2e ordre : λ² + 2ξωn λ + ωn²</td>
+<td>−ξωn ± jωn√(1 − ξ²)</td>
+<td>lire Tr5% × ωn sur l&#39;abaque (environ 3 pour ξ = 0,7)</td>
+<td>D1% = 100 e^(−πξ/√(1 − ξ²))</td>
+</tr>
+</tbody></table></div>
+<p>ξ est le coefficient d&#39;amortissement et ωn la pulsation propre.</p>
+<p><strong>Sens inverse : du cahier des charges aux pôles</strong></p>
+<p>Pour un dépassement maximal D (en fraction, par exemple 0,05) :</p>
+<div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ξ</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>ln</mi><mo>⁡</mo><mi>D</mi></mrow><msqrt><mrow><msup><mi>π</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>ln</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>D</mi></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\xi = \frac{-\ln D}{\sqrt{\pi^2 + \ln^2 D}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.046em;">ξ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.5014em;vertical-align:-1.13em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.11em;"><span class="pstrut" style="height:3.0926em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0926em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mop"><span class="mop">ln</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8984em;"><span style="top:-3.1473em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span><span style="top:-3.0526em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1474em;"><span></span></span></span></span></span></span></span><span style="top:-3.3226em;"><span class="pstrut" style="height:3.0926em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.7696em;"><span class="pstrut" style="height:3.0926em;"></span><span class="mord"><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.13em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>Ensuite, le temps de réponse imposé et l&#39;abaque donnent ωn.</p>
+<p><strong>Valeurs utiles</strong></p>
+<ul>
+<li>ξ = 0,5 donne D1% ≈ 16 % ; ξ = 0,7 donne environ 4,6 % ; ξ = 0,75 donne moins de 3 %.</li>
+<li>D &lt; 5 % impose ξ ≥ 0,69 ; D &lt; 15 % impose ξ ≥ 0,52.</li>
+</ul>
+<p><strong>Astuces</strong></p>
+<ul>
+<li>Cours §5.3, exemple 1 : on place le pôle réel en −ξωn, ce qui donne Tr5% = 3/(ξωn).</li>
+<li>Le mode le plus lent impose la rapidité globale du système.</li>
+</ul>
+<h2 id="p3">TD1 · Exercice 1 : servomoteur du pendule inversé</h2>
+<p>Un modèle de moteur à courant continu, à écrire deux fois avec des ordres de variables différents (outil 1).</p>
+<p><strong>Q1 : équations différentielles</strong></p>
+<ol>
+<li>Loi d&#39;Ohm sur l&#39;induit : Vm = Rm im + Lm dim/dt + eb.</li>
+<li>Principe fondamental de la dynamique en rotation : J dωm/dt = Cm + Cr. La correction prend +Cr, vérifie la convention de signe de l&#39;énoncé.</li>
+<li>Relations du moteur : eb = km ωm et Cm = kt im. Ajoute la cinématique : dθm/dt = ωm.</li>
+<li>Élimine eb et Cm. Il reste trois équations différentielles en θm, ωm et im.</li>
+</ol>
+<p><strong>Q2 : entrées, sorties et état</strong></p>
+<ol>
+<li>Entrées : Vm (la commande) et Cr (une perturbation). Les deux apparaissent au second membre.</li>
+<li>Sorties : selon le problème, θm, ωm, im ou Cm.</li>
+<li>État : θm, ωm et im, car leurs dérivées apparaissent. Le système est d&#39;ordre 3.</li>
+</ol>
+<p><strong>Q3 : première représentation (Cr = 0)</strong></p>
+<ol>
+<li>Résous chaque équation en sa dérivée, dans l&#39;ordre x = [θm, ωm, im].</li>
+<li>Remplis A ligne par ligne et B avec le coefficient de Vm.</li>
+<li>La sortie y = θm donne C = [1 0 0]. Compare avec la matrice de l&#39;énoncé.</li>
+</ol>
+<p><strong>Q4 : deuxième représentation</strong></p>
+<ol>
+<li>Garde les mêmes équations, en remettant Cr.</li>
+<li>Range-les dans le nouvel ordre x = [im, θm, ωm]. Les lignes et les colonnes de A sont permutées.</li>
+<li>B a maintenant deux colonnes, une pour Vm et une pour Cr. Cr n&#39;agit que sur ωm, via le coefficient 1/J.</li>
+<li>La sortie y = ωm donne C = [0 0 1].</li>
+</ol>
+<h2 id="p4">TD1 · Exercice 2 : générateur piézoélectrique</h2>
+<p>Un modèle électromécanique : une équation mécanique du 2e ordre et une équation électrique du 1er ordre.</p>
+<p><strong>Q1 : équation du mouvement</strong></p>
+<ol>
+<li>Fais le bilan des forces sur M : ressort −Kx, amortisseur −Dẋ, élément piézo −Fp, force extérieure FE.</li>
+<li>Écris le principe fondamental de la dynamique : Mẍ = −Kx − Dẋ − Fp + FE.</li>
+<li>Remplace Fp par Kp x + αV et pose KE = K + Kp. Tu obtiens Mẍ + Dẋ + KE x + αV = FE.</li>
+</ol>
+<p><strong>Q2 : état, entrées et sorties</strong></p>
+<ol>
+<li>Élimine I entre I = αẋ − C0 V̇ et la loi d&#39;Ohm V = RL I. Tu obtiens la 2e équation : RL C0 V̇ − RL α ẋ + V = 0.</li>
+<li>État : x et ẋ (équation du 2e ordre en x), plus V (équation du 1er ordre en V).</li>
+<li>Entrée : FE, la seule grandeur imposée de l&#39;extérieur.</li>
+<li>Sorties possibles : x, ẋ, V et I. Le courant I = V/RL se déduit de l&#39;état sans dérivée.</li>
+</ol>
+<p><strong>Q3 : ordre et représentation d&#39;état</strong></p>
+<ol>
+<li>Trois variables d&#39;état, donc le système est d&#39;ordre 3.</li>
+<li>Résous en ẍ = (FE − KE x − Dẋ − αV)/M et V̇ = (α/C0) ẋ − V/(RL C0).</li>
+<li>Avec x = [x, ẋ, V], remplis A ligne par ligne. B vaut [0, 1/M, 0]ᵀ.</li>
+</ol>
+<h2 id="p5">TD1 · Exercice 3 : linéarisation du birotor</h2>
+<p>L&#39;exercice type pour l&#39;outil 2 : trouver l&#39;équilibre, linéariser par Taylor, puis écrire le modèle d&#39;état.</p>
+<p><strong>Q1 : entrées et sorties</strong></p>
+<ol>
+<li>Entrées : T et L, ou de façon équivalente Ω1 et Ω2. Les relations (1) et (2) permettent de passer d&#39;un couple de variables à l&#39;autre.</li>
+<li>Sorties : pas de réponse unique. On peut prendre z, θ, θ̇, … selon ce qu&#39;on veut asservir.</li>
+</ol>
+<p><strong>Q2 : conditions d&#39;équilibre</strong></p>
+<ol>
+<li>Annule toutes les dérivées : ż = 0, θ̇ = 0, z̈ = 0 et θ̈ = 0.</li>
+<li>L&#39;équation (3) donne Te cos θe = mg. L&#39;équation (4) donne Le = 0.</li>
+<li>Avec (2), Le = 0 impose Ω1e² = Ω2e². Avec (1), tu en déduis Ω1e, puis Ω2e = −Ω1e, puisque l&#39;énoncé donne Ω1 &gt; 0 et Ω2 &lt; 0.</li>
+<li>Vol stationnaire (θe = 0) : Te = mg, puis Ω1e = √(mg/(2k1)) et Ω2e = −Ω1e.</li>
+</ol>
+<p><strong>Q3 : linéariser (3)</strong></p>
+<ol>
+<li>Remplace T par (1) : m z̈ = −mg + k1(Ω1² + Ω2²) cos θ.</li>
+<li>Le second membre dépend de trois variables, Ω1, Ω2 et θ. Calcule sa dérivée partielle par rapport à chacune, à l&#39;équilibre.</li>
+<li>Le terme constant est nul à l&#39;équilibre. Il reste m z̃̈ = 2k1Ω1e cos θe Ω̃1 + 2k1Ω2e cos θe Ω̃2 − k1(Ω1e² + Ω2e²) sin θe θ̃.</li>
+</ol>
+<p><strong>Q4 : linéariser (4)</strong></p>
+<ol>
+<li>Remplace L par (2) : Ix θ̈ = k2(Ω1² − Ω2²) − αθ̇.</li>
+<li>Le terme −αθ̇ est déjà linéaire. Développe seulement k2(Ω1² − Ω2²), ce qui donne 2k2Ω1e Ω̃1 − 2k2Ω2e Ω̃2.</li>
+</ol>
+<p><strong>Q5 : pourquoi −mg disparaît</strong></p>
+<ol>
+<li>Linéarise m z̈ = −mg + T cos θ par rapport à T et θ.</li>
+<li>Le terme constant −mg + Te cos θe est nul à l&#39;équilibre : le poids est exactement compensé par la portance d&#39;équilibre.</li>
+<li>Avec θe = 0, le terme en θ̃ disparaît aussi, puisque sin 0 = 0. Il reste m z̃̈ = T̃.</li>
+</ol>
+<p><strong>Q6 : représentation d&#39;état</strong></p>
+<ol>
+<li>Avec x = [z̃, z̃̇, θ, θ̇], remplis A ligne par ligne. BT vaut [0, 1/m, 0, 0]ᵀ et BL vaut [0, 0, 0, 1/Ix]ᵀ.</li>
+<li>On mesure z̃ et θ, donc C = [[1, 0, 0, 0], [0, 0, 1, 0]].</li>
+<li>Modale ? Regarde A : elle a des 1 hors de la diagonale, donc elle n&#39;est pas diagonale et la représentation n&#39;est pas modale.</li>
+</ol>
+<p><strong>Q7 : avec Ω̃1 et Ω̃2 comme entrées</strong></p>
+<p>Reprends les équations linéarisées de Q3 et Q4 avec θe = 0. A ne change pas. B devient une matrice 4×2, dont les coefficients sont les dérivées partielles divisées par m ou par Ix.</p>
+<h2 id="p6">TD1 · Exercice 4 : suspension magnétique (partiel 2020)</h2>
+<p>C&#39;est un extrait d&#39;annale : réserve-le pour une épreuve chronométrée. Il enchaîne les outils 1 et 2.</p>
+<p><strong>Q1 : état, entrée et sortie</strong></p>
+<ol>
+<li>État : μ et μ̇ (équation (1) du 2e ordre en μ), plus i (équation (4) du 1er ordre en i).</li>
+<li>Entrée : v, la seule grandeur imposée de l&#39;extérieur. Ni i, ni F, ni g ne sont des entrées.</li>
+<li>Sortie : vμ = −cμ, l&#39;image mesurée de l&#39;altitude à asservir.</li>
+</ol>
+<p><strong>Q2 : définition d&#39;un équilibre</strong></p>
+<p>Un état constant dans le temps, pour une entrée constante : les dérivées de toutes les variables d&#39;état sont nulles.</p>
+<p><strong>Q3 : force d&#39;équilibre et relation entre μ0, i0 et m</strong></p>
+<ol>
+<li>Dans (1), μ̈ = 0 donne F0 = mg.</li>
+<li>Dérive L(μ) pour exprimer F(μ, i) (c&#39;est aussi Q4.a).</li>
+<li>Écris F(μ0, i0) = mg. Tu obtiens (1 + b2μ0)² = b1b2 i0²/(2mg). Garde la racine positive, la seule qui donne μ0 ≥ 0.</li>
+</ol>
+<p><strong>Q4 : linéarisation</strong></p>
+<ol>
+<li>Q4.a : dL/dμ = −b1b2/(1 + b2μ)², d&#39;où F(μ, i) = (i²/2) b1b2/(1 + b2μ)².</li>
+<li>Q4.b : développe mg − F(μ, i) à l&#39;ordre 1 par rapport à μ et à i. Le terme constant mg − F0 est nul.</li>
+<li>Calcule ∂F/∂μ et ∂F/∂i, puis évalue-les en (μ0, i0). Multiplie-les par Δμ et Δi.</li>
+<li>L&#39;équation (4) est déjà linéaire : elle donne directement Lr dΔi/dt + RΔi = Δv.</li>
+</ol>
+<p><strong>Q5 : modèle d&#39;état linéaire</strong></p>
+<ol>
+<li>Q5.a : 2 variables d&#39;état pour la mécanique et 1 pour l&#39;électrique, donc ordre 3.</li>
+<li>Q5.b : remplace Δi par Δvi/β dans les deux équations linéarisées. Avec x = [Δμ, Δμ̇, Δvi], remplis A, B et C ligne par ligne, puis vérifie la forme donnée par l&#39;énoncé.</li>
+<li>Q5.c : identifie les coefficients. Tu dois trouver a = i0² b1 b2² / (m(1 + b2μ0)³), b = i0 b1 b2 / (mβ(1 + b2μ0)²), h = −R/Lr et w = β/Lr.</li>
+<li>Le signe de a est positif : l&#39;équilibre est instable, d&#39;où la nécessité d&#39;un asservissement.</li>
+</ol>
+<h2 id="p7">TD2 · Exercice 1 : commandabilité et observabilité</h2>
+<p>Application directe de l&#39;outil 3, sur deux systèmes d&#39;ordre 3 à une entrée et une sortie.</p>
+<ol>
+<li>Calcule AB, puis A²B = A(AB). Range B, AB et A²B en colonnes pour former 𝒞(A, B).</li>
+<li>Calcule det 𝒞(A, B). S&#39;il est non nul, le système est commandable.</li>
+<li>Calcule CA, puis CA² = (CA)A. Empile C, CA et CA² en lignes pour former 𝒪(A, C).</li>
+<li>Calcule det 𝒪(A, C). S&#39;il est non nul, le système est observable.</li>
+<li>Si un déterminant est nul, cherche le mode fautif en passant en base modale (outil 4).</li>
+</ol>
+<p>Raccourci pour le système 2 : A est une matrice compagnon et B = [0 0 1]ᵀ, c&#39;est la forme canonique commandable. Le système est donc commandable sans calcul. Pour l&#39;observabilité, compare le numérateur que donne C (20 + 9p + p²) au polynôme caractéristique det(pI₃ − A) = p³ + 6p² + 11p + 6. Le système est observable s&#39;ils n&#39;ont aucune racine commune. Tu peux vérifier ton résultat avec 𝒪(A, C).</p>
+<h2 id="p8">TD2 · Exercice 2 : pôles commandables et observables</h2>
+<p>Les trois matrices A sont diagonales, donc on lit directement B et C, sans calculer 𝒞(A, B) ni 𝒪(A, C) : on est déjà en base modale, donc B̃ = B et C̃ = C (outil 4).</p>
+<ol>
+<li>Lis les pôles sur la diagonale de A.</li>
+<li>Regroupe les pôles égaux. Le piège de l&#39;exercice est là.</li>
+<li>Pôle simple, sur la ligne i de A : il est commandable si la ligne i de B est non nulle, et observable si la colonne i de C est non nulle.</li>
+<li>Pôle répété k fois : prends les k lignes de B qui lui correspondent. Il est commandable seulement si ces lignes sont de rang k. Même chose avec les k colonnes de C pour l&#39;observabilité.</li>
+</ol>
+<p>Conséquence de la règle 4 : un pôle répété k fois demande au moins k entrées pour être commandable, et au moins k sorties pour être observable. Avec une seule entrée (système 2), des lignes de B toutes non nulles ne suffisent donc pas. Pour t&#39;en convaincre, applique le critère de Kalman : avec A = −I, on a AB = −B, donc 𝒞(A, B) = [B ⋮ AB] est de rang 1.</p>
+<h2 id="p9">TD2 · Exercice 3 : satellite</h2>
+<p>Tout l&#39;exercice consiste à tester la commandabilité ou l&#39;observabilité avec un seul actionneur ou un seul capteur, puis à comparer les cas. Attention à la coquille de l&#39;énoncé : la 3e composante de u est uφ, pas ur.</p>
+<p><strong>Q1 : séparer les sous-systèmes</strong></p>
+<ol>
+<li>Pour chaque équation, note les variables qui y apparaissent.</li>
+<li>Regroupe les équations qui partagent des variables. Tu obtiens S1 (d, v, avec ur et uθ) et S2 (φ, avec uφ).</li>
+<li>Pour chaque sous-système, choisis l&#39;état : une variable et sa dérivée pour chaque équation du 2e ordre, la variable seule pour une équation du 1er ordre. S1 a donc pour état [d, ḋ, v] et S2 a pour état [φ, φ̇].</li>
+<li>Écris A et B ligne par ligne : chaque ligne de A donne la dérivée d&#39;une variable d&#39;état.</li>
+<li>Pour les sorties, prends les grandeurs à réguler : d et v pour S1, φ pour S2.</li>
+</ol>
+<p><strong>Q2 : le système complet</strong></p>
+<p>Empile les deux états (5 variables en tout). A et B sont diagonales par blocs, puisque les sous-systèmes sont découplés.</p>
+<p><strong>Q3 : quel moteur couper ?</strong></p>
+<ol>
+<li>Prends la colonne de B1 pour ur seul, puis forme 𝒞(A1, b) = [b ⋮ A1b ⋮ A1²b] et calcule son rang.</li>
+<li>Fais de même avec la colonne de uθ seul.</li>
+<li>Garde le moteur qui laisse le système commandable, et coupe l&#39;autre.</li>
+<li>Pour l&#39;interprétation : une poussée radiale passe par le centre de la Terre, donc elle ne peut pas changer le moment cinétique.</li>
+</ol>
+<p><strong>Q4 : le sous-espace non commandable</strong></p>
+<ol>
+<li>Reprends le 𝒞(A1, b) du mauvais choix et trouve ses colonnes indépendantes : elles engendrent le sous-espace commandable.</li>
+<li>Cherche w tel que wᵀ𝒞(A1, b) = 0. Ce vecteur w donne la direction non commandable.</li>
+<li>Vérifie le résultat en dérivant z = wᵀx : la commande ur ne doit pas apparaître dans ż.</li>
+<li>Donne le mode concerné : la valeur propre λ telle que wᵀA1 = λwᵀ. Interprète ensuite z physiquement.</li>
+</ol>
+<p><strong>Q5 : quels capteurs ?</strong></p>
+<ol>
+<li>Teste chaque capteur seul : C = [1 0 0] pour d, [0 1 0] pour ḋ, [0 0 1] pour v.</li>
+<li>Pour chacun, forme 𝒪(A1, C) en empilant C, CA1 et CA1², puis calcule son déterminant.</li>
+<li>Choisis un capteur qui rend S1 observable, de préférence une grandeur à réguler. Le capteur qui échoue correspond à une orbite circulaire voisine, invisible pour lui.</li>
+</ol>
+<h2 id="p10">TD2 · Exercice 4 : avion, choix d&#39;actionneurs</h2>
+<p>On teste la commandabilité avec la 1re colonne de B seule, puis avec les deux colonnes.</p>
+<p><strong>Q1 : avec δa seul</strong></p>
+<ol>
+<li>Prends b = 1re colonne de B.</li>
+<li>Calcule Ab, A²b et A³b, chaque fois en appliquant A au vecteur précédent.</li>
+<li>Forme 𝒞(A, b) (4×4) et regarde son rang. Une ligne entièrement nulle fait tomber le rang.</li>
+<li>Si le système n&#39;est pas commandable, explique pourquoi en regardant la structure de A : quelles variables ne sont influencées ni par δa, ni par les variables que δa influence.</li>
+<li>Donne les modes non commandables (les valeurs propres du bloc que δa n&#39;atteint pas) et dis s&#39;ils sont stables. S&#39;ils le sont, le système est stabilisable.</li>
+</ol>
+<p><strong>Q2 : avec δa et δr</strong></p>
+<ol>
+<li>Avec deux entrées, il suffit souvent de [B ⋮ AB], qui a déjà 4 colonnes de 𝒞(A, B).</li>
+<li>Calcule le déterminant de ces 4 colonnes : s&#39;il est non nul, le rang vaut 4 et l&#39;avion est commandable.</li>
+<li>Pour aller plus loin, teste δr seul. C&#39;est un bon réflexe pour les questions de choix d&#39;actionneur.</li>
+</ol>
+<h2 id="p11">TD2 · Exercice 5 : réalisations d&#39;une fonction de transfert</h2>
+<p>Avant de commencer, factorise le dénominateur de F(p) : tout l&#39;exercice repose sur une simplification pôle-zéro.</p>
+<p><strong>Q1 : retrouver F(p)</strong></p>
+<ol>
+<li>Forme pI − A et calcule son déterminant. C&#39;est le dénominateur, le même pour les deux réalisations.</li>
+<li>Inverse cette matrice 2×2 : échange les termes de la diagonale, change le signe des deux autres, puis divise par le déterminant.</li>
+<li>Calcule C(pI − A)⁻¹B. Commence par le produit le plus simple : (pI − A)⁻¹B si B a des zéros, C(pI − A)⁻¹ si c&#39;est C.</li>
+<li>Remarque à placer : la 1re réalisation est la forme canonique commandable, la 2e la forme canonique observable. On passe de l&#39;une à l&#39;autre par A2 = A1ᵀ, B2 = C1ᵀ et C2 = B1ᵀ.</li>
+</ol>
+<p><strong>Q2.a et Q2.b : quelle propriété manque ?</strong></p>
+<ol>
+<li>Pour chaque réalisation, forme 𝒞(A, B) = [B ⋮ AB] et 𝒪(A, C), en empilant C et CA, puis calcule leurs déterminants.</li>
+<li>Trouve le mode fautif. Passe en base modale (outil 4) : forme P avec les vecteurs propres, puis regarde quelle colonne de C̃ = CP (1re réalisation) ou quelle ligne de B̃ = P⁻¹B (2e réalisation) s&#39;annule. Pour la 1re, en forme compagnon, les vecteurs propres s&#39;écrivent vj = [1, λj]ᵀ, donc la colonne j de C̃ vaut C vj.</li>
+<li>Donne le sous-espace : le noyau de 𝒪(A, C) pour la non-observabilité, l&#39;image de 𝒞(A, B) pour la commandabilité.</li>
+<li>Interprète. Un mode non observable est invisible sur la sortie : on ne peut pas reconstruire l&#39;état. Un mode non commandable échappe à l&#39;entrée : aucune commande ne peut le modifier. Dis aussi si ce mode est stable ou non.</li>
+</ol>
+<p><strong>Q2.c : pôles, zéros et conclusion</strong></p>
+<ol>
+<li>Pôles : les racines du dénominateur. Zéros : les racines du numérateur.</li>
+<li>Repère le pôle et le zéro qui se compensent, puis simplifie F(p).</li>
+<li>Résultat à citer : une réalisation est commandable et observable (minimale) si et seulement si son ordre est égal au degré de F(p) après simplification.</li>
+<li>Conclus sur ce que la fonction de transfert cache, et sur la stabilité interne du système.</li>
+</ol>
+<p><strong>Q3 : changement de base</strong></p>
+<ol>
+<li>Écris x = P x̃, ce qui donne Ã = P⁻¹AP, B̃ = P⁻¹B et C̃ = CP.</li>
+<li>Montre que 𝒞(Ã, B̃) = P⁻¹𝒞(A, B) et 𝒪(Ã, C̃) = 𝒪(A, C)P. Ces produits par une matrice inversible conservent le rang.</li>
+<li>Ajoute que les valeurs propres et la fonction de transfert sont conservées.</li>
+<li>Conclus : les deux réalisations de l&#39;exercice ne sont pas reliées par un changement de base, puisqu&#39;elles n&#39;ont pas les mêmes propriétés.</li>
+</ol>
+<h2 id="p12">TD2 · Exercice 6 : commande modale</h2>
+<p>On lit tout sur le polynôme caractéristique P(s) = (s + 1)(1 + s + s²), déjà factorisé.</p>
+<p><strong>Q1 : ordre et modes</strong></p>
+<ol>
+<li>L&#39;ordre est le degré de P(s).</li>
+<li>Chaque facteur donne un mode. Un facteur du 1er degré donne un mode du 1er ordre (pôle réel). Un facteur du 2e degré à discriminant négatif donne un mode oscillant (paire de pôles complexes). Calcule les pôles.</li>
+</ol>
+<p><strong>Q2 : performances de chaque mode</strong></p>
+<ol>
+<li>Mode du 1er ordre : τ = 1/a et Tr5% = 3τ, sans dépassement.</li>
+<li>Mode du 2e ordre : identifie s² + s + 1 avec s² + 2ξωn s + ωn² pour obtenir ωn puis ξ.</li>
+<li>Lis Tr5% × ωn sur l&#39;abaque pour ce ξ, puis calcule Tr5%.</li>
+<li>Calcule D1% avec la formule de l&#39;outil 7, ou lis-le sur l&#39;abaque.</li>
+<li>Précision : aucun pôle n&#39;est en 0, donc il n&#39;y a pas d&#39;intégrateur. Une erreur statique est possible, et la corriger demanderait un pré-compensateur ou un intégrateur, hors programme.</li>
+<li>Le mode le plus lent (plus grand Tr5%) impose la rapidité globale du système.</li>
+</ol>
+<p><strong>Q3 : taille de K</strong></p>
+<ol>
+<li>Règle : K a autant de lignes que d&#39;actionneurs (entrées) et autant de colonnes que de grandeurs réinjectées.</li>
+<li>Retour d&#39;état : on réinjecte les n états, d&#39;où K de taille 1 × n.</li>
+<li>Retour de sortie : on réinjecte les 2 mesures, d&#39;où K de taille 1 × 2.</li>
+<li>Précise lequel tu choisis. Deux capteurs ne mesurent pas les n états : un retour d&#39;état complet supposerait de reconstruire les états manquants.</li>
+</ol>
+<h2 id="p13">TD2 · Exercice 7 : placement de pôles et équivalence PD</h2>
+<p>Seules Q1 et Q2 sont au programme. Q3 à Q6 portent sur le pré-compensateur et l&#39;action intégrale, qui sont exclus.</p>
+<p><strong>Q1 : réalisation d&#39;état</strong></p>
+<ol>
+<li>L&#39;équation est du 2e ordre en y, donc on prend x = [y, ẏ]ᵀ.</li>
+<li>La 1re ligne de A traduit ẋ1 = x2. La 2e ligne vient de l&#39;équation résolue en ÿ : ÿ = −a2 y − a1 ẏ + bu.</li>
+<li>On obtient A = [[0, 1], [−a2, −a1]], B = [0, b]ᵀ et C = [1 0]. C&#39;est la forme canonique commandable.</li>
+</ol>
+<p><strong>Q2 : équivalence avec un PD</strong></p>
+<ol>
+<li>Écris Kp = [k1 k2] (notation de l&#39;énoncé) et développe la commande : u = v − k1 y − k2 ẏ.</li>
+<li>Interprète : k1 agit proportionnellement à y et k2 sur sa dérivée. C&#39;est un correcteur proportionnel-dérivé placé dans la boucle de retour.</li>
+<li>Remplace u dans l&#39;équation pour obtenir la boucle fermée : ÿ + (a1 + b k2) ẏ + (a2 + b k1) y = b v.</li>
+<li>Placement de pôles : identifie Δ(λ) = λ² + (a1 + b k2) λ + (a2 + b k1) avec P_désiré(λ) = λ² + α1 λ + α0. On obtient k2 = (α1 − a1)/b et k1 = (α0 − a2)/b.</li>
+<li>Erreur statique : en régime permanent, ÿ = ẏ = 0, d&#39;où y = b v / (a2 + b k1) = b v / α0. Ce gain statique ne vaut pas 1 en général. Conclusion : Kp règle la dynamique (les pôles), pas la précision. L&#39;erreur statique ne s&#39;annule pas toute seule.</li>
+</ol>
+<p><strong>Q3 à Q6 : hors programme</strong></p>
+<p>Pour info seulement, les deux solutions attendues en Q3 sont le gain de pré-compensation et l&#39;action intégrale. Tu n&#39;as pas à savoir les calculer.</p>
+<h2 id="p14">TD2 · Exercice 8 : grue</h2>
+<p>Seule la modélisation (Q1 et Q2) reste au programme. La suite porte sur le bouclage intégral, qui est exclu.</p>
+<p><strong>Q1 : équation entre z et y</strong></p>
+<ol>
+<li>Isole θ dans l&#39;équation de sortie : lθ = y − z.</li>
+<li>Dérive deux fois : lθ̈ = ÿ − z̈.</li>
+<li>Remplace lθ̈ et θ dans lθ̈ + gθ = −z̈. Les termes en z̈ se simplifient.</li>
+<li>Tu dois arriver à une équation de la forme ÿ + (g/l) y = (g/l) z. Avec g = l = 10, elle devient ÿ + y = u.</li>
+</ol>
+<p><strong>Q2 : représentation d&#39;état</strong></p>
+<ol>
+<li>L&#39;équation est du 2e ordre en y, donc on prend x = [y, ẏ]ᵀ.</li>
+<li>Même démarche qu&#39;à l&#39;exercice 7 Q1 : A = [[0, 1], [−g/l, 0]], B = [0, g/l]ᵀ et C = [1 0].</li>
+<li>Les pôles en boucle ouverte sont ±j : la charge oscille sans amortissement.</li>
+</ol>
+<p><strong>Pour t&#39;entraîner dans le cadre du programme</strong></p>
+<p>Remplace Q3 à Q6 par un placement de pôles simple, sans intégrateur. Vérifie la commandabilité, puis calcule K pour placer un pôle double en −1 avec la méthode de l&#39;outil 6.</p>
+<h2 id="p15">TD2 · Exercices 9 et 10 : préparations TDAO</h2>
+<p>Pour le partiel, seules les parties « Préparation » comptent : linéarisation, modèle d&#39;état et calcul de K. Les simulations se font sous Matlab en séance.</p>
+<h3>Exercice 9 : trajectoire de l&#39;avion</h3>
+<p><strong>Q1 : état et commande</strong></p>
+<p>Les variables dont on a les dérivées forment l&#39;état : x = [ψ, y]ᵀ. La grandeur qu&#39;on impose est la commande : u = Φ, l&#39;angle de gîte.</p>
+<p><strong>Q2 : équilibres</strong></p>
+<ol>
+<li>Annule les dérivées : ψ̇ = 0 et ẏ = 0.</li>
+<li>La 1re équation impose tan Φ0 = 0 et la 2e impose sin ψ0 = 0. Aucune condition ne porte sur y0, il y a donc une infinité d&#39;équilibres.</li>
+</ol>
+<p><strong>Q3 : linéarisation</strong></p>
+<ol>
+<li>Écris ψ̇ = f1(Φ) et ẏ = f2(ψ).</li>
+<li>A contient les dérivées partielles par rapport aux états, B celles par rapport à la commande, toutes prises au point de fonctionnement.</li>
+<li>On obtient A = [[0, 0], [−V0 cos ψ0, 0]] et B = [g / (V0 cos² Φ0), 0]ᵀ.</li>
+</ol>
+<p><strong>Q4 : observation</strong></p>
+<p>Les deux états sont mesurés par des capteurs de gain 1, donc C = I2 (identité 2×2) et D = 0.</p>
+<p><strong>Simulation Q2 : calcul de K (au programme)</strong></p>
+<ol>
+<li>Vérifie la commandabilité avec 𝒞(A, B) = [B ⋮ AB].</li>
+<li>Pose b = g / (V0 cos² Φ0), c = V0 cos ψ0 et K = [k1 k2].</li>
+<li>Calcule Δ(λ) = det(λI₂ − (A − BK)). Tu dois trouver λ² + b k1 λ − b c k2.</li>
+<li>Identifie avec P_désiré(λ) = (λ + 1)(λ + 5) = λ² + 6λ + 5, puis résous en k1 et k2.</li>
+</ol>
+<h3>Exercice 10 : bras de robot flexible</h3>
+<p><strong>Q1 : modèle d&#39;état</strong></p>
+<ol>
+<li>Résous chaque équation en sa dérivée seconde : q̈ dans la 1re, q̈m dans la 2e.</li>
+<li>Avec x = [q, q̇, qm, q̇m]ᵀ, les lignes 1 et 3 de A traduisent les dérivées de q et de qm. Les lignes 2 et 4 viennent des équations résolues.</li>
+<li>L&#39;entrée u = Km i n&#39;agit que sur q̈m, donc B = [0, 0, 0, 1/Jm]ᵀ.</li>
+<li>q et qm sont mesurés : C = [[1, 0, 0, 0], [0, 0, 1, 0]] et D = 0.</li>
+</ol>
+<p><strong>Q2 : choix des pôles à partir du cahier des charges</strong></p>
+<ol>
+<li>Pour chaque dépassement maximal, calcule le ξ minimal avec la formule de l&#39;outil 7. Tu dois trouver environ 0,69 pour 5 % (moteur) et environ 0,52 pour 15 % (charge).</li>
+<li>Pour chaque temps de réponse, lis Tr5% × ωn sur l&#39;abaque pour ce ξ, puis déduis le ωn minimal. Attention : le TDAO3 2026-2027 impose Tr5% &lt; 2 s pour le moteur et &lt; 5 s pour la charge, et non 1 s et 2 s comme le TD2 2025-2026.</li>
+<li>Le système est d&#39;ordre 4, il faut donc 4 pôles : une paire complexe par cahier des charges, −ξωn ± jωn√(1 − ξ²). C&#39;est une approximation, car en réalité chaque mode agit sur les deux axes.</li>
+<li>K = [k1 k2 k3 k4] s&#39;obtient ensuite par identification des 4 coefficients, comme dans l&#39;outil 6, ou avec acker sous Matlab.</li>
+<li>L&#39;exigence « pas d&#39;erreur statique sur la charge » demande un intégrateur ou un pré-compensateur : elle est hors programme.</li>
+</ol>
+</div></article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../cds-lq/"><small>Mémo précédent</small>Pré-compensateur et commande LQ</a><a href="../cds-z/"><small>Mémo suivant</small>Échantillonnage et transformée en Z</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="cds-methodes",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

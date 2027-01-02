@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo CdS · Échantillonnage et transformée en Z</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#1F5F99;--tint:#e9eff5}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+
+.doc{width:min(100% - 24px,860px);background:#fff;border-radius:26px;padding:34px 44px 40px;font-size:16px;line-height:1.6;box-shadow:0 2px 14px rgba(28,43,74,.1);overflow-wrap:break-word}
+.doc h1{font:700 30px/1.15 Poppins,sans-serif;color:var(--acc);margin:0 0 6px;text-wrap:balance}.doc .kk{font-weight:600;color:#57606a;margin:0 0 8px;font-size:14px}
+.doc h2{font:600 21px/1.25 Poppins,sans-serif;color:var(--acc);margin:38px 0 10px;padding-top:16px;border-top:2px solid #e6eaf0;scroll-margin-top:76px}.doc h3{font:600 17px/1.3 Poppins,sans-serif;margin:26px 0 8px}.doc h4{margin:20px 0 6px}
+.doc p,.doc ul,.doc ol{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px}.doc li{margin:0 0 6px}.doc li>p{margin:0 0 6px}.doc img{max-width:100%;height:auto;display:block;margin:12px auto}
+.doc .tw{overflow-x:auto;margin:0 0 16px;border:1px solid #dfe4ec;border-radius:14px}.doc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}.doc th,.doc td{padding:9px 12px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;min-width:84px}.doc tr:last-child td{border-bottom:0}.doc thead th{background:var(--tint);color:var(--acc);font-weight:600}
+.doc pre{background:#f3f5f9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}.doc code{font-family:"JetBrains Mono",monospace;font-size:.9em}.doc .eq,.doc .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}.doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.doc input[type=checkbox]{margin:0 8px 0 0;width:16px;height:16px;accent-color:var(--acc)}.doc li:has(>input),.doc li:has(>p>input),.doc li:has(>label){list-style:none;margin-left:-20px}
+.som{background:var(--tint);border-radius:16px;margin:18px 0}.som summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--acc)}.som ol{list-style:none;margin:0;padding:0 18px 12px}.som li{margin:0}.som a{display:block;padding:7px 0;color:#1f2328}
+@media(max-width:840px){.doc{width:100%;border-radius:0;padding:22px 16px 28px}.doc h1{font-size:25px}.doc h2{font-size:19px}}
+@media print{.doc{width:auto;box-shadow:none;padding:0;border-radius:0}.som{display:none}@page{margin:14mm}}
+</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/cds">← Mémos</a><span class="t">Échantillonnage et transformée en Z</span></div></div>
+<main>
+<article class="doc"><p class="kk">Commande des systèmes · Chapitre 2 · Systèmes échantillonnés</p><h1>Échantillonnage et transformée en Z</h1><details class="som"><summary>Sommaire</summary><ol><li><a href="#p1">1. La commande numérique : cinq éléments, deux architectures</a></li><li><a href="#p2">2. Choisir la période d'échantillonnage Te</a></li><li><a href="#p3">3. Signaux discrets et transformée en Z</a></li><li><a href="#p4">4. Retrouver l'original : décomposition en éléments simples</a></li><li><a href="#p5">5. Équation aux différences, fonction de transfert en Z, intégrateurs numériques</a></li><li><a href="#p6">6. Lien avec le continu : z = e^(pTe), pôles, stabilité, gain statique</a></li><li><a href="#p7">7. Boucle fermée et précision selon la classe</a></li><li><a href="#p8">8. Discrétiser une représentation d'état</a></li><li><a href="#p9">9. Pièges, check-list et correspondances continu / discret</a></li></ol></details>
+<div><p>Un calculateur ne voit le système qu'aux instants k·Te : on le décrit par des suites et par la transformée en Z, l'équivalent discret de Laplace, avec z = e^(p·Te). Un système échantillonné est stable si et seulement si tous ses pôles sont de module strictement inférieur à 1, et son gain statique vaut H(1). Fiche construite à partir du Chapitre 2 (version 2025-2026).</p>
+<h2 id="p1">1. La commande numérique : cinq éléments, deux architectures</h2>
+<p>Un calculateur ne travaille qu'à des instants discrets kTe : il lit la mesure, calcule la commande u_k, puis la maintient constante jusqu'à l'instant suivant. Une même période Te règle l'acquisition et la commande.</p>
+<p><strong>Les cinq éléments de la boucle numérique</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Système à asservir</td>
+<td>Processus physique, à temps continu</td>
+</tr>
+<tr class="even">
+<td>Calculateur</td>
+<td>Exécute l'algorithme de commande (le correcteur numérique)</td>
+</tr>
+<tr class="odd">
+<td>CAN (convertisseur analogique → numérique)</td>
+<td>Transforme les grandeurs continues (consigne, mesure) en nombres, toutes les Te secondes</td>
+</tr>
+<tr class="even">
+<td>BOZ (bloqueur d'ordre zéro)</td>
+<td>Maintient u_k constant entre kTe et (k + 1)Te : la commande devient un signal en escalier</td>
+</tr>
+<tr class="odd">
+<td>CNA (convertisseur numérique → analogique)</td>
+<td>Transforme le nombre u_k en tension envoyée au système</td>
+</tr>
+</tbody>
+</table></div>
+<p>Parcours d'un tour de boucle : consigne et mesure y(t) → CAN → r_k, y_k → calculateur → u_k → CNA + BOZ → u(t) en escalier → système → y(t).</p>
+<p><strong>Deux façons de concevoir le correcteur numérique</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>1ʳᵉ architecture : on discrétise un correcteur continu</th>
+<th>2ᵉ architecture : on conçoit directement en Z</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modèle utilisé</td>
+<td>modèle continu (transfert ou représentation d'état)</td>
+<td>modèle numérique du système échantillonné</td>
+</tr>
+<tr class="even">
+<td>Démarche</td>
+<td>synthèse en continu, puis échantillonnage « assez vite » du correcteur</td>
+<td>on échantillonne selon la bande passante, puis synthèse en Z</td>
+</tr>
+<tr class="odd">
+<td>Fréquence</td>
+<td>la plus élevée possible</td>
+<td>liée à la bande passante, plus lente que le calculateur</td>
+</tr>
+<tr class="even">
+<td>Avantage</td>
+<td>réutilise les méthodes continues connues</td>
+<td>exploite mieux le calculateur, maîtrise les effets de la discrétisation</td>
+</tr>
+<tr class="odd">
+<td>Limite</td>
+<td>« manque d'intelligence » vis-à-vis du calculateur</td>
+<td>demande les outils de ce chapitre (transformée en Z)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Vocabulaire</strong> : Te = période d'échantillonnage (s) ; fe = 1/Te = fréquence d'échantillonnage (Hz) ; échantillon s_n = valeur du signal à l'instant nTe.</p>
+<h2 id="p2">2. Choisir la période d'échantillonnage Te</h2>
+<p>Pour un signal, la limite est fixée par Shannon ; pour une boucle de commande, on prend fe entre 6 et 25 fois la bande passante désirée en boucle fermée.</p>
+<p><img src="image1.webp" width="497" height="86" alt="Formule" loading="lazy"></p>
+<ul>
+<li><p><strong>Théorème de Shannon</strong> : pour qu'un signal échantillonné soit significatif, fe doit valoir au moins le double de la plus haute fréquence f_max du signal.</p></li>
+<li><p>Si Shannon n'est pas respecté : <strong>repliement spectral</strong> (aliasing). Des fréquences parasites apparaissent et le signal ne peut plus être reconstruit. Exemple du cours : une sinusoïde de fréquence f₀ est bien rendue à 8f₀, déformée à 4f₀, et méconnaissable à 2f₀.</p></li>
+<li><p><strong>En commande</strong>, tout cahier des charges (temps de réponse, dépassement) se ramène à une bande passante f_BP de la boucle fermée. On prend fe = (6 à 25) · f_BP pour garder une marge de sécurité.</p></li>
+<li><p>Trop lent : on perd de l'information et la boucle peut se déstabiliser. Trop rapide : on charge le calculateur, et les coefficients du correcteur deviennent très proches les uns des autres (sensibles aux arrondis).</p></li>
+</ul>
+<p><strong>Exemple</strong> : boucle fermée voulue de bande passante 2 Hz. On choisit fe entre 12 Hz et 50 Hz, soit Te entre 20 ms et 83 ms ; par exemple Te = 50 ms.</p>
+<h2 id="p3">3. Signaux discrets et transformée en Z</h2>
+<p>La transformée en Z est au discret ce que Laplace est au continu : elle transforme une équation aux différences en relation algébrique et donne la fonction de transfert.</p>
+<p><strong>Signal discret</strong> : une suite s_n (n entier). Si elle vient d'un signal continu échantillonné, s_n = s(nTe). On ne considère que des signaux <strong>causaux</strong> (s_n = 0 pour n &lt; 0) ; s_n n'a pas d'unité côté calculateur.</p>
+<p><strong>Signaux fondamentaux</strong></p>
+<ul>
+<li><p>Dirac δ_n : vaut 1 pour n = 0, 0 sinon.</p></li>
+<li><p>Échelon unité Γ_n : vaut 1 pour n ≥ 0 (échelon d'amplitude A : AΓ_n).</p></li>
+<li><p>Rampe r_n = A·n pour n ≥ 0 (échantillonnage de r(t) = a·t, avec A = a·Te).</p></li>
+</ul>
+<p><strong>Définition</strong></p>
+<p><img src="image2.webp" width="398" height="64" alt="Formule" loading="lazy"></p>
+<p>Exemple direct : S(z) = 1 − z⁻¹ + 0,5z⁻² correspond à s₀ = 1, s₁ = −1, s₂ = 0,5, puis 0. Le coefficient de z⁻ⁿ est l'échantillon n.</p>
+<p><strong>Propriétés</strong></p>
+<p><img src="image3.webp" width="597" height="91" alt="Formule" loading="lazy"></p>
+<p>La propriété la plus utilisée : multiplier par z⁻¹ = retarder d'une période Te (z⁻¹ est l'opérateur retard).</p>
+<p><strong>Table des transformées usuelles</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Signal s_n (n ≥ 0)</th>
+<th>S(z)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dirac δ_n</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Échelon Γ_n</td>
+<td>z/(z − 1)</td>
+</tr>
+<tr class="odd">
+<td>Rampe A·n</td>
+<td>A·z/(z − 1)²</td>
+</tr>
+<tr class="even">
+<td>Géométrique aⁿ</td>
+<td>z/(z − a)</td>
+</tr>
+<tr class="odd">
+<td>Exponentielle échantillonnée e^(−anTe)</td>
+<td>z/(z − e^(−aTe)) (cas aⁿ avec e^(−aTe) à la place de a)</td>
+</tr>
+<tr class="even">
+<td>Retardé d'un pas : s_(n−1)</td>
+<td>z⁻¹ S(z)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Théorèmes</strong></p>
+<p><img src="image4.webp" width="377" height="80" alt="Formule" loading="lazy"></p>
+<p>Le théorème de la valeur finale n'est valable que si la suite converge, c'est-à-dire si les pôles de (z − 1)S(z) sont tous de module &lt; 1.</p>
+<h2 id="p4">4. Retrouver l'original : décomposition en éléments simples</h2>
+<p>Même démarche qu'avec Laplace : on décompose en éléments simples, puis on lit la table. L'astuce propre au Z : décomposer <strong>F(z)/z</strong>, car les entrées de la table ont un z au numérateur.</p>
+<p><strong>Méthode</strong></p>
+<ol type="1">
+<li><p>Factoriser le dénominateur de F(z) (trouver les pôles).</p></li>
+<li><p>Décomposer F(z)/z en éléments simples : F(z)/z = Σ cᵢ/(z − zᵢ), avec cᵢ = [(z − zᵢ)F(z)/z] évalué en z = zᵢ.</p></li>
+<li><p>Remultiplier par z : F(z) = Σ cᵢ · z/(z − zᵢ).</p></li>
+<li><p>Lire la table : z/(z − a) → aⁿ, donc f_n = Σ cᵢ zᵢⁿ.</p></li>
+<li><p>Vérifier : f₀ avec la valeur initiale, f_∞ avec la valeur finale, ou les premiers termes par division.</p></li>
+</ol>
+<p><strong>Exemple 1</strong></p>
+<p><img src="image5.webp" width="494" height="139" alt="Formule" loading="lazy"></p>
+<p>Vérifications : valeur initiale lim F(z) quand z → ∞ = 0 = f₀ ; valeur finale (z − 1)F(z) = z/(z − 0,5) vaut 2 en z = 1 ; division : F(z) = z⁻¹ + 1,5z⁻² + …, donc f₁ = 1 et f₂ = 1,5, comme la formule.</p>
+<p><strong>Exemple 2 : réponse impulsionnelle de G(z) = 1/(z² − 3z + 2)</strong> (cours §7.2). Ici F(z) n'a pas de z au numérateur : on décompose directement et on fait apparaître z⁻¹ (un retard d'un pas).</p>
+<p><img src="image6.webp" width="536" height="85" alt="Formule" loading="lazy"></p>
+<p>Contrôle par division : Y(z) = z⁻² + 3z⁻³ + 7z⁻⁴ + …, soit y₂ = 1, y₃ = 3, y₄ = 7 = 2³ − 1. Le pôle z = 2 est de module &gt; 1 : la réponse diverge, le système est instable.</p>
+<p><strong>Autre méthode : la division</strong> suivant les puissances croissantes de z⁻¹. Elle donne vite les premiers échantillons, mais pas de formule générale.</p>
+<h2 id="p5">5. Équation aux différences, fonction de transfert en Z, intégrateurs numériques</h2>
+<p>Discrétiser une équation différentielle, c'est remplacer la dérivée par une différence d'échantillons : on obtient une <strong>équation aux différences</strong>, directement programmable, puis sa transformée en Z donne H(z).</p>
+<p><strong>Discrétiser un premier ordre (exemple du cours)</strong></p>
+<p>On approxime la dérivée par la différence <strong>arrière</strong> (y_k − y_(k−1))/Te. On n'utilise pas y_(k+1) : en temps réel, à l'instant kTe, l'échantillon futur n'existe pas encore.</p>
+<p><img src="image7.webp" width="553" height="119" alt="Formule" loading="lazy"></p>
+<ul>
+<li><p>Programme dans le calculateur : y_k = [y_(k−1) + (GTe/T) u_k] / (1 + Te/T).</p></li>
+<li><p>Pôle : z = 1/(1 + Te/T), compris entre 0 et 1, donc stable quel que soit Te.</p></li>
+<li><p>Gain statique : H(1) = (GTe/T)/(Te/T) = G, le même qu'en continu.</p></li>
+</ul>
+<p><strong>Cas général : de l'équation aux différences à H(z)</strong> (linéarité + théorème du retard, conditions initiales nulles)</p>
+<p><img src="image8.webp" width="466" height="101" alt="Formule" loading="lazy"></p>
+<p>Dans l'autre sens, on lit chaque zᵏ comme une avance de k pas. Exemple : H(z) = 0,5/(z − 0,8) donne y_(k+1) − 0,8 y_k = 0,5 u_k, soit y_k = 0,8 y_(k−1) + 0,5 u_(k−1). Un système est réalisable (causal) si m ≤ n.</p>
+<p><strong>Intégrateur numérique</strong> : on discrétise I(p) = 1/(τᵢp), où τᵢ (noté Ti dans le poly) est la constante d'intégration. L'intégrale est une aire, calculée de trois façons :</p>
+<p><img src="image9.webp" width="552" height="161" alt="Formule" loading="lazy"></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Aire ajoutée à chaque pas</th>
+<th>Remarque</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aires inférieures (rectangles à gauche)</td>
+<td>Te·e_(n−1)</td>
+<td>retard d'un pas, la moins précise</td>
+</tr>
+<tr class="even">
+<td>Aires supérieures (rectangles à droite)</td>
+<td>Te·e_n</td>
+<td>même forme que la différence arrière</td>
+</tr>
+<tr class="odd">
+<td>Trapèzes</td>
+<td>Te·(e_n + e_(n−1))/2</td>
+<td>la plus précise (méthode de Tustin)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les trois ont un pôle en z = 1 : c'est la signature d'un intégrateur en discret, comme p = 0 en continu.</p>
+<h2 id="p6">6. Lien avec le continu : z = e^(pTe), pôles, stabilité, gain statique</h2>
+<p>En échantillonnant la définition de Laplace, ∫ f(t)e^(−pt)dt devient Σ f_n (e^(−pTe))ⁿ : la variable z n'est autre que e^(pTe). Toute la correspondance continu → discret découle de là.</p>
+<p><img src="image10.webp" width="352" height="164" alt="Formule" loading="lazy"></p>
+<ul>
+<li><p>Le demi-plan gauche (Re p &lt; 0) devient l'<strong>intérieur du cercle unité</strong> ; l'axe imaginaire devient le cercle lui-même.</p></li>
+<li><p><strong>Théorème de stabilité</strong> : un système numérique est stable si et seulement si tous les pôles de sa fonction de transfert sont de module strictement inférieur à 1.</p></li>
+<li><p>p = 0 (intégrateur) devient z = 1 ; un pôle continu très rapide devient un pôle discret proche de 0.</p></li>
+</ul>
+<p><strong>Effet de la position d'un pôle réel z = a (premier ordre, réponse à un échelon)</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Pôle a</th>
+<th>Comportement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a = 0</td>
+<td>valeur finale atteinte en un pas (réponse pile)</td>
+</tr>
+<tr class="even">
+<td>0 &lt; a &lt; 1</td>
+<td>convergence sans oscillation, d'autant plus lente que a est proche de 1</td>
+</tr>
+<tr class="odd">
+<td>−1 &lt; a &lt; 0</td>
+<td>convergence en alternant (oscillation à fe/2), propre au discret</td>
+</tr>
+<tr class="even">
+<td>a = 1</td>
+<td>intégrateur : la sortie croît sans fin</td>
+</tr>
+<tr class="odd">
+<td>abs(a) &gt; 1</td>
+<td>divergence (instable)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Deux pôles complexes conjugués de module &lt; 1 donnent une oscillation amortie ; plus leur module est proche de 1, moins elle est amortie.</p>
+<p><strong>Gain statique et discrétisation exacte avec BOZ</strong></p>
+<p><img src="image11.webp" width="430" height="114" alt="Formule" loading="lazy"></p>
+<ul>
+<li><p>Gain statique : p = 0 correspond à z = 1, donc on remplace z par 1 (somme des coefficients du numérateur / somme de ceux du dénominateur).</p></li>
+<li><p>Le BOZ conserve le gain statique : H(1) = G. Le pôle e^(−Te/T) est l'image exacte du pôle continu −1/T.</p></li>
+<li><p>Comparaison avec la différence arrière (section 5) : pour T = 1 s et Te = 0,1 s, le pôle vaut e^(−0,1) = 0,905 (exact) contre 1/1,1 = 0,909 (approché). L'approximation est bonne tant que Te ≪ T.</p></li>
+</ul>
+<h2 id="p7">7. Boucle fermée et précision selon la classe</h2>
+<p>Les schémas-blocs et la formule de Black restent valables en Z ; comme en continu, la précision dépend du nombre d'intégrateurs de la boucle ouverte, qui sont ici des facteurs (z − 1).</p>
+<ul>
+<li><p><strong>Formule de Black</strong> (retour unitaire) : H_BF(z) = H_BO(z) / (1 + H_BO(z)). Les pôles de la boucle fermée sont les racines de 1 + H_BO(z) = 0 ; il faut vérifier qu'ils sont dans le cercle unité avant de parler de précision.</p></li>
+<li><p><strong>Forme canonique</strong> de la boucle ouverte, avec m = classe (nombre de pôles en z = 1) et K = gain :</p></li>
+</ul>
+<p><img src="image12.webp" width="579" height="94" alt="Formule" loading="lazy"></p>
+<p><strong>Tableau des erreurs permanentes</strong> (retour unitaire, boucle fermée stable)</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Consigne E(z)</th>
+<th>Erreur</th>
+<th>Classe 0</th>
+<th>Classe 1</th>
+<th>Classe 2</th>
+<th>Classe &gt; 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Échelon unité : 1/(1 − z⁻¹)</td>
+<td>de position (statique)</td>
+<td>1/(1 + K)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Rampe : Te z⁻¹/(1 − z⁻¹)²</td>
+<td>de traînage (vitesse)</td>
+<td>∞</td>
+<td>Te/K</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Accélération : Te² z⁻¹(1 + z⁻¹)/(2(1 − z⁻¹)³)</td>
+<td>d'accélération</td>
+<td>∞</td>
+<td>∞</td>
+<td>Te²/K</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Même conclusion qu'en continu : erreur statique nulle dès m ≥ 1, erreur de traînage nulle dès m ≥ 2. Différence : Te apparaît dans les erreurs de traînage et d'accélération.</p>
+<p><strong>Exemple classe 0</strong> : H_BO(z) = 0,2/(z − 0,6). Pôle de la boucle fermée : z − 0,6 + 0,2 = 0, soit z = 0,4, stable. K = H_BO(1) = 0,5, donc erreur statique 1/(1 + 0,5) = 0,67 (67 % de la consigne).</p>
+<p><strong>Exemple classe 1</strong> : H_BO(z) = 0,5/(z − 1). Pôle de la boucle fermée z = 0,5, stable. Erreur statique nulle ; pour une rampe, erreur de traînage Te/K = 2Te.</p>
+<p>Calcul détaillé de ce dernier : ε(z) = [Te z/(z − 1)²] · (z − 1)/(z − 0,5) = Te z/((z − 1)(z − 0,5)), puis (z − 1)ε(z) en z = 1 vaut Te/0,5 = 2Te.</p>
+<h2 id="p8">8. Discrétiser une représentation d'état</h2>
+<p>Avec un BOZ, la commande est constante sur chaque période : en intégrant l'équation d'état continue de kT à (k + 1)T, on obtient un modèle discret <strong>exact</strong> aux instants d'échantillonnage.</p>
+<p><strong>D'où vient la formule</strong> : la solution continue (fiche « Transition, transfert ») donne x((k + 1)T) = e^(A_c T) x(kT) + ∫₀ᵀ e^(A_c α) dα · B_c u_k, puisque u reste égal à u_k pendant toute la période.</p>
+<p><img src="image13.webp" width="520" height="159" alt="Formule" loading="lazy"></p>
+<ul>
+<li><p>C et D ne changent pas (la sortie est lue aux instants kT).</p></li>
+<li><p>e^(A_c T) se calcule comme en continu : directement si A_c est diagonale, sinon par Laplace inverse de (pI − A_c)⁻¹ évaluée en t = T, ou par diagonalisation.</p></li>
+<li><p>Les pôles continus λ deviennent e^(λT) : on retrouve z = e^(pTe).</p></li>
+</ul>
+<p><strong>Exemple du cours (§7.1)</strong> : processus 1/(s(s + 1)), échantillonné à T = 1 s.</p>
+<p><img src="image14.webp" width="539" height="194" alt="Formule" loading="lazy"></p>
+<p>Calcul de B : ∫₀¹ diag(1, e^(−α)) dα = diag(1, 1 − e^(−1)), multiplié par B_c = (1 ; 1). Les pôles discrets sont 1 (image de l'intégrateur p = 0) et e^(−1) = 0,368 (image de p = −1).</p>
+<p><strong>Calculer la réponse (§7.2 et §7.3)</strong> : deux voies, qui donnent le même résultat.</p>
+<p><img src="image15.webp" width="637" height="191" alt="Formule" loading="lazy"></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Voie</th>
+<th>Quand l'utiliser</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fonction de transfert en Z, puis éléments simples (section 4)</td>
+<td>pour une formule générale de y_k</td>
+</tr>
+<tr class="even">
+<td>Récurrence x_(k+1) = Ax_k + Bu_k, pas à pas</td>
+<td>pour les premiers échantillons, ou sur calculateur</td>
+</tr>
+</tbody>
+</table></div>
+<p>Application à l'exemple, x₀ = 0, échelon u_k = 1 : x₁ = B = (1 ; 0,632), y₁ = 1 − 0,632 = 0,368 ; x₂ = Ax₁ + B = (2 ; 0,865), y₂ = 2 − 0,865 = 1,135. La division de G(z)·z/(z − 1) donne les mêmes valeurs.</p>
+<p>Sur Matlab : sysd = c2d(ss(Ac, Bc, C, D), Te, 'zoh') fait exactement ce calcul ; expm(Ac*Te) donne A.</p>
+<h2 id="p9">9. Pièges, check-list et correspondances continu / discret</h2>
+<p><strong>Correspondances à avoir en tête</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Notion</th>
+<th>Continu</th>
+<th>Discret</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Transformée</td>
+<td>Laplace, variable p</td>
+<td>Z, variable z = e^(pTe)</td>
+</tr>
+<tr class="even">
+<td>Retard / dérivée</td>
+<td>dérivée : × p</td>
+<td>retard d'un pas : × z⁻¹</td>
+</tr>
+<tr class="odd">
+<td>Intégrateur</td>
+<td>pôle p = 0</td>
+<td>pôle z = 1</td>
+</tr>
+<tr class="even">
+<td>Stabilité</td>
+<td>tous les pôles à Re &lt; 0</td>
+<td>tous les pôles de module &lt; 1</td>
+</tr>
+<tr class="odd">
+<td>Gain statique</td>
+<td>H(p = 0)</td>
+<td>H(z = 1)</td>
+</tr>
+<tr class="even">
+<td>Valeur finale</td>
+<td>lim p·F(p) quand p → 0</td>
+<td>lim (z − 1)·F(z) quand z → 1</td>
+</tr>
+<tr class="odd">
+<td>Valeur initiale</td>
+<td>lim p·F(p) quand p → ∞</td>
+<td>lim F(z) quand z → ∞ (pas de facteur)</td>
+</tr>
+<tr class="even">
+<td>Échelon</td>
+<td>1/p</td>
+<td>z/(z − 1)</td>
+</tr>
+<tr class="odd">
+<td>Modèle d'état</td>
+<td>ẋ = A_c x + B_c u</td>
+<td>x_(k+1) = Ax_k + Bu_k, A = e^(A_c T)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pièges fréquents</strong></p>
+<ul>
+<li><p>Valeur finale : c'est (z − 1), pas z ni (1 − z⁻¹) seul ; et seulement si le système converge.</p></li>
+<li><p>Valeur initiale : lim F(z) en z → ∞, sans multiplier par quoi que ce soit.</p></li>
+<li><p>Original : décomposer F(z)/z, pas F(z), puis remultiplier par z.</p></li>
+<li><p>Stabilité : comparer le <strong>module</strong> des pôles à 1 ; un pôle négatif comme −0,5 est stable (il fait alterner la réponse).</p></li>
+<li><p>Ne pas confondre Te (échantillonnage) et T (constante de temps du système).</p></li>
+<li><p>La table donne z/(z − a) → aⁿ : sans z au numérateur, il y a un retard d'un pas (z⁻¹).</p></li>
+<li><p>En discrétisant l'état, B n'est pas Te·B_c (ce n'est qu'une approximation pour Te petit) : c'est l'intégrale de e^(A_c α).</p></li>
+<li><p>Erreurs de traînage et d'accélération : ne pas oublier Te dans Te/K et Te²/K.</p></li>
+</ul>
+<p><strong>Check-list d'exercice</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />Te est justifié (Shannon pour un signal, 6 à 25 fois la bande passante pour une boucle).</label></p></li>
+<li><p><label><input type="checkbox" />L'équation aux différences est causale (pas d'échantillon futur) et H(z) a m ≤ n.</label></p></li>
+<li><p><label><input type="checkbox" />Les pôles sont calculés et leur module comparé à 1.</label></p></li>
+<li><p><label><input type="checkbox" />Le gain statique H(1) est vérifié (il doit égaler celui du modèle continu).</label></p></li>
+<li><p><label><input type="checkbox" />L'original est contrôlé par la valeur initiale, la valeur finale ou la division.</label></p></li>
+<li><p><label><input type="checkbox" />La classe de la boucle ouverte est identifiée avant de lire le tableau des erreurs.</label></p></li>
+</ul>
+
+</div></article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../cds-methodes/"><small>Mémo précédent</small>Méthodes des exercices : TD1 et TD2</a><a href="../cds-echantillonnes/"><small>Mémo suivant</small>Systèmes échantillonnés</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="cds-z",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo Capteurs · 9. Filtration numérique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#00607A;--tint:#e6eff2}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+@media screen{.a4{height:auto!important;min-height:1123px}}@media screen and (max-width:840px){.a4{min-height:0}}</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/cap">← Mémos</a><span class="t">9. Filtration numérique</span></div></div>
+<main>
+<article class="a4" id="p1" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Capteurs · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 1/2</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #6B4E16">Filtration numérique</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 9 · 1/2 · Sources : Cours 8 (filtration numérique, autonomie), activité Filtration d'une acquisition</p>
+</header>
+
+<section style="background: #6B4E16; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; background: #FFFFFF; color: #6B4E16; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Le filtre numérique</h2><span>Il calcule y(n) à partir des échantillons x(n) pris toutes les Te.</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #6B4E16; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">1</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #6B4E16">Répétitivité</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">500 calculateurs donnent le même résultat ; 500 circuits RC ont des fréquences de coupure dispersées.</p></div></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #6B4E16; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">2</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #6B4E16">Stabilité</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">Pas de vieillissement des composants. Dès l'ordre 4 à 6, le numérique est préférable.</p></div></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #6B4E16; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">3</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #6B4E16">Souplesse</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">Reprogrammation (on change l'algorithme), adaptation des coefficients (PID auto-ajusté), filtres sans équivalent analogique (phase linéaire).</p></div></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #6B4E16; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">4</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #6B4E16">Limite</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">Limité en fréquence : tout doit tenir dans Te, et le signal doit respecter Shannon.</p></div></div></div>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Ce qui doit tenir dans une période Te</h2>
+<ol>
+<li>Conversion A → N (t<sub>convAN</sub>).</li>
+<li>Calcul de y(n).</li>
+<li>Réorganisation de la mémoire : x(n) devient x(n−1), x(n−1) devient x(n−2)…</li>
+<li>Conversion N → A.</li>
+</ol>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">Linéarité</p><p style="margin: 0">Si y₁(n) répond à x₁(n) et y₂(n) à x₂(n), la réponse à a·x₁(n) + b·x₂(n) est a·y₁(n) + b·y₂(n).</p></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">Invariance</p><p style="margin: 0">La réponse à la suite retardée x(n−k) est la suite retardée y(n−k), pour tout retard k.</p></div></div>
+</section>
+<section style="background: #edeae3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #6B4E16; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Équation de récurrence et classification</h2>
+<p style="margin: 0">Un filtre analogique se décrit par une équation différentielle (ex. 1<sup>er</sup> ordre : y + τ·dy/dt = A·x). Un filtre numérique se décrit par une <b>équation de récurrence</b> :</p>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 10px; padding: 6px 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 30px; font-size: 13.5px; line-height: 1.3"><span>y(n) + Σ<sub>k=1…P</sub> b<sub>k</sub>·y(n−k) = Σ<sub>ℓ=0…Q</sub> a<sub>ℓ</sub>·x(n−ℓ)</span></div>
+<p style="margin: 0">a<sub>ℓ</sub> et b<sub>k</sub> sont les constantes caractéristiques du filtre.</p>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">RIF (non récursif)</p><p style="margin: 0">Réponse Impulsionnelle Finie : y(n) ne dépend que des entrées présente et passées.</p><div style="background: #FFFFFF; color: #1F2328; border-radius: 10px; padding: 6px 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 30px; font-size: 12.5px; line-height: 1.3"><span>y(n) = Σ<sub>ℓ=0…Q</sub> a<sub>ℓ</sub>·x(n−ℓ)</span></div><p style="margin: 0">Q est l'ordre du filtre. Toujours stable.</p></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">RII (récursif)</p><p style="margin: 0">Réponse Impulsionnelle Infinie : y(n) dépend aussi des sorties passées y(n−k).</p><div style="background: #FFFFFF; color: #1F2328; border-radius: 10px; padding: 6px 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 30px; font-size: 12.5px; line-height: 1.3"><span>y(n) = Σ a<sub>ℓ</sub>·x(n−ℓ) − Σ<sub>k=1…P</sub> b<sub>k</sub>·y(n−k)</span></div><p style="margin: 0">P est l'ordre du filtre.</p></div></div>
+</section>
+
+</article>
+<article class="a4" id="p2" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Capteurs · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 2/2</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #6B4E16">Filtration numérique</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 9 · 2/2 · Sources : Cours 8 (filtration numérique, autonomie), activité Filtration d'une acquisition</p>
+</header>
+
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Exemples et exercices du cours</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden;">
+<thead><tr><th style="width: 150px; text-align: left; padding: 4px 8px; font-weight: 600; background: #cbc1ad; color: #1F2328">Filtre</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #cbc1ad; color: #1F2328">Équation de récurrence</th><th style="width: 160px; text-align: left; padding: 4px 8px; font-weight: 600; background: #cbc1ad; color: #1F2328">Coefficients</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>Dérivateur y = τ·dx/dt</b></td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">dx/dt ≈ [x(n) − x(n−1)]/Te ⇒ <b>y(n) = (τ/Te)·[x(n) − x(n−1)]</b></td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">RIF : b<sub>k</sub> = 0, a₀ = τ/Te, a₁ = −τ/Te</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>Intégrateur τ·dy/dt = x</b></td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>y(n) − y(n−1) = (Te/τ)·x(n)</b></td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">RII : b₁ = −1, a₀ = Te/τ</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>Moyenne glissante de Q valeurs</b></td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>y(n) = (1/Q)·Σ<sub>ℓ=0…Q−1</sub> x(n−ℓ)</b> = y(n−1) + [x(n) − x(n−Q)]/Q</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">RIF : a<sub>ℓ</sub> = 1/Q</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>Point médian de Q valeurs</b></td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>y(n) = médiane{x(n), …, x(n−Q+1)}</b> : tri, valeur du milieu</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">non linéaire : pas de coefficients</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>Correcteur PID</b></td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">y(n) = K<sub>p</sub>·x(n) + K<sub>i</sub>·I(n) + K<sub>d</sub>·[x(n) − x(n−1)]/Te, avec I(n) = I(n−1) + Te·x(n)</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">somme P + intégrateur + dérivateur</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #edeae3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #6B4E16; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Activité Filtration : ce qu'il faut retenir (N = 10, Te ≈ 2,27 ms)</h2>
+<div class="tw"><table class="wide" style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden; font-size: 11px;">
+<thead><tr><th style="width: 130px; text-align: left; padding: 4px 8px; font-weight: 600; background: #cbc1ad; color: #1F2328">Filtre</th><th style="width: 80px; text-align: left; padding: 4px 8px; font-weight: 600; background: #cbc1ad; color: #1F2328">Bruit</th><th style="width: 140px; text-align: left; padding: 4px 8px; font-weight: 600; background: #cbc1ad; color: #1F2328">Valeurs aberrantes</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #cbc1ad; color: #1F2328">Temps</th><th style="width: 110px; text-align: left; padding: 4px 8px; font-weight: 600; background: #cbc1ad; color: #1F2328">Calcul / mesure</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>Moyenne de N (paquets)</b></td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">lissé</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">diluées dans le paquet</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">1 sortie / N·Te, escalier, retard</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">≈ 1 Tc</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>Moyenne glissante</b></td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">le plus lisse</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">étalées (Δ/N pendant N mesures)</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">1 sortie / Te, retard (N−1)·Te/2 ≈ 10 ms</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">3 Tc (récursif), N·Tc direct</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>Point médian</b></td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">lissé en paliers</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>supprimées</b> si isolées</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">retard (N−1)·Te/2, fronts nets</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">≈ N²/2 Tc (tri)</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328"><b>Aberrante sur 3 valeurs</b></td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">inchangé</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">remplacées si écart > seuil</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">retard Te</td><td style="padding: 3px 8px; border-top: 1px solid #cbc1ad; vertical-align: top; color: #1F2328">≈ 6 Tc</td></tr>
+</tbody>
+</table></div>
+<p style="margin: 0">Seuil de 50 % : aucune valeur remplacée, car le signal a un offset de ≈ 9,8 m/s² (g) et les aberrantes ne s'écartent que de 3 à 8 %. Le seuil se choisit d'après le bruit et la valeur moyenne du signal.</p>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #6B4E16; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; color: #6B4E16"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pièges</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px"><span>• Tout le traitement doit tenir dans Te.</span><span>• RIF : entrées seulement ; RII : aussi les sorties passées.</span><span>• Le médian n'a pas d'équation à coefficients (non linéaire).</span><span>• Moyenne glissante récursive : garder x(n−Q) en mémoire.</span><span>• Dérivateur numérique : amplifie le bruit de mesure.</span><span>• Filtrer réduit l'aléatoire, pas le systématique.</span></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #6B4E16; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #6B4E16; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span><h2 style="margin: 0; background: #6B4E16; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">À refaire et à savoir</h2><span style="color: #57606A">Écrire une récurrence et classer RIF/RII</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #edeae3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #6B4E16">Cours 8</b><span>récurrences MG, médian, PID</span></span><span style="background: #edeae3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #6B4E16">Activité</b><span>tableur filtration</span></span><span style="background: #edeae3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #6B4E16">Cours 8</b><span>dérivateur, intégrateur</span></span></div>
+</section>
+
+</article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../cap-incertitudes/"><small>Mémo précédent</small>8. Erreurs et incertitudes</a><a href="../cap-td/"><small>Mémo suivant</small>Corrigé des TD1 à TD6</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="cap-filtrage",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

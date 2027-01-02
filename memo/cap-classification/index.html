@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo Capteurs · 2. Classification des capteurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#00607A;--tint:#e6eff2}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+@media screen{.a4{height:auto!important;min-height:1123px}}@media screen and (max-width:840px){.a4{min-height:0}}</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/cap">← Mémos</a><span class="t">2. Classification des capteurs</span></div></div>
+<main>
+<article class="a4" id="p1" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Capteurs · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 1/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #3F3A9E">Capteurs : signal de sortie et classification</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 2 · 1/3 · Sources : Cours 2 (mesurande, capteur, transducteur), Cours 3 (classification, autonomie)</p>
+</header>
+
+<section style="background: #3F3A9E; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; background: #FFFFFF; color: #3F3A9E; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Décrire un capteur</h2><span>Quatre questions pour classer n'importe quel capteur.</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #3F3A9E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">1</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #3F3A9E">Signal de sortie</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">Tout ou rien, analogique ou numérique ?</p></div></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #3F3A9E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">2</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #3F3A9E">Principe</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">Actif (générateur) ou passif (impédance variable) ?</p></div></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #3F3A9E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">3</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #3F3A9E">Mesurande</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">Position, vitesse, température, pression… et rôle dans le processus.</p></div></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><div style="display: flex; align-items: center; gap: 6px"><span style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 999px; background: #3F3A9E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">4</span><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; line-height: 1.3; color: #3F3A9E">Type de réponse</h3></div><div style="margin: 0; display: flex; flex-direction: column; gap: 3px"><p style="margin: 0">Premier ordre ou second ordre ?</p></div></div></div>
+</section>
+<section style="background: #e8e7f3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #3F3A9E; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Le signal de sortie</h2>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden;">
+<thead><tr><th style="width: 120px; text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Type</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Signal délivré</th><th style="width: 250px; text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Exemples du cours</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><b>Tout ou rien (TOR)</b></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">« Détecteur » : deux informations, détection ou non, traduites par <b>1 ou 0</b>. Signal <b>logique</b>.</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">interrupteur de position, détecteur de présence, de passage, de fumée, seuil de T° (thermostat), de pression, de CO</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><b>Analogique</b></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Signal (tension ou courant) qui évolue <b>continûment</b> entre deux valeurs limites.</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">température, pression, niveau, tension, force, luminosité, couleur, distance</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><b>Numérique</b></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Mêmes grandeurs, mais la sortie est une <b>combinaison de bits</b>.</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">codeur incrémental (vitesse, sens), codeur absolu (position angulaire), code-barres, CD/DVD, capteur photo</td></tr>
+</tbody>
+</table></div>
+</section>
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Actif ou passif ?</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">Capteur actif : un générateur</p><p style="margin: 0">Fonctionne en <b>générateur</b> : un effet physique convertit en énergie électrique l'énergie propre à la grandeur à mesurer.</p><p style="margin: 0">Sortie s : une <b>charge q</b>, une <b>tension U</b> ou une <b>intensité i</b> (création d'une f.é.m.).</p><p style="margin: 0">Conditionnement : circuit d'adaptation (souvent un AOP).</p></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">Capteur passif : une impédance</p><p style="margin: 0">La sortie est équivalente à un <b>dipôle passif</b> dont l'impédance <b>R, L ou C</b> varie avec le mesurande.</p><p style="margin: 0">Il faut une <b>source d'excitation</b> (continue ou alternative) et un circuit qui transforme la variation d'impédance en tension.</p><ul>
+<li>Caractéristiques <b>géométriques ou dimensionnelles</b> : élément mobile (potentiomètre) ou déformable (jauge d'extensométrie).</li>
+<li><b>Propriétés électriques des matériaux</b> sensibles à la T°, l'éclairement, la pression, l'humidité.</li>
+</ul></div></div>
+<div class="tw"><table style="width: 100%; border-collapse: collapse; table-layout: fixed; background: #FFFFFF; border-radius: 10px; overflow: hidden;">
+<thead><tr><th style="width: 190px; text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Mesurande</th><th style="text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Effet physique (capteur actif)</th><th style="width: 170px; text-align: left; padding: 4px 8px; font-weight: 600; background: #bcbadd; color: #1F2328">Sortie s</th></tr></thead>
+<tbody>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><b>Température</b></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Thermoélectricité</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">tension</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><b>Flux de rayonnement optique</b></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Photoémission · pyroélectricité · effet photovoltaïque · effet photoélectromagnétique</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">courant · charge · tension · tension</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><b>Force, pression, accélération</b></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Piézoélectricité</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">charge</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><b>Vitesse</b></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Induction électromagnétique</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">tension</td></tr>
+<tr><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328"><b>Position</b></td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">Effet Hall</td><td style="padding: 3px 8px; border-top: 1px solid #bcbadd; vertical-align: top; color: #1F2328">tension</td></tr>
+</tbody>
+</table></div>
+</section>
+
+</article>
+<article class="a4" id="p2" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Capteurs · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 2/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #3F3A9E">Capteurs : signal de sortie et classification</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 2 · 2/3 · Sources : Cours 2 (mesurande, capteur, transducteur), Cours 3 (classification, autonomie)</p>
+</header>
+
+<section style="background: #e8e7f3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #3F3A9E; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Classification selon le mesurande et le rôle</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">1 · Le mesurande traduit</p><ul>
+<li><b>Position</b> : faibles distances (capteurs de proximité), fortes distances.</li>
+<li><b>Vitesse</b> : sans contact (tachymètres optiques ou magnétiques) ou avec entraînement (dynamo tachymétrique).</li>
+<li><b>Température</b> : modèle portable, canne industrielle, thermistance, pyromètre sans contact.</li>
+<li><b>Pression</b> : affichage mécanique, capteurs électroniques, capteurs industriels.</li>
+</ul></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">2 · Le rôle dans le processus industriel</p><ul>
+<li>Surveillance de l'environnement : anémomètre (vent), capteur de gaz (CO₂), capteur solaire.</li>
+<li>Détection d'obstacles (ultrasons), de la présence d'une personne.</li>
+<li>Détection des différents états d'une machine dans une chaîne de production.</li>
+<li>Imagerie : par exemple image sismique du sous-sol.</li>
+</ul></div></div>
+</section>
+<section style="background: #e8e7f3; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #3F3A9E; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">3 · Capteurs composites, intégrés et intelligents</h2>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0"><b>Capteur composite</b> = corps d'épreuve + capteur. Le <b>corps d'épreuve</b>, soumis au mesurande, le traduit en une autre grandeur physique non électrique, le <b>mesurande secondaire</b>, plus facile à mesurer.</p><div style="background: #FFFFFF; color: #1F2328; border-radius: 10px; padding: 6px 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 30px; font-size: 12.5px; line-height: 1.3"><span>Mesurande primaire → <b>corps d'épreuve</b> → mesurande secondaire → <b>capteur</b> → signal électrique</span></div><p style="margin: 0">Exemple : une force mesurée par un ressort (F = −k·x) devient un <b>déplacement</b> ; on utilise alors un capteur de déplacement. Très utilisé pour les grandeurs mécaniques.</p></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">Capteur intégré</p><p style="margin: 0">Composant de <b>microélectronique</b> : capteur, corps d'épreuve et conditionnement sur un même substrat de silicium. Exemple : accéléromètre intégré.</p><ul>
+<li>miniaturisation ;</li>
+<li>coûts réduits (grande série) ;</li>
+<li>fiabilité : moins de connexions soudées ;</li>
+<li>interchangeabilité améliorée ;</li>
+<li>meilleure protection contre les parasites (signal conditionné à sa source).</li>
+</ul></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">Capteur intelligent (« smart »)</p><p style="margin: 0">Instrument en technologie numérique doté d'une <b>cellule de mesure</b> du mesurande et d'un ou plusieurs <b>capteurs des grandeurs d'influence</b>.</p><p style="margin: 0">Architecture : alimentation, transduction, conditionnement, CAN, unité de traitement, transmission du signal de mesure, communication avec le système, interface homme-machine.</p></div></div>
+</section>
+
+</article>
+<article class="a4" id="p3" style="width: 794px; height: 1123px; box-sizing: border-box; padding: 24px 30px 22px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.28; color: #1F2328; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative">
+
+
+<header style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600; color: #1C2B4A">Capteurs · 3A</span>
+<span style="border: 1.5px solid #1C2B4A; color: #1C2B4A; border-radius: 999px; padding: 2px 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 12px">PAGE 3/3</span>
+</div>
+<h1 style="margin: 2px 0 0; text-align: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: #3F3A9E">Capteurs : signal de sortie et classification</h1>
+<p style="margin: 0; text-align: center; color: #57606A">Partie 2 · 3/3 · Sources : Cours 2 (mesurande, capteur, transducteur), Cours 3 (classification, autonomie)</p>
+</header>
+
+<section style="background: #1C2B4A; color: #FFFFFF; border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="align-self: flex-start; margin: 0; background: #FFFFFF; color: #1C2B4A; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">4 · Le type de réponse du capteur</h2>
+<p style="margin: 0">Système <b>linéaire</b> : si e₁ → s₁ et e₂ → s₂, alors λe₁ + µe₂ → λs₁ + µs₂. La plupart des capteurs ont une réponse du 1<sup>er</sup> ou, le plus souvent, du 2<sup>nd</sup> ordre.</p>
+<div style="background: #FFFFFF; color: #1F2328; border-radius: 10px; padding: 6px 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 30px; font-size: 13.5px; line-height: 1.3"><span>1<sup>er</sup> ordre : A<span style="display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; margin: 0 2px"><span style="padding: 0 3px; border-bottom: 1px solid currentColor">ds</span><span style="padding: 0 3px">dt</span></span> + B·s = e(t)</span><span>2<sup>nd</sup> ordre : A<span style="display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; margin: 0 2px"><span style="padding: 0 3px; border-bottom: 1px solid currentColor">d²s</span><span style="padding: 0 3px">dt²</span></span> + B<span style="display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; margin: 0 2px"><span style="padding: 0 3px; border-bottom: 1px solid currentColor">ds</span><span style="padding: 0 3px">dt</span></span> + C·s = e(t)</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch"><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">1<sup>er</sup> ordre · photodiode</p><p style="margin: 0">Générateur de courant relié à un circuit RC : i<sub>L</sub> = S·f, f flux lumineux (W), S sensibilité (A/W).</p><ul>
+<li>Réponse indicielle exponentielle : 63 % à t = τ, pas de dépassement.</li>
+<li>Gain : −20 dB/décade après la coupure ; phase jusqu'à −90°.</li>
+</ul></div><div style="background: #FFFFFF; color: #1F2328; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0"><p style="margin: 0; font-weight: 700">2<sup>nd</sup> ordre · accéléromètre</p><p style="margin: 0">Masse m entre deux ressorts ; on mesure le déplacement z de la masse : m·z̈ + α·ż + k·z = −m·g.</p><ul>
+<li>Sous-amorti : dépassement, oscillations, résonance près de ω<sub>n</sub>.</li>
+<li>Sur-amorti ou critique : pas de dépassement.</li>
+<li>Gain : −40 dB/décade ; phase jusqu'à −180° (−90° à ω<sub>n</sub>).</li>
+<li>La plupart des capteurs mécaniques sont du 2<sup>nd</sup> ordre.</li>
+</ul></div></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #3F3A9E; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; color: #3F3A9E"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">Pièges</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px"><span>• Passif ≠ « qui ne fait rien » : il lui faut une source d'excitation.</span><span>• Thermistance, jauge, potentiomètre : passifs ; thermocouple, piézo : actifs.</span><span>• TOR = 1 bit logique ; numérique = mot de plusieurs bits.</span><span>• Le corps d'épreuve ne sort pas un signal électrique.</span><span>• Analogique/numérique décrit la sortie, actif/passif le principe.</span><span>• Justifier chaque classement par la grandeur de sortie (R, U, q, i…).</span></div>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #3F3A9E; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #3F3A9E; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span><h2 style="margin: 0; background: #3F3A9E; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3">À refaire et à savoir</h2><span style="color: #57606A">Classer un capteur en justifiant</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #e8e7f3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #3F3A9E">TD2 Q2–Q3</b><span>CTN : passive, analogique</span></span><span style="background: #e8e7f3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #3F3A9E">TD4 RTD</b><span>actif/passif ? analogique ?</span></span><span style="background: #e8e7f3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #3F3A9E">Cours 3</b><span>autonomie : lire en entier</span></span><span style="background: #e8e7f3; border-radius: 8px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: baseline"><b style="color: #3F3A9E">Cours 2</b><span>tableau des effets actifs</span></span></div>
+</section>
+
+</article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../cap-chaine/"><small>Mémo précédent</small>1. Chaîne de mesure</a><a href="../cap-caracteristiques/"><small>Mémo suivant</small>3. Caractéristiques métrologiques</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="cap-classification",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

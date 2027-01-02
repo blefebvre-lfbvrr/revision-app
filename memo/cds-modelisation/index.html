@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo CdS · Modélisation et linéarisation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#1F5F99;--tint:#e9eff5}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+
+.doc{width:min(100% - 24px,860px);background:#fff;border-radius:26px;padding:34px 44px 40px;font-size:16px;line-height:1.6;box-shadow:0 2px 14px rgba(28,43,74,.1);overflow-wrap:break-word}
+.doc h1{font:700 30px/1.15 Poppins,sans-serif;color:var(--acc);margin:0 0 6px;text-wrap:balance}.doc .kk{font-weight:600;color:#57606a;margin:0 0 8px;font-size:14px}
+.doc h2{font:600 21px/1.25 Poppins,sans-serif;color:var(--acc);margin:38px 0 10px;padding-top:16px;border-top:2px solid #e6eaf0;scroll-margin-top:76px}.doc h3{font:600 17px/1.3 Poppins,sans-serif;margin:26px 0 8px}.doc h4{margin:20px 0 6px}
+.doc p,.doc ul,.doc ol{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px}.doc li{margin:0 0 6px}.doc li>p{margin:0 0 6px}.doc img{max-width:100%;height:auto;display:block;margin:12px auto}
+.doc .tw{overflow-x:auto;margin:0 0 16px;border:1px solid #dfe4ec;border-radius:14px}.doc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}.doc th,.doc td{padding:9px 12px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;min-width:84px}.doc tr:last-child td{border-bottom:0}.doc thead th{background:var(--tint);color:var(--acc);font-weight:600}
+.doc pre{background:#f3f5f9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}.doc code{font-family:"JetBrains Mono",monospace;font-size:.9em}.doc .eq,.doc .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}.doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.doc input[type=checkbox]{margin:0 8px 0 0;width:16px;height:16px;accent-color:var(--acc)}.doc li:has(>input),.doc li:has(>p>input),.doc li:has(>label){list-style:none;margin-left:-20px}
+.som{background:var(--tint);border-radius:16px;margin:18px 0}.som summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--acc)}.som ol{list-style:none;margin:0;padding:0 18px 12px}.som li{margin:0}.som a{display:block;padding:7px 0;color:#1f2328}
+@media(max-width:840px){.doc{width:100%;border-radius:0;padding:22px 16px 28px}.doc h1{font-size:25px}.doc h2{font-size:19px}}
+@media print{.doc{width:auto;box-shadow:none;padding:0;border-radius:0}.som{display:none}@page{margin:14mm}}
+</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/cds">← Mémos</a><span class="t">Modélisation et linéarisation</span></div></div>
+<main>
+<article class="doc"><p class="kk">Commande des systèmes · Chapitre 1 · Représentation d&#x27;état</p><h1>Modélisation et linéarisation</h1><details class="som"><summary>Sommaire</summary><ol><li><a href="#p1">1. Pourquoi la représentation d'état ?</a></li><li><a href="#p2">2. Définitions à connaître par cœur</a></li><li><a href="#p3">3. La forme d'état</a></li><li><a href="#p4">4. Méthode 1 — Écrire une représentation d'état à partir des lois physiques</a></li><li><a href="#p5">5. Méthode 2 — D'une équation différentielle entrée-sortie à l'état</a></li><li><a href="#p6">6. Exemples traités</a></li><li><a href="#p7">7. Changement de base et forme modale</a></li><li><a href="#p8">8. Point d'équilibre</a></li><li><a href="#p9">9. Méthode 3 — Linéariser autour d'un point d'équilibre</a></li><li><a href="#p10">10. Linéarisation et stabilité locale</a></li><li><a href="#p11">11. Pièges fréquents et check-list</a></li></ol></details>
+<div><p>Modéliser un système, c'est écrire ses équations sous la forme ẋ = f(x, u) et y = g(x, u). Le linéariser, c'est remplacer f et g par leurs dérivées (matrices Jacobiennes) autour d'un point d'équilibre pour obtenir ẋ = A·x + B·u et y = C·x + D·u. Fiche construite à partir de la Séance 1, du Chapitre 1 (§1) et du TD1.</p>
+<h2 id="p1">1. Pourquoi la représentation d'état ?</h2>
+<p>La fonction de transfert (FT) relie seulement l'entrée à la sortie ; la représentation d'état décrit aussi ce qui se passe à l'intérieur du système. Exemple du cours : pour la masse poussée par une force F avec frottement f·ż, le PFD donne F = m·z̈ + f·ż, donc H(p) = Z(p)/F(p) = 1/(p(mp + f)). Cette FT suffit pour commander la position, mais pas si on a aussi des consignes sur la vitesse.</p>
+<p><strong>Limites de la fonction de transfert :</strong></p>
+<ul>
+<li><p>Elle impose des <strong>conditions initiales nulles</strong> (système au repos).</p></li>
+<li><p>Elle s'adapte mal au <strong>multivariable</strong> (plusieurs entrées et/ou plusieurs sorties).</p></li>
+<li><p>Elle ne peut pas décrire un <strong>système non linéaire</strong>.</p></li>
+<li><p>Une <strong>compensation pôle instable / zéro</strong> disparaît de la FT : le mode instable est caché et on ne peut pas le stabiliser par les méthodes fréquentielles.</p></li>
+</ul>
+<p><strong>Ce qu'apporte la représentation d'état :</strong></p>
+<ul>
+<li><p>Elle <strong>unifie</strong> l'étude des systèmes continus et discrets.</p></li>
+<li><p>Elle prend en compte les <strong>variables internes</strong> (ni entrées ni sorties) qui influencent la dynamique.</p></li>
+<li><p>Elle prend en compte l'<strong>état initial</strong>.</p></li>
+<li><p>Elle s'applique à de nombreux problèmes physiques, y compris multivariables.</p></li>
+</ul>
+<p>Repère historique : la représentation d'état apparaît dans la période « moderne » (1960–1980, aéronautique et spatial) avec Bellman, Pontryagin et Kalman ; Kalman y introduit commandabilité et observabilité.</p>
+<h2 id="p2">2. Définitions à connaître par cœur</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Terme</th>
+<th>Définition (formulation du cours)</th>
+<th>Notation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Système</td>
+<td>Ensemble d'éléments en interaction permettant la réalisation d'une ou plusieurs fonctions particulières.</td>
+<td>Entrées → Système → Sorties</td>
+</tr>
+<tr class="even">
+<td>Commandé</td>
+<td>On mesure l'écart entre les sorties et les valeurs de consigne, puis on agit sur les entrées pour atteindre la consigne.</td>
+<td>Consigne, erreur, commande</td>
+</tr>
+<tr class="odd">
+<td>État</td>
+<td>Le <strong>plus petit ensemble de variables</strong> tel que sa connaissance à un instant t₀, plus celle des entrées pour t ≥ t₀, suffit à déterminer complètement le comportement du système pour tout t ≥ t₀.</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Variables d'état</td>
+<td>Les grandeurs physiques constituant l'état du système.</td>
+<td>x₁, x₂, …, xₙ</td>
+</tr>
+<tr class="odd">
+<td>Vecteur d'état</td>
+<td>Vecteur colonne des variables d'état ; sa dimension n est l'<strong>ordre</strong> du système.</td>
+<td>x(t) = [x₁ … xₙ]ᵀ</td>
+</tr>
+<tr class="even">
+<td>Espace d'état</td>
+<td>Espace vectoriel dans lequel x évolue ; chaque valeur de x est un point de ℝⁿ.</td>
+<td>ℝⁿ</td>
+</tr>
+<tr class="odd">
+<td>Vecteur de commande (entrées)</td>
+<td>Les m entrées : commandes ou perturbations.</td>
+<td>u(t) ∈ ℝᵐ</td>
+</tr>
+<tr class="even">
+<td>Vecteur de sortie</td>
+<td>Les p variables mesurées par des capteurs.</td>
+<td>y(t) ∈ ℝᵖ</td>
+</tr>
+<tr class="odd">
+<td>Équation d'état</td>
+<td>Équation donnant ẋ en fonction de x et u : la « loi de comportement ».</td>
+<td>ẋ = f(x, u, t)</td>
+</tr>
+<tr class="even">
+<td>Équation d'observation (de sortie)</td>
+<td>Équation donnant la mesure y en fonction de x et u.</td>
+<td>y = g(x, u, t)</td>
+</tr>
+<tr class="odd">
+<td>Système linéaire</td>
+<td>Vérifie le principe de superposition et le principe d'homogénéité (voir dessous).</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Système invariant (stationnaire)</td>
+<td>Les coefficients de f et g ne dépendent pas du temps : A, B, C, D sont constantes.</td>
+<td>LTI</td>
+</tr>
+<tr class="odd">
+<td>Point d'équilibre</td>
+<td>Couple (xₑ, uₑ) tel que f(xₑ, uₑ) = 0 : toutes les dérivées des variables d'état sont nulles. Un système peut en avoir plusieurs.</td>
+<td>(xₑ, uₑ)</td>
+</tr>
+<tr class="even">
+<td>Point de fonctionnement</td>
+<td>Point autour duquel on linéarise, sans exiger f = 0 (cas plus général que l'équilibre).</td>
+<td>(x₀, u₀)</td>
+</tr>
+<tr class="odd">
+<td>Matrice Jacobienne</td>
+<td>Matrice des dérivées partielles de f (ou g) par rapport à x (ou u), calculée au point d'équilibre.</td>
+<td>∂f/∂x, ∂f/∂u</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Principe de superposition :</strong> la réponse à une combinaison linéaire d'entrées est la somme des réponses élémentaires. <strong>Principe d'homogénéité :</strong> si u(t) donne s(t), alors α·u(t) donne α·s(t). Résumé du cours :</p>
+<p><img src="image1.webp" width="595" height="29" alt="Formule" loading="lazy"></p>
+<p>En pratique ces hypothèses sont rarement vraies partout, seulement au voisinage de certains points : d'où la linéarisation.</p>
+<h2 id="p3">3. La forme d'état</h2>
+<p><strong>Cas général (non linéaire)</strong> : n variables d'état, m entrées, p sorties.</p>
+<p><img src="image2.webp" width="461" height="97" alt="Formule" loading="lazy"></p>
+<p>Composante par composante : ẋᵢ = fᵢ(x₁, …, xₙ, u₁, …, uₘ) pour i = 1 … n, et yⱼ = gⱼ(x₁, …, xₙ, u₁, …, uₘ) pour j = 1 … p.</p>
+<p><strong>Cas linéaire invariant (LTI)</strong> : la forme est toujours la même, seules les tailles des matrices et la nature des variables changent d'un système à l'autre.</p>
+<p><img src="image3.webp" width="457" height="70" alt="Formule" loading="lazy"></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Matrice</th>
+<th>Nom</th>
+<th>Rôle</th>
+<th>Taille</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Matrice d'état (de dynamique)</td>
+<td>Interactions dynamiques entre les éléments internes ; ses valeurs propres sont les pôles</td>
+<td>n × n</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Matrice de commande</td>
+<td>Action des entrées sur l'évolution de l'état</td>
+<td>n × m</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Matrice de sortie (d'observation)</td>
+<td>« Matrice des capteurs » : quelles combinaisons d'états on mesure</td>
+<td>p × n</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Matrice de transmission directe</td>
+<td>Couplage direct entrée → sortie (souvent nulle en mécanique)</td>
+<td>p × m</td>
+</tr>
+</tbody>
+</table></div>
+<p>Astuce pour retrouver les tailles : ẋ a n lignes, x a n lignes, u a m lignes, y a p lignes. Donc A·x doit faire n lignes avec x de taille n (A est n × n), B·u doit faire n lignes avec u de taille m (B est n × m), etc.</p>
+<p>Si A, B, C, D dépendent du temps, le système est linéaire mais <strong>non stationnaire</strong> : ẋ = A(t)x + B(t)u.</p>
+<p><strong>Schéma-bloc</strong> (Chapitre 1 §1.10) : u passe dans B, on additionne A·x, on obtient ẋ, un intégrateur ∫ donne x, qui est rebouclé sur A ; x passe dans C et on ajoute D·u pour obtenir y. La partie {B, sommateur, ∫, A} traduit l'équation d'état ; la partie {C, D, sommateur} traduit l'équation d'observation.</p>
+<p><img src="image4.webp" width="622" height="278" alt="Schéma-bloc de la représentation d&#39;état (Chapitre 1 §1.10)" loading="lazy"></p>
+<h2 id="p4">4. Méthode 1 — Écrire une représentation d'état à partir des lois physiques</h2>
+<ol type="1">
+<li><p><strong>Identifier entrées, sorties, perturbations.</strong> Entrée de commande = ce sur quoi on agit (tension, force, débit). Perturbation = entrée subie (couple résistant, profil de route). Sortie = ce qui est mesuré par un capteur.</p></li>
+<li><p><strong>Écrire les lois physiques</strong> de chaque sous-système : PFD / théorème des résultantes (translation), théorème des moments (rotation), loi des mailles / loi d'Ohm (électrique), conservation du volume (hydraulique).</p></li>
+<li><p><strong>Déterminer l'ordre n</strong> = somme des ordres de dérivation les plus élevés de chaque grandeur indépendante. Exemple : une équation d'ordre 2 en position + une équation d'ordre 1 en courant → n = 3.</p></li>
+<li><p><strong>Choisir les variables d'état</strong> : les grandeurs qui « stockent » de l'énergie (tableau ci-dessous). Règle pratique : pour chaque grandeur qui apparaît dérivée k fois, prendre la grandeur et ses k − 1 premières dérivées.</p></li>
+<li><p><strong>Écrire ẋᵢ pour chaque variable d'état</strong>, en n'utilisant à droite que des variables d'état et des entrées (jamais de dérivée). Les équations « de chaînage » du type ẋ₁ = x₂ sont normales.</p></li>
+<li><p><strong>Écrire la sortie</strong> y en fonction de x (et de u si besoin).</p></li>
+<li><p><strong>Mettre sous forme matricielle</strong> : lire les coefficients ligne par ligne pour remplir A, B, C, D. Vérifier les tailles (n × n, n × m, p × n, p × m).</p></li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Élément physique</th>
+<th>Variable(s) d'état naturelle(s)</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Masse en translation</td>
+<td>Position z et vitesse ż</td>
+<td>PFD d'ordre 2 en z (énergie cinétique et potentielle)</td>
+</tr>
+<tr class="even">
+<td>Inertie en rotation</td>
+<td>Angle θ et vitesse angulaire ω = θ̇</td>
+<td>Théorème des moments d'ordre 2 en θ</td>
+</tr>
+<tr class="odd">
+<td>Bobine (inductance L)</td>
+<td>Courant i</td>
+<td>L·di/dt apparaît dans la loi des mailles</td>
+</tr>
+<tr class="even">
+<td>Condensateur (capacité C)</td>
+<td>Tension v aux bornes</td>
+<td>i = C·dv/dt</td>
+</tr>
+<tr class="odd">
+<td>Réservoir</td>
+<td>Niveau h</td>
+<td>Section × dh/dt = débit entrant − débit sortant</td>
+</tr>
+<tr class="even">
+<td>Ressort</td>
+<td>Allongement (souvent déjà contenu dans la position)</td>
+<td>Énergie potentielle élastique</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Le choix n'est pas unique.</strong> Pour un même système, on peut prendre d'autres variables (TD1 ex.1 Q3 et Q4 : même moteur, deux vecteurs d'état différents). On privilégie des grandeurs physiques, mesurables si possible. Le nombre de variables (l'ordre) est, lui, imposé : il doit être minimal.</p>
+<h2 id="p5">5. Méthode 2 — D'une équation différentielle entrée-sortie à l'état</h2>
+<p>Quand on dispose d'une seule équation d'ordre n en y, on prend y et ses n − 1 premières dérivées comme variables d'état.</p>
+<p><img src="image5.webp" width="364" height="95" alt="Formule" loading="lazy"></p>
+<p><img src="image6.webp" width="439" height="262" alt="Formule" loading="lazy"></p>
+<p>C'est la <strong>forme compagne</strong> : des 1 sur la sur-diagonale, les coefficients du polynôme caractéristique (avec un signe moins) sur la dernière ligne.</p>
+<p><strong>Exemple du cours (Ch.1 §5.3, ex.1)</strong> : y⃛ + 5ÿ + 3ẏ + 2y = u. Avec x₁ = y, x₂ = ẏ, x₃ = ÿ :</p>
+<p><img src="image7.webp" width="498" height="82" alt="Formule" loading="lazy"></p>
+<p><strong>Exemple TD2 ex.7</strong> : ÿ + a₁ẏ + a₂y = b·u donne A = [[0, 1], [−a₂, −a₁]], B = [0 ; b], C = [1 0].</p>
+<p><strong>Si la FT a un numérateur</strong> (dérivées de u dans l'équation), on ne peut plus prendre x₁ = y directement. On utilise la <strong>forme canonique commandable</strong> : pour H(p) = (bₙ₋₁pⁿ⁻¹ + … + b₀) / (pⁿ + aₙ₋₁pⁿ⁻¹ + … + a₀), on garde la même matrice A compagne, B = [0 … 0 1]ᵀ et C = [b₀ b₁ … bₙ₋₁]. Détails et forme observable dans la fiche « Commandabilité et observabilité » (TD2 ex.5).</p>
+<h2 id="p6">6. Exemples traités</h2>
+<h3 id="masse-soumise-à-une-force-avec-frottement-visqueux-cours">6.1 Masse soumise à une force, avec frottement visqueux (cours)</h3>
+<p>Entrée u = F, sortie y = z (position mesurée). PFD projeté : F = m·z̈ + f·ż, ordre 2. Variables d'état x₁ = z, x₂ = ż, donc ẋ₁ = x₂ et ẋ₂ = F/m − (f/m)·x₂.</p>
+<p><img src="image8.webp" width="645" height="82" alt="Formule" loading="lazy"></p>
+<p>x(t) ∈ ℝ² : système d'ordre 2.</p>
+<h3 id="moteur-à-courant-continu-td1-ex.1">6.2 Moteur à courant continu (TD1 ex.1)</h3>
+<p><strong>Q1 — Équations.</strong> Loi des mailles sur l'induit : Vₘ = Rₘ·iₘ + Lₘ·diₘ/dt + e_b avec e_b = kₘ·ωₘ. PFD en rotation : J·dωₘ/dt = Cₘ − Cᵣ avec Cₘ = kₜ·iₘ (et θ̇ₘ = ωₘ). Sur le slide du cours, on ajoute un frottement visqueux −f·Ω dans le PFD.</p>
+<p><strong>Q2 — Entrées, sorties, état.</strong> Entrée de commande Vₘ ; perturbation Cᵣ ; sorties possibles θₘ ou ωₘ (selon le capteur). Équation électrique d'ordre 1 en iₘ + mécanique d'ordre 2 en θₘ → ordre 3 : x = (θₘ, ωₘ, iₘ) ou toute permutation.</p>
+<p><strong>Q3 — x = (θₘ, ωₘ, iₘ), u = Vₘ, y = θₘ, Cᵣ négligé.</strong></p>
+<p><img src="image9.webp" width="546" height="110" alt="Formule" loading="lazy"></p>
+<p><strong>Q4 — x = (iₘ, θₘ, ωₘ), u = (Vₘ, Cᵣ), y = ωₘ.</strong> Deux entrées donc B a deux colonnes ; la ligne de B correspond à la variable d'état, la colonne à l'entrée.</p>
+<p><img src="image10.webp" width="428" height="155" alt="Formule" loading="lazy"></p>
+<h3 id="bac-deau-chapitre-1-2.4">6.3 Bac d'eau (Chapitre 1 §2.4)</h3>
+<p>Équations (variations de débits) : C₂·dh₂/dt = −h₂/R₂ et C₁·dh₁/dt = h₂/R₂ − h₁/R₁ + u. Le bac du haut (h₂) se vide dans celui du bas (h₁) ; seul le bac du bas est alimenté par u. Avec x = (h₁, h₂) :</p>
+<p><img src="image11.webp" width="507" height="127" alt="Formule" loading="lazy"></p>
+<p>La suite (commandabilité, observabilité) est traitée dans la fiche 2.</p>
+<p><strong>À refaire seul pour s'entraîner :</strong> TD1 ex.2 (générateur piézoélectrique) et la préparation du TDAO1 (suspension active à deux masses, ordre 4 : positions et vitesses des deux masses).</p>
+<h2 id="p7">7. Changement de base et forme modale</h2>
+<p>Un même système admet une <strong>infinité de représentations d'état</strong>. Avec une matrice de passage P carrée et inversible et x = P·x̃ :</p>
+<p><img src="image12.webp" width="501" height="31" alt="Formule" loading="lazy"></p>
+<p>(Preuve en une ligne : ẋ = P·x̃̇ = A·P·x̃ + B·u, on multiplie à gauche par P⁻¹ ; y = C·P·x̃ + D·u.) Les deux représentations sont <strong>algébriquement équivalentes</strong>.</p>
+<p><strong>Ce qui ne change pas avec la base :</strong> les valeurs propres de A (donc les pôles et la stabilité), la matrice de transfert H(p), la commandabilité et l'observabilité.</p>
+<p><strong>Forme modale</strong> : la base où A est <strong>diagonale</strong> (ou sous forme réduite de Jordan si A n'est pas diagonalisable). Intérêts :</p>
+<ul>
+<li><p>les états sont découplés, l'équation d'état se résout ligne par ligne ;</p></li>
+<li><p>les termes diagonaux sont les valeurs propres = les pôles : on lit directement les dynamiques (temps de réponse, amortissement, oscillations) ;</p></li>
+<li><p>commandabilité et observabilité se lisent sur B̃ et C̃ (fiche 2) ;</p></li>
+<li><p>e^(Ãt) est diagonale, d'éléments e^(λᵢt) (fiche 3).</p></li>
+</ul>
+<p><strong>Méthode — passer en forme modale</strong></p>
+<ol type="1">
+<li><p>Calculer les valeurs propres : det(λI − A) = 0.</p></li>
+<li><p>Pour chaque λᵢ, trouver un vecteur propre vᵢ : (A − λᵢI)·vᵢ = 0.</p></li>
+<li><p>P = [v₁ v₂ … vₙ] (vecteurs propres en colonnes, dans l'ordre des λᵢ).</p></li>
+<li><p>Calculer P⁻¹ puis Ã = diag(λ₁, …, λₙ), B̃ = P⁻¹B, C̃ = CP.</p></li>
+</ol>
+<p><strong>Exemple</strong> : A = [[0, 1], [−2, −3]], B = [0 ; 1], C = [1 0]. det(λI − A) = λ² + 3λ + 2 = (λ + 1)(λ + 2). Pour λ = −1 : v₁ = (1, −1) ; pour λ = −2 : v₂ = (1, −2).</p>
+<p><img src="image13.webp" width="462" height="117" alt="Formule" loading="lazy"></p>
+<p>Rappel inverse 2 × 2 : [[a, b], [c, d]]⁻¹ = 1/(ad − bc) · [[d, −b], [−c, a]].</p>
+<p><strong>Question type (TD1 ex.3 Q6b) : « la représentation est-elle modale ? »</strong> Oui seulement si A est diagonale (ou de Jordan). Une forme compagne ou une A avec des termes hors diagonale n'est pas modale.</p>
+<h2 id="p8">8. Point d'équilibre</h2>
+<p><strong>Définition</strong> : (xₑ, uₑ) est un point d'équilibre si f(xₑ, uₑ) = 0, c'est-à-dire si <strong>toutes les dérivées des variables d'état sont nulles</strong>. Le système peut y rester indéfiniment avec une entrée constante uₑ. On ne fait aucune hypothèse sur g(xₑ, uₑ). Un système peut avoir plusieurs points d'équilibre, voire une infinité.</p>
+<p><strong>Méthode</strong></p>
+<ol type="1">
+<li><p>Écrire le modèle non linéaire ẋ = f(x, u).</p></li>
+<li><p>Poser ẋ = 0 : toutes les vitesses et accélérations nulles, toutes les dérivées de courants, niveaux, etc. nulles.</p></li>
+<li><p>Résoudre les équations algébriques obtenues : en général on se donne la position voulue et on en déduit l'entrée d'équilibre uₑ (ou l'inverse).</p></li>
+<li><p>Vérifier que la solution est physiquement possible (signe, racine carrée, angle).</p></li>
+</ol>
+<h3 id="suspension-magnétique-ch.1-1.7-td1-ex.4-extrait-de-partiel">8.1 Suspension magnétique (Ch.1 §1.7, TD1 ex.4, extrait de partiel)</h3>
+<p>Modèle : m·μ̈ = m·g − F, F = −(i²/2)·dL/dμ, L(μ) = L₀ + b₁/(1 + b₂μ), v = R·i + Lᵣ·di/dt. Mesures : vμ = −c·μ (position) et vᵢ = β·i (courant).</p>
+<ul>
+<li><p><strong>Variables d'état (Q1)</strong> : μ, μ̇ (mécanique d'ordre 2) et i ou vᵢ (électrique d'ordre 1), donc <strong>ordre 3</strong>. Entrée : v. Sortie : vμ.</p></li>
+<li><p><strong>Force (Q4a)</strong> : dL/dμ = −b₁b₂/(1 + b₂μ)², donc F(μ, i) = b₁b₂·i² / (2(1 + b₂μ)²).</p></li>
+<li><p><strong>Équilibre (Q3)</strong> : μ̈ = 0 donne F₀ = m·g ; μ̇₀ = 0 ; di/dt = 0 donne v₀ = R·i₀.</p></li>
+</ul>
+<p><img src="image14.webp" width="396" height="115" alt="Formule" loading="lazy"></p>
+<p>Il y a une infinité d'équilibres : un par position μ₀ choisie, avec le courant i₀ correspondant.</p>
+<h3 id="birotor-td1-ex.3-q1q2">8.2 Birotor (TD1 ex.3 Q1–Q2)</h3>
+<p>Modèle : T = k₁(Ω₁² + Ω₂²), L = k₂(Ω₁² − Ω₂²), m·z̈ = −m·g + T·cos θ, Iₓ·θ̈ = L − α·θ̇.</p>
+<ul>
+<li><p><strong>Entrées</strong> : les vitesses des hélices Ω₁, Ω₂ (ou, de façon équivalente, T et L). <strong>Sorties</strong> : l'altitude z et l'angle θ (mesurés). <strong>État</strong> : (z, vₓ = ż, θ, θ̇), ordre 4.</p></li>
+<li><p><strong>Conditions d'équilibre</strong> : z̈ = 0, θ̈ = 0, θ̇ = 0 donc Lₑ = 0, soit Ω₁ₑ² = Ω₂ₑ², et Tₑ·cos θₑ = m·g. L'altitude zₑ est quelconque, vₓₑ = 0.</p></li>
+<li><p><strong>Vol stationnaire θₑ = 0</strong> : Tₑ = m·g, donc 2k₁Ω₁ₑ² = m·g. Comme Ω₁ &gt; 0 et Ω₂ &lt; 0 : Ω₁ₑ = √(mg/(2k₁)) et Ω₂ₑ = −√(mg/(2k₁)).</p></li>
+</ul>
+<h2 id="p9">9. Méthode 3 — Linéariser autour d'un point d'équilibre</h2>
+<p><strong>Idée</strong> : au voisinage du point d'équilibre, on remplace la courbe par sa tangente (cas 1D), la surface par son plan tangent (cas 2D), l'hyper-surface par un hyper-plan (cas n-D). C'est le développement de Taylor à l'ordre 1, pour de <strong>petites variations</strong> δx = x − xₑ et δu = u − uₑ.</p>
+<p><img src="image15.webp" width="550" height="69" alt="Formule" loading="lazy"></p>
+<p><img src="image16.webp" width="465" height="126" alt="Formule" loading="lazy"></p>
+<p>Les <strong>matrices Jacobiennes</strong> : ligne i = la fonction fᵢ, colonne j = la variable par rapport à laquelle on dérive.</p>
+<p><img src="image17.webp" width="547" height="121" alt="Formule" loading="lazy"></p>
+<p>Idem pour ∂g/∂x (p × n) et ∂g/∂u (p × m).</p>
+<p><strong>Méthode pas à pas</strong></p>
+<ol type="1">
+<li><p>Mettre le modèle sous la forme ẋᵢ = fᵢ(x, u) et y = g(x, u), en remplaçant les grandeurs intermédiaires (force, couple, inductance) par leur expression en x et u.</p></li>
+<li><p>Calculer le point d'équilibre (section 8).</p></li>
+<li><p>Dériver chaque fᵢ par rapport à chaque xⱼ et chaque uₖ (littéralement, sans encore remplacer).</p></li>
+<li><p><strong>Ensuite seulement</strong>, évaluer ces dérivées au point d'équilibre. Simplifier avec les relations d'équilibre (souvent très utile).</p></li>
+<li><p>Écrire le modèle en variables d'écart δx, δu, δy et ranger A, B, C, D.</p></li>
+<li><p>Les parties déjà linéaires (équation électrique, ẋ₁ = x₂…) restent inchangées ; les termes constants (poids m·g…) disparaissent.</p></li>
+</ol>
+<p><strong>Pourquoi les constantes disparaissent (TD1 ex.3 Q5)</strong> : au point d'équilibre, −m·g + Tₑ·cos θₑ = 0. En écrivant T = Tₑ + T̃, le terme −m·g est exactement compensé par la partie Tₑ : il ne reste que les variations. C'est le « f(xₑ, uₑ) = 0 » de la formule.</p>
+<p><strong>Attention</strong> : autour d'un <strong>point de fonctionnement</strong> qui n'est pas un équilibre, f(x₀, u₀) ≠ 0 et ce terme constant ne s'annule pas (note de bas de page du cours).</p>
+<p><strong>Formulaire de dérivées utiles (évaluées en x₀)</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Terme non linéaire</th>
+<th>Partie linéarisée</th>
+<th>Cas particulier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>u²</td>
+<td>2u₀·δu</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>u·v</td>
+<td>v₀·δu + u₀·δv</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>sin θ</td>
+<td>cos θ₀·δθ</td>
+<td>θ₀ = 0 : sin θ ≈ θ</td>
+</tr>
+<tr class="even">
+<td>cos θ</td>
+<td>−sin θ₀·δθ</td>
+<td>θ₀ = 0 : cos θ ≈ 1 (terme nul)</td>
+</tr>
+<tr class="odd">
+<td>tan Φ</td>
+<td>δΦ / cos²Φ₀</td>
+<td>Φ₀ = 0 : tan Φ ≈ Φ</td>
+</tr>
+<tr class="even">
+<td>1/(1 + bμ)²</td>
+<td>−2b/(1 + bμ₀)³·δμ</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>√u</td>
+<td>δu / (2√u₀)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="exemple-complet-suspension-magnétique-td1-ex.4-q4q5">9.1 Exemple complet : suspension magnétique (TD1 ex.4 Q4–Q5)</h3>
+<p>État x = (Δμ, Δμ̇, Δvᵢ), entrée Δv, sortie Δvμ. Mécanique : μ̈ = g − F(μ, i)/m avec F = b₁b₂i²/(2(1 + b₂μ)²).</p>
+<ul>
+<li><p>∂F/∂μ = −b₁b₂²i²/(1 + b₂μ)³ et ∂F/∂i = b₁b₂i/(1 + b₂μ)².</p></li>
+<li><p>Donc m·Δμ̈ = [b₁b₂²i₀²/(1 + b₂μ₀)³]·Δμ − [b₁b₂i₀/(1 + b₂μ₀)²]·Δi, avec Δi = Δvᵢ/β.</p></li>
+<li><p>Électrique (déjà linéaire) : vᵢ = β·i donne Δv̇ᵢ = −(R/Lᵣ)·Δvᵢ + (β/Lᵣ)·Δv.</p></li>
+<li><p>Sortie : Δvμ = −c·Δμ.</p></li>
+</ul>
+<p><img src="image18.webp" width="527" height="82" alt="Formule" loading="lazy"></p>
+<p><img src="image19.webp" width="552" height="115" alt="Formule" loading="lazy"></p>
+<p>Les formes simplifiées de a et b viennent de la relation d'équilibre b₁b₂i₀² = 2mg(1 + b₂μ₀)².</p>
+<h3 id="exemple-birotor-td1-ex.3-q3q7">9.2 Exemple : birotor (TD1 ex.3 Q3–Q7)</h3>
+<p><strong>Translation (Q3)</strong> : f₂ = [−m·g + k₁(Ω₁² + Ω₂²)·cos θ]/m. En dérivant par rapport à θ, Ω₁, Ω₂ :</p>
+<p><img src="image20.webp" width="589" height="32" alt="Formule" loading="lazy"></p>
+<p><strong>Rotation (Q4)</strong> :</p>
+<p><img src="image21.webp" width="315" height="35" alt="Formule" loading="lazy"></p>
+<p><strong>Vol stationnaire (θₑ = 0), entrées T̃ et L (Q5–Q6)</strong> : m·z̃̈ = T̃ et Iₓ·θ̈ = L − α·θ̇. Avec x = (z̃, z̃̇, θ, θ̇) et y = (z̃, θ) :</p>
+<p><img src="image22.webp" width="530" height="228" alt="Formule" loading="lazy"></p>
+<p>Cette représentation n'est pas modale (A n'est pas diagonale). <strong>Q7, entrées Ω̃₁ et Ω̃₂</strong> : au vol stationnaire Ω₂ₑ = −Ω₁ₑ, donc T̃ = 2k₁Ω₁ₑ(Ω̃₁ − Ω̃₂) et L = 2k₂Ω₁ₑ(Ω̃₁ + Ω̃₂). A et C sont inchangées et B devient :</p>
+<p><img src="image23.webp" width="212" height="145" alt="Formule" loading="lazy"></p>
+<h3 id="exemple-trajectoire-davion-td2-ex.9-préparation-tdao2">9.3 Exemple : trajectoire d'avion (TD2 ex.9, préparation TDAO2)</h3>
+<p>ψ̇ = g·tan Φ / V₀ et ẏ = −V₀·sin ψ. État (ψ, y), commande Φ. Équilibres : ψ̇ = 0 impose Φ = 0 ; ẏ = 0 impose ψ = kπ ; y quelconque. Linéarisé autour de (Φ₀, ψ₀, y₀) :</p>
+<p><img src="image24.webp" width="428" height="121" alt="Formule" loading="lazy"></p>
+<h2 id="p10">10. Linéarisation et stabilité locale</h2>
+<p>Pour un système non linéaire, la stabilité est <strong>locale</strong> : elle concerne un point d'équilibre et une zone autour de lui. Pour un système linéaire, elle est <strong>globale</strong>. On juge la stabilité du linéarisé par les valeurs propres de A (les pôles) : asymptotiquement stable si et seulement si toutes ont une partie réelle strictement négative.</p>
+<p><strong>Théorème (cours)</strong> — au point d'équilibre considéré :</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Pôles du modèle linéarisé (valeurs propres de A)</th>
+<th>Conclusion pour le système non linéaire</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tous à partie réelle &lt; 0 (linéarisé asymptotiquement stable)</td>
+<td>Localement asymptotiquement stable</td>
+</tr>
+<tr class="even">
+<td>Au moins un à partie réelle &gt; 0 (linéarisé instable)</td>
+<td>Instable</td>
+</tr>
+<tr class="odd">
+<td>Aucun à partie réelle &gt; 0 mais au moins un sur l'axe imaginaire (marginalement stable)</td>
+<td><strong>On ne peut pas conclure</strong> : les dynamiques négligées (termes d'ordre ≥ 2) peuvent rendre le système stable ou instable</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Application — suspension magnétique.</strong> Avec Ã de la section 9.1 : det(λI − Ã) = (λ − h)(λ² − a), donc les pôles sont +√a, −√a et h = −R/Lᵣ. Comme a = 2g·b₂/(1 + b₂μ₀) &gt; 0, le pôle +√a est instable : l'équilibre de lévitation est <strong>instable</strong>. Physiquement, si la boule monte un peu, la force magnétique augmente et la fait monter encore. Il faut une commande en boucle fermée.</p>
+<p><strong>Cas limite</strong> : dans le birotor ou l'avion du TD2 ex.9, A a des valeurs propres nulles. Le théorème ne permet pas de conclure sur le système non linéaire.</p>
+<h2 id="p11">11. Pièges fréquents et check-list</h2>
+<p><strong>Pièges</strong></p>
+<ul>
+<li><p>Laisser une dérivée dans le membre de droite de ẋ = … : à droite, uniquement des variables d'état et des entrées.</p></li>
+<li><p>Oublier une variable d'état : une position sans sa vitesse, un courant d'inductance oublié. L'ordre doit égaler la somme des ordres des équations.</p></li>
+<li><p>Confondre perturbation et commande : Cᵣ (couple résistant) ou w(t) (route) sont des entrées subies.</p></li>
+<li><p>Mauvaises tailles : B a autant de colonnes que d'entrées, C autant de lignes que de sorties.</p></li>
+<li><p>Évaluer au point d'équilibre avant de dériver : on dérive d'abord, on remplace ensuite.</p></li>
+<li><p>Garder le terme m·g dans le linéarisé : il disparaît (compensé à l'équilibre).</p></li>
+<li><p>Oublier l'équation de sortie, ou le capteur : vμ = −c·μ donne C = [−c 0 0], pas [1 0 0].</p></li>
+<li><p>Écrire les variables d'écart sans le dire : préciser Δx = x − xₑ, Δu = u − uₑ.</p></li>
+</ul>
+<p><strong>Check-list : je sais…</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />donner les définitions d'état, variables d'état, vecteur et espace d'état, ordre ;</label></p></li>
+<li><p><label><input type="checkbox" />identifier entrées, perturbations, sorties et justifier le choix des variables d'état ;</label></p></li>
+<li><p><label><input type="checkbox" />écrire A, B, C, D à partir des lois physiques et donner leurs tailles ;</label></p></li>
+<li><p><label><input type="checkbox" />passer d'une équation différentielle d'ordre n à une forme compagne ;</label></p></li>
+<li><p><label><input type="checkbox" />faire un changement de base et dire si une représentation est modale ;</label></p></li>
+<li><p><label><input type="checkbox" />définir et calculer un point d'équilibre ;</label></p></li>
+<li><p><label><input type="checkbox" />linéariser avec les Jacobiennes et simplifier avec les relations d'équilibre ;</label></p></li>
+<li><p><label><input type="checkbox" />conclure sur la stabilité locale avec le théorème (et savoir quand on ne peut pas conclure).</label></p></li>
+</ul>
+<p><strong>Matlab (TDAO)</strong> : ss(A, B, C, D) crée la représentation d'état, eig(A) donne les valeurs propres, damp(sys) donne amortissements et pulsations propres, initial(sys, x0) trace la réponse à une condition initiale.</p>
+
+</div></article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../cds-cours/"><small>Mémo précédent</small>Tout le cours : le mémo complet</a><a href="../cds-commandabilite/"><small>Mémo suivant</small>Commandabilité et observabilité</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="cds-modelisation",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>

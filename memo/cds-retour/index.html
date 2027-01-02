@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mémo CdS · Retour d&#x27;état et placement de pôles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--acc:#1F5F99;--tint:#e9eff5}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF1;color:#1F2328;font-family:Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#1C2B4A;color:#fff}
+.bar>div{max-width:1000px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#C9D2E3;text-align:center}
+.bar .go{background:#fff;color:#1C2B4A;border-radius:999px;padding:6px 14px}
+main{padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.a4{flex:none;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.a4 ul,.a4 ol{margin:0;padding-left:16px}.a4 li{margin:0 0 3px}.a4 li:last-child{margin-bottom:0}.a4 code{overflow-wrap:anywhere}
+.scan{width:min(100%,900px);height:auto;display:block;background:#fff;box-shadow:0 2px 14px rgba(28,43,74,.14)}
+.end{max-width:794px;margin:8px auto 40px;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.quiz{display:flex;align-items:center;gap:16px;background:var(--acc);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.quiz b{display:block;font-family:Poppins,sans-serif;font-size:18px}.quiz span span{font-size:14px;opacity:.92}.quiz i{margin-left:auto;font-style:normal;font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px}.nav a,.nav button{flex:1 1 200px;background:#fff;border:1px solid #D5DBE5;border-radius:12px;padding:11px 14px;color:#1C2B4A;text-decoration:none;font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.nav small{display:block;font-weight:400;color:#57606A;font-size:12px}
+:focus-visible{outline:3px solid #6C8CFF;outline-offset:2px}
+@media screen and (max-width:840px){
+main{padding:0;gap:0;overflow-x:clip}.a4{overflow-wrap:break-word}
+.a4{width:100%!important;height:auto!important;overflow:visible!important;padding:18px 12px 22px!important;font-size:15px!important;line-height:1.42!important;box-shadow:none;border-bottom:8px solid #E9ECF1}
+.a4>footer{display:none}
+.a4 header span{font-size:12.5px!important}.a4 h1{font-size:25px!important}.a4 h2{font-size:15.5px!important}.a4 h3{font-size:15px!important}
+.a4 [style*="display: grid"]{grid-template-columns:minmax(0,1fr)!important}
+.a4 section{padding:12px!important}
+.a4 .tw{overflow-x:auto;border-radius:10px}.a4 table{table-layout:auto!important}.a4 th,.a4 td{font-size:14px;padding:6px 8px!important;min-width:64px}.a4 th{width:auto!important}
+.a4 table.wide{min-width:560px}.a4 pre{overflow-x:auto}.a4 [style*="inline-flex"]{flex-wrap:wrap}.a4 svg{max-width:100%}.a4 pre,.a4 code{font-size:13px!important}
+.a4 [style*="display: flex"]:has(>pre){flex-direction:column}
+}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar,.end{display:none}main{padding:0;gap:0;display:block}.a4,.scan{box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:794px;margin:0}}
+
+.doc{width:min(100% - 24px,860px);background:#fff;border-radius:26px;padding:34px 44px 40px;font-size:16px;line-height:1.6;box-shadow:0 2px 14px rgba(28,43,74,.1);overflow-wrap:break-word}
+.doc h1{font:700 30px/1.15 Poppins,sans-serif;color:var(--acc);margin:0 0 6px;text-wrap:balance}.doc .kk{font-weight:600;color:#57606a;margin:0 0 8px;font-size:14px}
+.doc h2{font:600 21px/1.25 Poppins,sans-serif;color:var(--acc);margin:38px 0 10px;padding-top:16px;border-top:2px solid #e6eaf0;scroll-margin-top:76px}.doc h3{font:600 17px/1.3 Poppins,sans-serif;margin:26px 0 8px}.doc h4{margin:20px 0 6px}
+.doc p,.doc ul,.doc ol{margin:0 0 12px}.doc ul,.doc ol{padding-left:22px}.doc li{margin:0 0 6px}.doc li>p{margin:0 0 6px}.doc img{max-width:100%;height:auto;display:block;margin:12px auto}
+.doc .tw{overflow-x:auto;margin:0 0 16px;border:1px solid #dfe4ec;border-radius:14px}.doc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}.doc th,.doc td{padding:9px 12px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;min-width:84px}.doc tr:last-child td{border-bottom:0}.doc thead th{background:var(--tint);color:var(--acc);font-weight:600}
+.doc pre{background:#f3f5f9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}.doc code{font-family:"JetBrains Mono",monospace;font-size:.9em}.doc .eq,.doc .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}.doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.doc input[type=checkbox]{margin:0 8px 0 0;width:16px;height:16px;accent-color:var(--acc)}.doc li:has(>input),.doc li:has(>p>input),.doc li:has(>label){list-style:none;margin-left:-20px}
+.som{background:var(--tint);border-radius:16px;margin:18px 0}.som summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--acc)}.som ol{list-style:none;margin:0;padding:0 18px 12px}.som li{margin:0}.som a{display:block;padding:7px 0;color:#1f2328}
+@media(max-width:840px){.doc{width:100%;border-radius:0;padding:22px 16px 28px}.doc h1{font-size:25px}.doc h2{font-size:19px}}
+@media print{.doc{width:auto;box-shadow:none;padding:0;border-radius:0}.som{display:none}@page{margin:14mm}}
+</style><style id="rev">body{background:#dfe8f1}.a4,.scan{scroll-margin-top:76px}.bar{background:transparent;padding:10px 12px 0}.bar>div{background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:99px;padding:6px;box-shadow:0 6px 22px rgb(40 60 90/.16)}
+.bar a{color:#0e131c;padding:10px 14px;border-radius:99px;font-size:15px}.bar .t{color:#39424f}.bar .go{background:#0e131c;color:#fff;padding:10px 18px}
+.quiz{border-radius:26px;padding:20px 22px}.nav a,.nav button{border-radius:20px;border-color:transparent;padding:14px 16px}.nav .fait{background:#0e131c;color:#fff}.nav .fait small{color:#d5dbe5}
+@media screen and (max-width:840px){.bar{padding-bottom:10px}.a4{border-bottom-color:#dfe8f1}}@media print{.bar{display:none}}</style></head><body>
+<div class="bar"><div><a href="../../#memos/cds">← Mémos</a><span class="t">Retour d&#x27;état et placement de pôles</span></div></div>
+<main>
+<article class="doc"><p class="kk">Commande des systèmes · Chapitre 1 · Représentation d&#x27;état</p><h1>Retour d&#x27;état et placement de pôles</h1><details class="som"><summary>Sommaire</summary><ol><li><a href="#p1">1. Le principe du retour d'état</a></li><li><a href="#p2">2. Définitions à connaître</a></li><li><a href="#p3">3. Théorème de Wonham et conséquences</a></li><li><a href="#p4">4. Méthode 1 — Placement de pôles par identification</a></li><li><a href="#p5">5. Méthode 2 — Raccourcis : forme compagne et formule d'Ackermann</a></li><li><a href="#p6">6. Choisir les pôles à partir du cahier des charges</a></li><li><a href="#p7">7. Annuler l'erreur statique</a></li><li><a href="#p8">8. Exemple complet — La grue avec bouclage intégral (TD2 ex.8)</a></li><li><a href="#p9">9. Limites du placement de pôles et commande LQ</a></li><li><a href="#p10">10. Pièges, check-list et Matlab</a></li></ol></details>
+<div><p>Avec un retour d'état u = r − K·x, la boucle fermée a pour matrice d'état A − BK : ses valeurs propres sont les nouveaux pôles. Si (A, B) est commandable, on peut les placer où l'on veut (théorème de Wonham), donc imposer stabilité, rapidité et amortissement. Fiche construite à partir du Chapitre 1 (§5 et §6) et du TD2 (ex.6 à 10).</p>
+<h2 id="p1">1. Le principe du retour d'état</h2>
+<p><img src="image1.webp" width="615" height="192" alt="Schéma-bloc du retour d&#39;état (Chapitre 1 §5.1)" loading="lazy"></p>
+<p>On suppose <strong>tous les états mesurables</strong> (dans une base bien choisie, la sortie est l'état). La commande est alors une combinaison linéaire de l'état, retranchée à la consigne :</p>
+<p><img src="image2.webp" width="328" height="111" alt="Formule" loading="lazy"></p>
+<ul>
+<li><p>r(t) est la consigne (référence) ; K, de taille m × n, est la matrice des gains de retour d'état : c'est le correcteur.</p></li>
+<li><p>Seule la matrice d'état change : A devient <strong>A − BK</strong>. B est inchangée ; la sortie devient (C − DK)·x + D·r (le poly écrit « A − DK » pour la matrice de mesure : c'est une coquille).</p></li>
+<li><p>Les pôles de la boucle fermée sont les <strong>valeurs propres de A − BK</strong>. Choisir K revient à choisir les pôles, donc la stabilité et les performances temporelles.</p></li>
+<li><p>Avec une entrée (m = 1) et n états, K = [k₁ … kₙ] a n coefficients : autant que de pôles à placer.</p></li>
+<li><p>Le gain G devant le sommateur ne sert qu'à corriger l'erreur statique (section 7).</p></li>
+</ul>
+<h2 id="p2">2. Définitions à connaître</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Terme</th>
+<th>Définition</th>
+<th>À retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Retour d'état</td>
+<td>Loi de commande u = r − K·x qui utilise tout le vecteur d'état mesuré.</td>
+<td>Suppose tous les états mesurables.</td>
+</tr>
+<tr class="even">
+<td>Matrice des gains K</td>
+<td>Matrice m × n (entrées × états) du correcteur.</td>
+<td>Une ligne par entrée, une colonne par état. Les capteurs ne changent pas sa taille.</td>
+</tr>
+<tr class="odd">
+<td>Placement de pôles</td>
+<td>Choix de K pour que les valeurs propres de A − BK soient des valeurs imposées.</td>
+<td>Possible de façon arbitraire si (A, B) est commandable.</td>
+</tr>
+<tr class="even">
+<td>Polynôme caractéristique en BF</td>
+<td>Δ_BF(λ) = det(λI − (A − BK)).</td>
+<td>Ses racines sont les pôles de la boucle fermée.</td>
+</tr>
+<tr class="odd">
+<td>Polynôme désiré</td>
+<td>Produit des (λ − λᵢ) pour les pôles voulus.</td>
+<td>On identifie ses coefficients à ceux de Δ_BF.</td>
+</tr>
+<tr class="even">
+<td>Erreur statique</td>
+<td>Écart consigne − sortie en régime permanent pour une consigne constante.</td>
+<td>Le retour d'état seul ne l'annule pas en général.</td>
+</tr>
+<tr class="odd">
+<td>Gain pré-compensateur G</td>
+<td>Gain constant devant la boucle : u = G·r − K·x.</td>
+<td>Annule l'erreur statique si le modèle est exact.</td>
+</tr>
+<tr class="even">
+<td>Action intégrale</td>
+<td>Ajout d'un état xᵢ = intégrale de l'erreur, placé dans un système augmenté.</td>
+<td>Annule l'erreur statique et rejette les perturbations constantes.</td>
+</tr>
+<tr class="odd">
+<td>Formule d'Ackermann</td>
+<td>Formule directe de K pour une entrée (fonction acker de Matlab).</td>
+<td>K = [0 … 0 1]·𝒞⁻¹·φ_d(A).</td>
+</tr>
+<tr class="even">
+<td>Commande LQ</td>
+<td>Retour d'état K qui minimise un critère quadratique (états + énergie de commande).</td>
+<td>Robuste ; K vient de l'équation de Riccati.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="p3">3. Théorème de Wonham et conséquences</h2>
+<p>Les pôles de la boucle fermée sont les racines de :</p>
+<p><img src="image3.webp" width="299" height="33" alt="Formule" loading="lazy"></p>
+<p><strong>Théorème (Wonham, 1979).</strong> Un placement de pôles <strong>arbitraire</strong> en boucle fermée est possible si le système est <strong>commandable</strong> en boucle ouverte. La solution K est <strong>unique</strong> si le système n'a qu'une entrée (m = 1). Avec plusieurs entrées (m &gt; 1), il y a une infinité de K possibles.</p>
+<p><strong>Ce que permet K :</strong></p>
+<ul>
+<li><p>imposer les valeurs des modes de la boucle fermée ;</p></li>
+<li><p>stabiliser un système instable en boucle ouverte ;</p></li>
+<li><p>imposer un comportement dynamique (rapidité, amortissement), à condition de traduire le cahier des charges en pôles.</p></li>
+</ul>
+<p><strong>Si le système n'est pas commandable</strong> (Ch.1 §5.3, ex.2 : A = [[1, 1], [0, 2]], B = [1 ; 1]) : le polynôme de boucle fermée vaut λ² + (K₁ + K₂ − 3)λ + 2 − K₁ − K₂. Ses coefficients sont liés et λ = 1 en est toujours racine : le mode instable 1 ne bouge pas, quel que soit K. Les pôles non commandables restent en place ; on ne peut déplacer que les pôles commandables. Le système est stabilisable seulement si ses pôles non commandables sont déjà stables.</p>
+<p><strong>Réflexe</strong> : avant tout placement de pôles, vérifier la commandabilité avec le critère de Kalman (fiche « Commandabilité et observabilité »).</p>
+<h2 id="p4">4. Méthode 1 — Placement de pôles par identification</h2>
+<p>C'est la méthode à rédiger au partiel pour un système d'ordre 2 ou 3 à une entrée.</p>
+<ol type="1">
+<li><p><strong>Vérifier la commandabilité</strong> : rang [B AB … Aⁿ⁻¹B] = n. Sinon, placement arbitraire impossible.</p></li>
+<li><p><strong>Choisir les n pôles désirés</strong> λ₁ᵈ, …, λₙᵈ à partir du cahier des charges (section 6) et développer le polynôme désiré.</p></li>
+<li><p><strong>Poser K = [k₁ … kₙ]</strong> en littéral et calculer A − BK (seules les lignes où B est non nul changent).</p></li>
+<li><p><strong>Calculer</strong> Δ_BF(λ) = det(λI − (A − BK)).</p></li>
+<li><p><strong>Identifier</strong> les coefficients de même degré : on obtient n équations linéaires en kᵢ.</p></li>
+<li><p><strong>Résoudre, vérifier</strong> (les valeurs propres de A − BK sont bien les pôles voulus) et <strong>écrire la loi de commande</strong> u = r − k₁x₁ − … − kₙxₙ avec les grandeurs physiques.</p></li>
+</ol>
+<p><img src="image4.webp" width="446" height="65" alt="Formule" loading="lazy"></p>
+<h3 id="exemple-1-stabiliser-un-système-instable-ch.1-5.3-ex.3">Exemple 1 — Stabiliser un système instable (Ch.1 §5.3, ex.3)</h3>
+<p>A = [[0, 1], [5, −4]], B = [0 ; 1], y = x (C = I). Polynôme caractéristique en boucle ouverte : s² + 4s − 5 = (s − 1)(s + 5), donc un pôle instable en +1. Le système est commandable (𝒞 = [[0, 1], [1, −4]], det = −1). On veut les pôles −1 et −5, soit P_désiré = (λ + 1)(λ + 5) = λ² + 6λ + 5.</p>
+<p><img src="image5.webp" width="464" height="107" alt="Formule" loading="lazy"></p>
+<p><img src="image6.webp" width="611" height="31" alt="Formule" loading="lazy"></p>
+<p>Avec x₁ = y et x₂ = ẏ : <strong>u = v − 10·y − 2·ẏ</strong> (le poly écrit « + 2ẏ » : c'est une coquille, le signe est bien moins). C'est un correcteur de type <strong>PD</strong> (proportionnel + dérivé), sans intégrateur : en régime permanent y = v/5, soit <strong>80 % d'erreur statique</strong>, comme dans le cours. La section 7 montre comment la supprimer.</p>
+<h3 id="exemple-2-trajectoire-davion-td2-ex.9-q2-de-simulation">Exemple 2 — Trajectoire d'avion (TD2 ex.9, Q2 de simulation)</h3>
+<p>État x = (ψ, y), commande Φ, point de fonctionnement Φ₀ = 0, ψ₀ = π/12, V₀ = 20 m/s, g = 10 m/s². Le système est commandable (det 𝒞 ≈ −4.83). On veut les pôles −1 et −5 :</p>
+<p><img src="image7.webp" width="604" height="165" alt="Formule" loading="lazy"></p>
+<p>Loi de commande : Φ = −12·ψ + 0.518·y (+ consigne). Vérification : les valeurs propres de A − BK valent bien −1 et −5. En TDAO, place(A, B, [-1 -5]) ou acker donnent le même K.</p>
+<h2 id="p5">5. Méthode 2 — Raccourcis : forme compagne et formule d'Ackermann</h2>
+<h3 id="si-a-est-en-forme-compagne-et-b-0-0-1ᵀ">5.1 Si A est en forme compagne et B = [0 … 0 1]ᵀ</h3>
+<p>Le produit BK ne modifie que la dernière ligne de A. A − BK reste en forme compagne et chaque gain s'obtient par simple soustraction, sans calculer de déterminant :</p>
+<p><img src="image8.webp" width="563" height="149" alt="Formule" loading="lazy"></p>
+<p>(aₖ : coefficients du polynôme de boucle ouverte, αₖ : ceux du polynôme désiré.)</p>
+<p><strong>Exemple (Ch.1 §5.3, ex.1)</strong> : y⃛ + 5ÿ + 3ẏ + 2y = u, donc (a₀, a₁, a₂) = (2, 3, 5). Cahier des charges : ξ = 0.75 (dépassement &lt; 3 %) et un mode réel en −ξωₙ avec Tr5% = 3/(ξωₙ) = 0.4 s, donc ωₙ = 10 rad/s.</p>
+<p><img src="image9.webp" width="618" height="77" alt="Formule" loading="lazy"></p>
+<p>On retrouve K = [748 209.5 17.5], comme dans le cours. Remarque : des gains aussi grands (748) donnent des commandes élevées qui peuvent saturer l'actionneur (limite du placement de pôles, section 9).</p>
+<h3 id="formule-dackermann-une-entrée">5.2 Formule d'Ackermann (une entrée)</h3>
+<p><img src="image10.webp" width="398" height="75" alt="Formule" loading="lazy"></p>
+<p>φ_d est le polynôme désiré <strong>évalué en la matrice A</strong> (puissances de A, et I à la place du terme constant). Le poly le décrit comme « le vecteur des coefficients » du polynôme : c'est bien la matrice φ_d(A) qu'il faut utiliser. C'est la formule codée dans acker sous Matlab.</p>
+<p><strong>Vérification sur l'exemple 1 de la section 4</strong> (A = [[0, 1], [5, −4]], pôles −1 et −5) :</p>
+<p><img src="image11.webp" width="497" height="88" alt="Formule" loading="lazy"></p>
+<p>Même résultat que par identification.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Quand l'utiliser</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identification (section 4)</td>
+<td>Toujours possible, ordre 2 ou 3, rédaction attendue au partiel</td>
+</tr>
+<tr class="even">
+<td>Forme compagne</td>
+<td>A déjà sous forme compagne, B = [0 … 0 1]ᵀ : le plus rapide</td>
+</tr>
+<tr class="odd">
+<td>Ackermann</td>
+<td>Une entrée, calcul matriciel direct, vérification ou Matlab (acker)</td>
+</tr>
+<tr class="even">
+<td>place (Matlab)</td>
+<td>Plusieurs entrées : K non unique, Matlab en choisit un</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="p6">6. Choisir les pôles à partir du cahier des charges</h2>
+<p>On traduit chaque exigence temporelle en pôles : une paire complexe pour un mode oscillant amorti, un pôle réel pour un mode apériodique.</p>
+<p><img src="image12.webp" width="479" height="87" alt="Formule" loading="lazy"></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Exigence</th>
+<th>Ce qu'elle fixe</th>
+<th>Comment la traduire</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dépassement D₁ maximal</td>
+<td>ξ (amortissement)</td>
+<td>Abaque : ξ = 0.7 → 4.6 % ; 0.6 → 9.5 % ; 0.5 → 16.3 % ; ξ ≥ 0.69 pour D₁ ≤ 5 %</td>
+</tr>
+<tr class="even">
+<td>Temps de réponse Tr5% maximal</td>
+<td>ωₙ (paire) ou τ (pôle réel)</td>
+<td>Paire : Tr5%·ωₙ ≈ 3 pour ξ ≈ 0.7 (abaque sinon). Pôle réel : λ = −3/Tr5%</td>
+</tr>
+<tr class="odd">
+<td>Pas d'oscillation</td>
+<td>Pôles réels uniquement</td>
+<td>Placer n pôles réels négatifs</td>
+</tr>
+<tr class="even">
+<td>Erreur statique nulle</td>
+<td>Rien sur les pôles</td>
+<td>Ajouter un gain G ou une action intégrale (section 7)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Règles de choix</strong></p>
+<ul>
+<li><p>Placer exactement n pôles (n = ordre), les complexes par paires conjuguées.</p></li>
+<li><p>Une paire <strong>dominante</strong> impose le comportement ; les autres pôles sont placés 3 à 5 fois plus à gauche pour être négligeables.</p></li>
+<li><p>Ne pas aller trop loin à gauche : des pôles très rapides donnent de grands gains, des commandes élevées (saturation) et une sensibilité au bruit.</p></li>
+<li><p>Astuce du cours (Ch.1 ex.1) : pour un système d'ordre 3, prendre une paire (ξ, ωₙ) et un pôle réel en −ξωₙ, qui a le même temps de réponse que la paire.</p></li>
+</ul>
+<h3 id="td2-ex.6-lire-les-performances-dun-polynôme">TD2 ex.6 — Lire les performances d'un polynôme</h3>
+<p>P(s) = (s + 1)(1 + s + s²) : <strong>ordre 3</strong>, un mode d'ordre 1 et un mode d'ordre 2.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Pôles</th>
+<th>Paramètres</th>
+<th>Performances</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ordre 1</td>
+<td>−1</td>
+<td>τ = 1 s</td>
+<td>Tr5% ≈ 3 s, pas de dépassement</td>
+</tr>
+<tr class="even">
+<td>Ordre 2</td>
+<td>−0.5 ± 0.87j</td>
+<td>ωₙ = 1 rad/s, ξ = 0.5</td>
+<td>D₁ ≈ 16 %, Tr5% ≈ 5.3 s (abaque)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le mode d'ordre 2 est le plus lent : il impose un temps de réponse global d'environ 5 s. La précision ne se lit pas sur les pôles (elle dépend du gain statique et d'un éventuel intégrateur). <strong>Q3</strong> : avec un actionneur (m = 1) et n = 3 états, K est de taille <strong>1 × 3</strong> ; le nombre de capteurs ne change pas la taille de K pour un retour d'état.</p>
+<h3 id="td2-ex.10-bras-de-robot-à-liaison-flexible-préparation-tdao3">TD2 ex.10 — Bras de robot à liaison flexible (préparation TDAO3)</h3>
+<p>Cahier des charges : moteur D₁ &lt; 5 % et Tr5% &lt; 1 s ; charge D₁ &lt; 15 % et Tr5% &lt; 2 s ; pas d'erreur statique sur la charge. Ordre 4, donc deux paires de pôles. Un choix possible :</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Paire</th>
+<th>ξ</th>
+<th>ωₙ (rad/s)</th>
+<th>Pôles</th>
+<th>D₁</th>
+<th>Tr5%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Moteur</td>
+<td>0.7</td>
+<td>4</td>
+<td>−2.8 ± 2.86j</td>
+<td>4.6 %</td>
+<td>≈ 0.73 s</td>
+</tr>
+<tr class="even">
+<td>Charge</td>
+<td>0.6</td>
+<td>3</td>
+<td>−1.8 ± 2.4j</td>
+<td>9.5 %</td>
+<td>≈ 1.7 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les quatre états sont couplés : ce choix se vérifie en simulation. L'erreur statique nulle sur la charge demande un gain G ou une action intégrale.</p>
+<h2 id="p7">7. Annuler l'erreur statique</h2>
+<h3 id="pourquoi-le-retour-détat-seul-ne-suffit-pas-td2-ex.7-q1q2">7.1 Pourquoi le retour d'état seul ne suffit pas (TD2 ex.7 Q1–Q2)</h3>
+<p>Pour ÿ + a₁ẏ + a₂y = b·u avec x = (y, ẏ), le retour d'état donne u = v − k₁y − k₂ẏ : un terme proportionnel à y et un terme proportionnel à sa dérivée. C'est un <strong>correcteur PD, sans terme intégral</strong> : il réduit l'erreur statique mais ne l'annule pas en général.</p>
+<p><img src="image13.webp" width="480" height="109" alt="Formule" loading="lazy"></p>
+<p><strong>Deux solutions (Q3)</strong> : un gain pré-compensateur, ou une action intégrale.</p>
+<h3 id="solution-1-gain-pré-compensateur-g-ch.1-5.5">7.2 Solution 1 — Gain pré-compensateur G (Ch.1 §5.5)</h3>
+<p>On multiplie la consigne par un gain constant G. Le théorème de la valeur finale donne y(∞) = [(C − DK)(BK − A)⁻¹B + D]·G·r ; on choisit G pour que y(∞) = r :</p>
+<p><img src="image14.webp" width="535" height="50" alt="Formule" loading="lazy"></p>
+<p><strong>Méthode</strong> : calculer le gain statique de la boucle fermée (avec G = 1), puis prendre G = son inverse. Pour une seule sortie, c'est un simple nombre. Exemple 1 de la section 4 : avec K = [10 2], y(∞) = r/5, donc <strong>G = 5</strong>.</p>
+<h3 id="solution-2-retour-détat-avec-action-intégrale-ch.1-5.4">7.3 Solution 2 — Retour d'état avec action intégrale (Ch.1 §5.4)</h3>
+<p>On ajoute un état xᵢ qui intègre l'erreur, puis on fait un placement de pôles sur le <strong>système augmenté</strong> d'ordre n + p :</p>
+<p><img src="image15.webp" width="345" height="172" alt="Formule" loading="lazy"></p>
+<p>On place les n + p valeurs propres de Aₐ − BₐKₐ avec les méthodes des sections 4 et 5. Convention de signe : le poly écrit Kₐ = [Kₚ ⋮ −Kᵢ] avec u = −Kₚ·x + Kᵢ·∫(r − y)dt. C'est le même calcul : seul le signe affiché de Kᵢ change selon que l'on intègre r − y ou y − r.</p>
+<p><strong>Condition d'existence</strong> : placement arbitraire possible pour le système augmenté si et seulement si</p>
+<p><img src="image16.webp" width="450" height="57" alt="Formule" loading="lazy"></p>
+<p>La seconde condition dit que <strong>0 n'est pas un zéro</strong> du système : il ne doit pas être dérivateur (sinon l'intégrateur se compenserait).</p>
+<h3 id="comparaison-td2-ex.7-q4q6">7.4 Comparaison (TD2 ex.7 Q4–Q6)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Gain pré-compensateur G</th>
+<th>Action intégrale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Loi de commande</td>
+<td>u = G·r − K·x</td>
+<td>u = −Kₚ·x − Kᵢ·xᵢ, xᵢ = ∫(y − r)dt</td>
+</tr>
+<tr class="even">
+<td>Ordre à placer</td>
+<td>n pôles</td>
+<td>n + p pôles</td>
+</tr>
+<tr class="odd">
+<td>Erreur statique nulle</td>
+<td>Oui, si le modèle est exact</td>
+<td>Oui, même avec des erreurs de modèle</td>
+</tr>
+<tr class="even">
+<td>Rejet d'une perturbation constante</td>
+<td><strong>Non</strong></td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr class="odd">
+<td>Avantages</td>
+<td>Simple, n'ajoute pas d'état, rapide à calculer</td>
+<td>Robuste, rejette les perturbations</td>
+</tr>
+<tr class="even">
+<td>Inconvénients</td>
+<td>Sensible aux erreurs de modèle ; calculé après K</td>
+<td>Ordre plus élevé, transitoire parfois plus lent ou avec dépassement ; impossible si le système a un zéro en 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Seule l'action intégrale fait du rejet de perturbation (Q6).</p>
+<h2 id="p8">8. Exemple complet — La grue avec bouclage intégral (TD2 ex.8)</h2>
+<p>Une grue déplace une charge au bout d'un filin de longueur l = 10 m ; la commande est la position z du chariot, la sortie à asservir est la position y de la charge (g = 10 m/s²). Modèle linéarisé : l·θ̈ + g·θ = −z̈ et y ≈ z + l·θ.</p>
+<p><strong>Q1 — Équation entre z et y.</strong> θ = (y − z)/l. En remplaçant : (ÿ − z̈) + (g/l)(y − z) = −z̈, les z̈ se simplifient.</p>
+<p><strong>Q2 — Représentation d'état</strong> avec x = (y, ẏ) :</p>
+<p><img src="image17.webp" width="430" height="107" alt="Formule" loading="lazy"></p>
+<p>Les pôles en boucle ouverte sont ±j : la charge oscille sans amortissement (marginalement stable).</p>
+<p><strong>Q3 — Peut-on faire un retour d'état avec action intégrale ?</strong> Il faut les deux conditions de la section 7.3 :</p>
+<p><img src="image18.webp" width="428" height="138" alt="Formule" loading="lazy"></p>
+<p>Les deux sont vérifiées : le régulateur existe. (H(p) = 1/(p² + 1) n'a pas de zéro en 0.)</p>
+<p><strong>Q4 — Système augmenté et placement de pôles.</strong> Avec ẋᵢ = y − r :</p>
+<p><img src="image19.webp" width="555" height="113" alt="Formule" loading="lazy"></p>
+<p>La consigne demande des pôles à gauche de la droite Re = −1. Un choix simple qui la respecte : un <strong>pôle triple en −1</strong> (sans dépassement). D'autres choix sont possibles, par exemple une paire complexe plus un pôle réel, tous de partie réelle ≤ −1.</p>
+<p><img src="image20.webp" width="635" height="33" alt="Formule" loading="lazy"></p>
+<p><strong>Q5 — Régulateur obtenu</strong> (on vérifie que Aₐ − BₐKₐ a bien −1 comme valeur propre triple) :</p>
+<p><img src="image21.webp" width="407" height="58" alt="Formule" loading="lazy"></p>
+<p><strong>Q6 — Transfert de boucle pour la robustesse.</strong> On ouvre la boucle à l'entrée du système (sur u) :</p>
+<p><img src="image22.webp" width="374" height="58" alt="Formule" loading="lazy"></p>
+<p>Son diagramme de Bode (margin sous Matlab) donne les marges de gain et de phase de la boucle fermée.</p>
+<p><strong>Q7 — Pistes pour le travail en autonomie.</strong> Pour un temps de réponse plus court, on déplace les pôles plus à gauche. Les gains augmentent, donc les commandes du chariot aussi : le moteur est plus sollicité et peut saturer.</p>
+<h2 id="p9">9. Limites du placement de pôles et commande LQ</h2>
+<h3 id="les-trois-limites-ch.1-5.6">9.1 Les trois limites (Ch.1 §5.6)</h3>
+<ol type="1">
+<li><p><strong>Pas de terme intégral</strong> : l'erreur statique se corrige dans un second temps (G ou action intégrale), et l'action intégrale est impossible si le système a un zéro en 0.</p></li>
+<li><p><strong>Gains parfois très grands</strong> (K = [748 209.5 17.5] dans l'exemple du cours) : commandes élevées, saturation des actionneurs.</p></li>
+<li><p><strong>Aucune garantie de robustesse</strong> : le placement de pôles ne tient pas compte des marges de stabilité, donc des incertitudes de modèle ou de mesure.</p></li>
+</ol>
+<p>Pour limiter les gains et garantir des marges, on intègre l'énergie de commande dès la conception : c'est la <strong>commande optimale linéaire quadratique (LQ)</strong>.</p>
+<h3 id="principe-de-la-commande-lq-ch.1-6">9.2 Principe de la commande LQ (Ch.1 §6)</h3>
+<p>Objectif : atteindre l'état désiré le plus vite possible en dépensant le moins d'énergie possible. On cherche le retour d'état u = −K·x qui minimise :</p>
+<p><img src="image23.webp" width="436" height="56" alt="Formule" loading="lazy"></p>
+<p>Q (n × n, symétrique, Q ≥ 0) pèse les états ; R (m × m, symétrique, R &gt; 0) pèse les commandes ; α ≥ 0 impose des pôles de partie réelle inférieure à −α.</p>
+<p><strong>Théorème (Kalman, 1964).</strong> Si (A, B) est commandable (ou (A_α, B) stabilisable), R &gt; 0, Q = EᵀE ≥ 0 et (E, A) observable (ou détectable), il existe une unique matrice P ≥ 0 solution de l'équation algébrique de Riccati, et la loi u = −K·x place tous les pôles de A − BK à gauche de −α :</p>
+<p><img src="image24.webp" width="508" height="71" alt="Formule" loading="lazy"></p>
+<p><strong>Régler Q et R</strong></p>
+<ul>
+<li><p>Multiplier Q et R par un même scalaire ne change pas K. On les prend en général diagonales.</p></li>
+<li><p>Un poids fort sur un état le force à rester petit, ou à rejoindre plus vite sa consigne. Un poids fort sur une commande ménage l'actionneur correspondant.</p></li>
+<li><p>Méthode du cours : 1) partir de Q = I et R = I ; 2) accélérer (ρ &gt; 1) ou ralentir (ρ &lt; 1) globalement en remplaçant Q par ρ·Q ; 3) augmenter les poids de Q sur les états trop lents ; 4) augmenter les poids de R sur les actionneurs trop sollicités.</p></li>
+<li><p>Point de départ classique (règle de Bryson), avec xᵢ,max et uⱼ,max les valeurs maximales tolérées :</p></li>
+</ul>
+<p><img src="image25.webp" width="607" height="59" alt="Formule" loading="lazy"></p>
+<p>On ajuste ensuite par essais en regardant les réponses temporelles et le diagramme de Nyquist. Avantage décisif : la commande LQ garantit toujours de très bonnes marges de gain et de phase.</p>
+<h2 id="p10">10. Pièges, check-list et Matlab</h2>
+<p><strong>Pièges</strong></p>
+<ul>
+<li><p>Oublier de vérifier la commandabilité avant de placer les pôles.</p></li>
+<li><p>Placer un nombre de pôles différent de n (ou n + p avec action intégrale), ou une seule racine d'une paire complexe.</p></li>
+<li><p>Se tromper de signe : la loi est u = r − K·x, donc A devient A − BK (et non A + BK).</p></li>
+<li><p>Calculer det(λI − A) au lieu de det(λI − (A − BK)).</p></li>
+<li><p>Croire que le placement de pôles annule l'erreur statique : il faut G ou une action intégrale.</p></li>
+<li><p>Utiliser le gain pré-compensateur quand il y a des perturbations : il ne les rejette pas.</p></li>
+<li><p>Oublier la condition « pas de zéro en 0 » pour l'action intégrale.</p></li>
+<li><p>Dans Ackermann, prendre le vecteur des coefficients au lieu de la matrice φ_d(A).</p></li>
+<li><p>Placer des pôles très rapides sans regarder l'amplitude de la commande.</p></li>
+</ul>
+<p><strong>Check-list : je sais…</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />écrire le modèle en boucle fermée avec u = r − Kx et donner la taille de K ;</label></p></li>
+<li><p><label><input type="checkbox" />énoncer le théorème de Wonham et dire ce qui se passe si le système n'est pas commandable ;</label></p></li>
+<li><p><label><input type="checkbox" />traduire D₁ et Tr5% en pôles (ξ, ωₙ, τ) et construire le polynôme désiré ;</label></p></li>
+<li><p><label><input type="checkbox" />calculer K par identification, par la forme compagne et par Ackermann ;</label></p></li>
+<li><p><label><input type="checkbox" />réécrire la loi de commande avec les grandeurs physiques et reconnaître un correcteur PD ;</label></p></li>
+<li><p><label><input type="checkbox" />calculer le gain pré-compensateur G ;</label></p></li>
+<li><p><label><input type="checkbox" />construire le système augmenté pour l'action intégrale et vérifier ses conditions ;</label></p></li>
+<li><p><label><input type="checkbox" />comparer G et action intégrale (erreur statique, perturbations, robustesse) ;</label></p></li>
+<li><p><label><input type="checkbox" />citer les limites du placement de pôles et le principe de la commande LQ.</label></p></li>
+</ul>
+<p><strong>Matlab (TDAO2 et 3)</strong> : ctrb(A,B) puis rank pour la commandabilité ; place(A,B,p) ou acker(A,B,p) donnent K ; eig(A-B*K) pour vérifier les pôles ; ss(A-B*K, B*G, C, D) puis step pour simuler la boucle fermée ; margin(ss(A,B,K,0)) pour les marges de la boucle coupée sur u ; lqr(A,B,Q,R) donne le gain LQ.</p>
+</div></article>
+</main>
+<div class="end"><nav class="nav" aria-label="Autres mémos"><button type="button" id="lu"><small>Suivi</small><span></span></button><a href="../cds-transition/"><small>Mémo précédent</small>Transition, transfert, pôles et zéros</a><a href="../cds-lq/"><small>Mémo suivant</small>Pré-compensateur et commande LQ</a><button type="button" onclick="print()"><small>Format A4</small>Imprimer ou enregistrer en PDF</button></nav></div>
+<script id="revjs">(function(){var s="cds-retour",b=document.getElementById('lu');function g(){try{return JSON.parse(localStorage.getItem('rev.lus')||'{}')}catch(e){return{}}}
+function r(){var f=!!g()[s];b.className=f?'fait':'';b.setAttribute('aria-pressed',f);b.lastChild.textContent=f?'Mémo lu':'Marquer comme lu'}
+try{localStorage.setItem('rev.dernier',JSON.stringify({s:s,k:'memo'}))}catch(e){}
+b.onclick=function(){var l=g();if(l[s])delete l[s];else l[s]=Date.now();try{localStorage.setItem('rev.lus',JSON.stringify(l))}catch(e){}r()};r()})()</script>
+</body></html>
